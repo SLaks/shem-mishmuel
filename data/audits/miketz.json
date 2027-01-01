@@ -1627,7 +1627,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:17:1",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 99:1",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "4b39398c3e62b516988e222996e14d33e426aba9310271b7c596939195b396d0"
       },
       "deterministic_checks": {
@@ -1641,7 +1641,7 @@
         "independent_target_claim_he": "ילקוט שמעוני מונה את הימים השלישיים בתורה ובנביאים ודורש יחינו מיומים על היום השלישי של תחיית המתים",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5674-07-s01-130",
@@ -2357,19 +2357,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:15-17:1",
-        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "candidate_sefaria_ref": "Zohar, Vayakhel 7:15",
         "input_payload_sha256": "381a2af0e77f977cbf19b23196cc4a434873029b88b87c7070352bb893e237bd"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5676-03-s01-166",
@@ -7265,7 +7265,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:13-15:2",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a",
         "input_payload_sha256": "ffb9df9bf03b19c2163ce89891cd03246595261cb91f6c84d61e13d480a2276b"
       },
       "deterministic_checks": {
@@ -11202,7 +11202,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:10-11:1",
-        "candidate_sefaria_ref": "Vayikra Rabbah 13:5",
+        "candidate_sefaria_ref": "Bereshit Rabbah 2:4",
         "input_payload_sha256": "c2dd5f18e7e5fd1dfb4a04f7473d01bec53b1c6df02e8610915f7afd0e5136e1"
       },
       "deterministic_checks": {
@@ -11539,7 +11539,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:1-7:2",
-        "candidate_sefaria_ref": "Otzar Midrashim, Midrash Gadol u'Gedolah 42",
+        "candidate_sefaria_ref": "Pirkei Avot 1:12",
         "input_payload_sha256": "71f71bb49d064da6b3589b297bad57d56a94cef0062d4965cfffc6e69fbe6e31"
       },
       "deterministic_checks": {
@@ -13410,28 +13410,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-miketz-5676-03-09",
-      "connection_class": "citation",
-      "target_object_id": "cit-miketz-5676-03-09",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:15-17:3",
-        "candidate_sefaria_ref": "Siddur Rashi 473:2",
-        "input_payload_sha256": "e00e65dcb553980df803117ebd06000ead6b70ce80f69e40fbeea8cbb6f243e2"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.85
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-miketz-5676-04-02",
       "connection_class": "citation",
       "target_object_id": "cit-miketz-5676-04-02",
@@ -13487,7 +13465,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:20:1",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
+        "candidate_sefaria_ref": "Shabbat 21b:10-11",
         "input_payload_sha256": "e323a3e74d4f3c0617c9e8a07b0dbc6ce51c32812fe45d9af7a3cc2bd0a7f490"
       },
       "deterministic_checks": {
@@ -13670,7 +13648,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:1-12:6",
-        "candidate_sefaria_ref": "Tur HaArokh, Genesis 42:9:1",
+        "candidate_sefaria_ref": "Bereishit Rabbah 22:4",
         "input_payload_sha256": "7ec32b63739d64b96f4db218967cf2b552e427158909395c7dbaff309280c3dd"
       },
       "deterministic_checks": {
@@ -13868,7 +13846,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:1-12:10",
-        "candidate_sefaria_ref": "Rashi on Exodus 6:16:1",
+        "candidate_sefaria_ref": "Bamidbar Rabbah 15:6",
         "input_payload_sha256": "5962cf6094faf29b69af6874c0bccab014ead7dd58a8868c1d27a16b45a8fa5d"
       },
       "deterministic_checks": {
@@ -14641,28 +14619,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-miketz-5678-01-60",
-      "connection_class": "citation",
-      "target_object_id": "cit-miketz-5678-01-60",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:1-19:16",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Nach 971:13",
-        "input_payload_sha256": "6926fdc4c0705240f9d77379b7798d9202b3761ca4574052ae37baa39ada34db"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-miketz-5678-01-62",
       "connection_class": "citation",
       "target_object_id": "cit-miketz-5678-01-62",
@@ -14850,7 +14806,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:23-25:3",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Nach 745:4",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "43b081185028c48edf4827fe7e96e97ca6f72dab42ac2ce9bec5588d503696a7"
       },
       "deterministic_checks": {
@@ -14865,7 +14821,7 @@
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-miketz-5678-03-04",
@@ -14879,7 +14835,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:23-25:1",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
         "input_payload_sha256": "c9f7e9280641c4284b1bc21f170736351742c4be845d1b1cb567a6050a9c482d"
       },
       "deterministic_checks": {
@@ -15765,7 +15721,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:1-12:6",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Nach 971:13",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "1f1cf9f3ea96a72bfecae5973e036937036365c1fc0e16d0a99a07ea8920f58e"
       },
       "deterministic_checks": {
@@ -15773,7 +15729,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-miketz-5681-01-22",
@@ -16452,62 +16408,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "בסידור האריז\"ל במכת צפרדע מובא לשון דעת דנוקבא בקליפה אף שהכתר נהפך להם לכרת.",
         "independent_target_claim_he": "בפרי עץ חיים מבואר שמכת צפרדע יצאה מיסוד שבמלכות והכתה במוחין דקליפה מקום הדעת שלה.",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-miketz-5673-06-01-016",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-miketz-5673-06-01-016",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:26",
-        "candidate_sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 17",
-        "input_payload_sha256": "92e95f8e9f05f383e7b054ba91af390334eac6cbbfb19ff80a6b59a6cc301485"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.385
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מביא מספרים שפתילות ושמנים הפסולים בשבת וכשרים בחנוכה רומזים לאנשים מגושמים שעולים בחנוכה",
-        "independent_target_claim_he": "המקור מפרש שפתילות ושמנים האסורים בשבת ומותרים בחנוכה רומזים לאנשים בשפל המדרגה שחנוכה מאיר להם",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vag-miketz-5675-01-02-017",
-      "connection_class": "citation",
-      "target_object_id": "cit-vag-miketz-5675-01-02-017",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 6:2",
-        "candidate_sefaria_ref": "Yismach Moshe, Miketz 2:1",
-        "input_payload_sha256": "df7b5dcd71d8c88a2f0d28c0cf6124a6431acc5a9d1403e1c2b3df1bc214310b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.4
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המפרשים תמהים על המדרש שיוסף לא פנה אל רהבים שהרי ביקש עזרה משר המשקים.",
-        "independent_target_claim_he": "בישמח משה מקשה על המדרש שהרי לכאורה יוסף פנה אל רהבים בבקשתו משר המשקים.",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -22654,40 +22554,6 @@
         "verifier_model_tier": "deterministic_curated_witness",
         "independent_source_claim_he": "הבדל קרבנות המקדש מנר חנוכה המאיר בפתח הבית מבלי אחיזת חיצונים",
         "independent_target_claim_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:17",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "2596b68bb6ceb3d272ed8cf96a8c3eed76e58005d84d4ad16e750be0974b35eb"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "מירוק השבטים בשלשת ימי המשמר והארת שבת וחנוכה הפותחת עינים לתשובה",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
         "scores": {
           "shared_anchor": 2.0,
           "conceptual_depth": 4.0,

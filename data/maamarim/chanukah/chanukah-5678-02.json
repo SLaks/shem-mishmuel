@@ -1076,7 +1076,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט הפסוק בקיצורי שמות השם ובשינוי תיבת גביר במקום גבור"
+        "girsa_variant_note_he": "ציטוט הפסוק בקיצורי שמות השם ובשינוי תיבת גביר במקום גבור",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1262,7 +1263,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7571,
+            "relevance": 0.757,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1318,7 +1319,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7204,
+            "relevance": 0.7203,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1431,13 +1432,13 @@
         "audit_id": "aud-cit-chanukah-5678-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.762,
+          "composite_score": 0.7619,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5865,
-            "relevance": 0.7487,
-            "topic_alignment": 0.7776,
+            "relevance": 0.7483,
+            "topic_alignment": 0.7771,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1843,7 +1844,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "אזכור חופשי של כינוי המקרא עיני העדה ביחס לחכמי העדה"
+        "girsa_variant_note_he": "אזכור חופשי של כינוי המקרא עיני העדה ביחס לחכמי העדה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2026,7 +2028,7 @@
       "dibur_hamatchil_he": "וזכו נמי שלשונו של יפת יהי' נאמר באהלי שם, אך היוונים השתמשו במתנה זו לרוע",
       "target_work": {
         "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "קוצק – גור – פשיסחא",
         "court_id": "gur",
@@ -2070,7 +2072,7 @@
       "dibur_hamatchil_he": "וחושך זה יון שהחשיכה עיניהם",
       "target_work": {
         "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "בית קוצק, פשיסחא וגור",
         "court_id": "gur",
@@ -2113,7 +2115,7 @@
       "dibur_hamatchil_he": "כי הנה החושך יכסה ארץ",
       "target_work": {
         "sefer_he": "ישמח משה",
-        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
+        "author_he": "רבי משה טייטלבוים מאוהל",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",

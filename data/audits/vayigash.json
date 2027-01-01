@@ -91,7 +91,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:4:1",
-        "candidate_sefaria_ref": "Midrash Sekhel Tov, Bereshit 44:34:1",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "15a32caaff0b5ab9937c3a1aae1f341df3f8263b02adea05f5925a718ad04844"
       },
       "deterministic_checks": {
@@ -105,7 +105,7 @@
         "independent_target_claim_he": "הילקוט מביא בשם רבי חייא שכל דברי יהודה עד ולא יכול להתאפק היו פיוס ליוסף לבנימין ולאחיו",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5671-02-s01-340",
@@ -1565,19 +1565,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:8-9:1",
-        "candidate_sefaria_ref": "External:פירוש רש\"י",
+        "candidate_sefaria_ref": "Rashi on I Samuel 9:17:1",
         "input_payload_sha256": "8ff17b418e4ed42d5ea377e5c3234b679a72af058f2a752ce147907446bccdea"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5674-03-s01-423",
@@ -2271,7 +2271,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:1-12:2",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 150:2",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "67ff7b90d612a05ea2e4795e276b3098628f743f17cfa3abb274cf7c81818e10"
       },
       "deterministic_checks": {
@@ -2285,7 +2285,7 @@
         "independent_target_claim_he": "ילקוט שמעוני דורש את הפסוק ויגש אליו יהודה על הפסוק מים עמוקים עצה בלב איש במשל הבור",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5676-01-s03-458",
@@ -2521,7 +2521,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:1-18:4",
-        "candidate_sefaria_ref": "Midrash Aggadah, Leviticus 10:1:9",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "7a6bd183d2bc47fb8a132b0439a515b661f13ee2d553e5456a8caa94fcc722c8"
       },
       "deterministic_checks": {
@@ -2535,7 +2535,7 @@
         "independent_target_claim_he": "ילקוט שמעוני מביא שנדב ואביהוא הלכו אחר משה ואהרן ואמרו מתי שני זקנים הללו מתים",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5677-01-s08-468",
@@ -3483,7 +3483,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:1-13:11",
-        "candidate_sefaria_ref": "Zohar, Vayikra 10:4",
+        "candidate_sefaria_ref": "Zohar, Vayikra 10:4-5",
         "input_payload_sha256": "3a116eba11fba6cb139ebb48c47f6e830b1bb44fb62af6c98c4f24d55d1c8a14"
       },
       "deterministic_checks": {
@@ -7419,7 +7419,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:1-12:12",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
+        "candidate_sefaria_ref": "Rosh Hashanah 27a:2",
         "input_payload_sha256": "b62154254d6ffe269e93e9801646906fbd19b2d3494ac34f661fcbe0e6b64db3"
       },
       "deterministic_checks": {
@@ -8549,28 +8549,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:14",
         "candidate_sefaria_ref": "Pesachim 87b:14",
         "input_payload_sha256": "61aaf95d3661aa0242e52e5f344947c45c789deb87ae63787888fa54b00a1570"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vayigash-5678-01-s17-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayigash-5678-01-s17-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:17",
-        "candidate_sefaria_ref": "Zohar, Terumah 14:4",
-        "input_payload_sha256": "906ae692b7d9725c3ce50fb20b52a7eb33d1f764cf990a79799390bbd328ee90"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -15582,7 +15560,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:1-13:5",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 143:3",
+        "candidate_sefaria_ref": "Bereshit Rabbah 84:21",
         "input_payload_sha256": "cb8b5ed73feaebd83fd319f048ab36bcc7ab5f52790f95b8f67d92915bf04ecf"
       },
       "deterministic_checks": {
@@ -17584,108 +17562,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:4",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "7a644107c584fd82e9382909f9c08d938a37120ffc7e3efb2a042ec43935f486"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5671-03-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5671-03-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:5",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "6a652a3abc8fc5f869265284fa278465e22c74aba651160df11827f562eb6dea"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:7",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "52b6b4a52ff460f644a14b80dcc3477943f34cdf216c9a4abb042022546b446f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-par-pp-vayigash-5672-03-s01-imrei-emet-tzafnat-pan",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-pp-vayigash-5672-03-s01-imrei-emet-tzafnat-pan",
@@ -17714,40 +17590,6 @@
           "conceptual_depth": 3.0,
           "pedagogical_value": 2.0,
           "total": 6.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:8",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "fb1294e5496658774655f6fb460171cf505955c372e1f95e25c990cce3d15450"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
         },
         "notes": "Verified multi-granularity Beit Midrash parallel."
       },
@@ -17816,40 +17658,6 @@
           "conceptual_depth": 3.0,
           "pedagogical_value": 2.0,
           "total": 6.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5672-05-s02-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5672-05-s02-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:14",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "a281872b4f9d81e2cea0357ea82ebb4c54b24d8a03a03eff41a049313c45725f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
         },
         "notes": "Verified multi-granularity Beit Midrash parallel."
       },
@@ -18026,40 +17834,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-par-pp-vayigash-5676-02-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5676-02-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "4ca6c2c40b4f7ac461bba194f747adab1d478e7f6124c45050acefaf426a23d2"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הצגת הקושיות על שתיקת האחים וחלוקת ההתוודעות ודחיית תירוץ המפרשים",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-par-pp-vayigash-5676-02-s01-sefat-emet-miketz-5632",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-pp-vayigash-5676-02-s01-sefat-emet-miketz-5632",
@@ -18156,40 +17930,6 @@
           "conceptual_depth": 3.0,
           "pedagogical_value": 2.0,
           "total": 6.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:10",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "16a317c76b0f80bf5aee1c21dba8c7f72ccdf169106515157785c9958d6b3605"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
         },
         "notes": "Verified multi-granularity Beit Midrash parallel."
       },
@@ -18536,40 +18276,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-par-pp-vayigash-5679-02-s01-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5679-02-s01-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:14",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "4ffff0faca06ac28e67c524c9fedaf262d835f790e18fe93260c0ec5544ce605"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-par-pp-vayigash-5679-02-s01-sefat-emet-miketz-5632",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-pp-vayigash-5679-02-s01-sefat-emet-miketz-5632",
@@ -18593,40 +18299,6 @@
         "verifier_model_tier": "deterministic_curated_witness",
         "independent_source_claim_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו",
         "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:6",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "a1e90bc426209af792200ba678ed55066396cd3d2f013a34a1000535dfc13b9e"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
         "scores": {
           "shared_anchor": 2.0,
           "conceptual_depth": 4.0,
@@ -30466,40 +30138,6 @@
           "total": 6
         },
         "notes": "זהו המקור המדרשי המפורש שעליו מיוסד המאמר ובו המשך המעשה בהתוודעות יוסף לאחיו."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-vayigash-5680-02-01",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-vayigash-5680-02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:5-6:2",
-        "candidate_sefaria_ref": "Shem MiShmuel, Vayigash 10:5-6",
-        "input_payload_sha256": "c7e49850bc822a44b66e520328053aabdff9dc73212bd2549dcdf8e924a19439"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.15
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יעקב ביקש להמשיך שפע בראיית יוסף ושלח את יהודה להכין כלי מוכן לקבלת ההשפעה.",
-        "independent_target_claim_he": "שפע מלמעלה אינו נמשך אלא כשיש כלי מקבל מוכן ומתוקן כפי שהכינו משה ושמואל.",
-        "scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "notes": "שני הקטעים מבססים את שליחת יהודה על הצורך בכלי מוכן לקבלת שפע."
       },
       "verdict": "accepted"
     },

@@ -2316,28 +2316,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-iv-vayeshev-5679-01-s05-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vayeshev-5679-01-s05-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:5",
-        "candidate_sefaria_ref": "Job 3:26",
-        "input_payload_sha256": "8dd215c64c4d873fc567f42821f6ba01b0ef7fe963ae674f24f26e4fbbe5622a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.97
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-iv-vayeshev-5679-01-s06-01",
       "connection_class": "citation",
       "target_object_id": "cit-iv-vayeshev-5679-01-s06-01",
@@ -2855,7 +2833,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:19-20:2",
-        "candidate_sefaria_ref": "Bereshit Rabbah 89:2",
+        "candidate_sefaria_ref": "Bereshit Rabbah 89:3",
         "input_payload_sha256": "e3288771d7d24f8fde707dbe008cf3a4220291eef9652656402e6e98c1fcef8e"
       },
       "deterministic_checks": {
@@ -2943,7 +2921,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:14-15:1",
-        "candidate_sefaria_ref": "Zohar Chadash, Vayeshev 16",
+        "candidate_sefaria_ref": "Ezekiel 37:26",
         "input_payload_sha256": "8780691c5d02b3f49cb181dddb149c44700bec641184be438bb619926a2f3436"
       },
       "deterministic_checks": {
@@ -3702,28 +3680,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vayeshev-5681-01-s05-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayeshev-5681-01-s05-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:5",
-        "candidate_sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
-        "input_payload_sha256": "c77a63d42b7eb19eee3a8b0ba00c0518cfe47fdae916d0287f1deaaa89d1796f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vayeshev-5682-01-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5682-01-s02-01",
@@ -4065,7 +4021,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:12",
-        "candidate_sefaria_ref": "Otzar Midrashim, The Book of Zerubavel 1:4",
+        "candidate_sefaria_ref": "Bereshit Rabbah 88:1",
         "input_payload_sha256": "2a3e2f1146356c036d0aa7109148956690ba22aa1a16f87def891dddcc46f2c4"
       },
       "deterministic_checks": {
@@ -10590,7 +10546,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:13",
-        "candidate_sefaria_ref": "Midrash Sekhel Tov, Bereshit 37:2:9",
+        "candidate_sefaria_ref": "Bereshit Rabbah 84:7",
         "input_payload_sha256": "fdb037e77971a4045a63237376a5b5af808e0be1d11546b8befe781cbe470f0f"
       },
       "deterministic_checks": {
@@ -11176,7 +11132,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:17",
-        "candidate_sefaria_ref": "Keritot 15a:28-15b:2",
+        "candidate_sefaria_ref": "Mishnah Keritot 3:8",
         "input_payload_sha256": "5d9ad78546cf05374f96de5f18165853a8557c2f08806bc4f59552134cd76199"
       },
       "deterministic_checks": {
@@ -11190,7 +11146,7 @@
         "independent_target_claim_he": "במשנה כריתות מופיע הסיפור על מכי שחין שחותך עד שמניח כשערה ותוחבו בסירה והלה עושה פסחו.",
         "notes": "במשנה שם הגירסא: היו מכי שחין... עד שהוא מניח בו כשערה ותוחבו בסירה והוא נמשך... והלה עושה פסחו."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vayeshev-5673-01-s17-04",
@@ -15049,7 +15005,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Nach 971:13",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "0159f281cf2c7129037bdcde885f0342ec3e94f392ea779ea620b8756a049d4e"
       },
       "deterministic_checks": {
@@ -15063,7 +15019,7 @@
         "independent_target_claim_he": "בראשית רבה דורש את הפסוק כי גם במלכותו נולד רש על פוטיפרע שבמלכותו של יוסף נולדה רשתו.",
         "notes": "בנוסח ספריא כתוב \"נולדה רשתו של פוטיפרע\" בלשון נקבה ובכתיב \"פוטיפרע\" (לעומת \"נולד... פוטיפר\" בשם משמואל)."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayeshev-5674-01-s17-14",
@@ -21297,7 +21253,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:14",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Nach 569:7",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "eab8998bf67581b83b8d7760a644151e2eced37e396a07afae907f6cc94db2d7"
       },
       "deterministic_checks": {
@@ -21311,7 +21267,7 @@
         "independent_target_claim_he": "אמר רב אחא כהדא תרנגולתא דמנענה גרמה (נוסח אחר: דמנערה אגפה) מן קטמא על הפסוק התנערי מעפר קומי",
         "notes": "במדרש הגירסה דמנענה גרמה ובנוסח אחר דמנערה אגפה מן קטמא, לעומת דמנערא גפה מן קיטמא בשם משמואל"
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayeshev-5677-01-s14-06",
@@ -25719,7 +25675,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:5",
-        "candidate_sefaria_ref": "Bereshit Rabbah 84:3",
+        "candidate_sefaria_ref": "Job 3:26",
         "input_payload_sha256": "e4c9feec60888f0671951b074ee2be285e8a9941becb67284954bb649fef3166"
       },
       "deterministic_checks": {

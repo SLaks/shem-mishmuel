@@ -5779,6 +5779,321 @@
           "יתר"
         ]
       }
+    },
+    {
+      "rule_id": "colloc_shem_hashem_shoreh",
+      "stem": "שם",
+      "target_pointed": "שֵׁם",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "ה'",
+        "ה׳"
+      ],
+      "require_window": {
+        "radius": 4,
+        "match_proclitics": true,
+        "stems": [
+          "שורה",
+          "נסתלק",
+          "שנסתלק"
+        ]
+      },
+      "forbid_window": {
+        "radius": 3,
+        "match_proclitics": false,
+        "tokens": [
+          "מבטחו",
+          "אשר"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_shebesamim_motzaei_shabbat",
+      "stem": "שבשמים",
+      "target_pointed": "שֶׁבְּשָׂמִים",
+      "allow_proclitics": false,
+      "require_next": [
+        "למוצאי"
+      ]
+    },
+    {
+      "rule_id": "colloc_immo_impossible_immiu",
+      "stem": "עמו",
+      "target_pointed": "עִמּוֹ",
+      "allow_proclitics": false,
+      "require_chosen_contains": [
+        "עִמִּו"
+      ]
+    },
+    {
+      "rule_id": "colloc_anav_letter_permutation",
+      "stem": "ענו",
+      "target_pointed": "עָנָו",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "require_window": {
+        "radius": 3,
+        "match_proclitics": true,
+        "stems": [
+          "עון",
+          "אותיות",
+          "צירוף"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_mera_letov",
+      "stem": "מרע",
+      "target_pointed": "מֵרַע",
+      "allow_proclitics": false,
+      "require_next": [
+        "לטוב"
+      ]
+    },
+    {
+      "rule_id": "colloc_lehachayot_et",
+      "stem": "להחיות",
+      "target_pointed": "לְהַחֲיוֹת",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "את",
+        "עם",
+        "נפש"
+      ]
+    },
+    {
+      "rule_id": "colloc_tirtzeh_lichyot",
+      "stem": "לחיות",
+      "target_pointed": "לִחְיוֹת",
+      "allow_proclitics": false,
+      "require_prev": [
+        "תרצה",
+        "ירצה",
+        "רוצה"
+      ]
+    },
+    {
+      "rule_id": "colloc_bameh_lizkot",
+      "stem": "במה",
+      "target_pointed": "בַּמֶּה",
+      "allow_proclitics": false,
+      "require_next": [
+        "לזכות",
+        "זכה",
+        "זכו",
+        "יזכה"
+      ]
+    },
+    {
+      "rule_id": "colloc_mikra_maleh",
+      "stem": "מלא",
+      "target_pointed": "מָלֵא",
+      "allow_proclitics": false,
+      "require_prev": [
+        "מקרא",
+        "ומקרא",
+        "שמקרא"
+      ]
+    },
+    {
+      "rule_id": "colloc_tachanunei_yehudah",
+      "stem": "תחנוני",
+      "target_pointed": "תַּחֲנוּנֵי",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "מ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "יהודה",
+        "יוסף",
+        "משה",
+        "ישראל"
+      ]
+    },
+    {
+      "rule_id": "colloc_chachmei_uzkeinei",
+      "stem": "חכמי",
+      "target_pointed": "חַכְמֵי",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ל",
+        "ב",
+        "מ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "וזקיני",
+        "וזקני",
+        "ישראל",
+        "הדור"
+      ]
+    },
+    {
+      "rule_id": "colloc_bemaalah_haelyonah",
+      "stem": "במעלה",
+      "target_pointed": "בְּמַעֲלָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "העליונה",
+        "עליונה",
+        "גבוהה",
+        "יתירה"
+      ]
+    },
+    {
+      "rule_id": "colloc_lo_met_ela",
+      "stem": "מת",
+      "target_pointed": "מֵת",
+      "allow_proclitics": false,
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "לא"
+      ],
+      "require_next": [
+        "אלא",
+        "יעקב"
+      ]
+    },
+    {
+      "rule_id": "colloc_richak_hashem_et",
+      "stem": "רחק",
+      "target_pointed": "רִחַק",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "require_next": [
+        "ה'",
+        "ה׳"
+      ],
+      "require_window": {
+        "radius": 4,
+        "match_proclitics": false,
+        "stems": [
+          "האדם",
+          "העזובה"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_vehigid_hu_zal",
+      "stem": "והגיד",
+      "target_pointed": "וְהִגִּיד",
+      "allow_proclitics": false,
+      "require_next": [
+        "הוא",
+        "רבינו",
+        "אאמו\"ר"
+      ]
+    },
+    {
+      "rule_id": "colloc_la_ivrei_alma",
+      "stem": "איברי",
+      "target_pointed": "אִיבְרֵי",
+      "allow_proclitics": false,
+      "require_prev": [
+        "לא"
+      ]
+    },
+    {
+      "rule_id": "colloc_yotzin_bashir_unimshachin",
+      "stem": "בשיר",
+      "target_pointed": "בַּשִּׁיר",
+      "allow_proclitics": false,
+      "require_prev": [
+        "יוצאין",
+        "יוצאים",
+        "ונמשכין",
+        "ונמשכים",
+        "נמשכין"
+      ]
+    },
+    {
+      "rule_id": "colloc_mikoved_avodah",
+      "stem": "מכבד",
+      "target_pointed": "מִכֹּבֶד",
+      "allow_proclitics": false,
+      "require_next": [
+        "עבודה",
+        "העבודה",
+        "מלחמה",
+        "המלחמה",
+        "ראש"
+      ]
+    },
+    {
+      "rule_id": "colloc_chatzvu_lahem_borot",
+      "stem": "חצבו",
+      "target_pointed": "חָצְבוּ",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "להם"
+      ]
+    },
+    {
+      "rule_id": "colloc_mazal_bigdi",
+      "stem": "בגדי",
+      "target_pointed": "בִּגְדִי",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": [
+          "מזל",
+          "טבת",
+          "תקופת"
+        ]
+      },
+      "forbid_next": [
+        "כהונה",
+        "קודש",
+        "לבן",
+        "שבת",
+        "יום",
+        "עשו",
+        "החמודות"
+      ]
+    },
+    {
+      "rule_id": "colloc_vetzar_bahem_gedi",
+      "stem": "גדי",
+      "target_pointed": "גְּדִי",
+      "allow_proclitics": false,
+      "require_window": {
+        "radius": 4,
+        "match_proclitics": true,
+        "stems": [
+          "מזל",
+          "טבת",
+          "וצר"
+        ]
+      }
     }
   ],
   "homograph_traps": [
@@ -5837,6 +6152,22 @@
     {
       "pattern": "יַרְחִין דְּעָשׂוּ",
       "message": "Wrong homograph יַרְחִין דְּעָשׂוּ instead of יַרְחִין דְּעֵשָׂו"
+    },
+    {
+      "pattern": "עִמִּו",
+      "message": "Phonologically impossible dual-vowel עִמִּו instead of עִמּוֹ"
+    },
+    {
+      "pattern": "שֶׁבַּשָּׁמַיִם לְמוֹצָאֵי שַׁבָּת",
+      "message": "Wrong homograph שֶׁבַּשָּׁמַיִם instead of Havdalah שֶׁבְּשָׂמִים לְמוֹצָאֵי שַׁבָּת"
+    },
+    {
+      "pattern": "אֵין שָׂם ה' שׁוֹרֶה",
+      "message": "Wrong homograph שָׂם ה' instead of שֵׁם ה' שׁוֹרֶה"
+    },
+    {
+      "pattern": "מִכַּבֵּד עֲבוֹדָה",
+      "message": "Wrong homograph מִכַּבֵּד עֲבוֹדָה instead of מִכֹּבֶד עֲבוֹדָה"
     }
   ]
 }

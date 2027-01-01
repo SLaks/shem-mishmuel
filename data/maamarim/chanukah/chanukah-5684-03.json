@@ -1174,8 +1174,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6413,
-            "topic_alignment": 0.6241,
+            "relevance": 0.6412,
+            "topic_alignment": 0.6242,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1232,7 +1232,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.6823,
+            "relevance": 0.6822,
             "topic_alignment": 0.5024,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1308,7 +1308,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
       "angle_id": "ang-b5248c19",
-      "angle_label_he": "מעלת יוסף בקידוש במותר בביקורת אחיו ובחטא כי אם זכרתני",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
@@ -1981,8 +1980,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3683,
-            "relevance": 0.5638,
-            "topic_alignment": 0.5431,
+            "relevance": 0.5639,
+            "topic_alignment": 0.543,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2033,7 +2032,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.617,
-            "relevance": 0.2738,
+            "relevance": 0.2737,
             "topic_alignment": 0.7213,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2327,7 +2326,7 @@
       "dibur_hamatchil_he": "ונראה דהנה ההפרש בין מכת חרב לקשת, שחרב מכה בסמוך לו וקשת שולט למרחוק",
       "target_work": {
         "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "קוצק – גור – פשיסחא",
         "court_id": "gur",
@@ -2461,7 +2460,7 @@
       "dibur_hamatchil_he": "כי דרכתי לי יהודה קשת מלאתי אפרים",
       "target_work": {
         "sefer_he": "מדרש שכל טוב",
-        "author_he": "חז\"ל",
+        "author_he": "רבי מנחם בן שלמה",
         "intellectual_stream": "parshanut_aggadah",
         "stream_label_he": "פרשנות המקרא ואגדתא",
         "reliability": "primary"
@@ -2540,7 +2539,13 @@
       ]
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "yosef-vs-yavan-inner-point",
+      "centrality": "core",
+      "distinctive_contribution_he": "הזהירות מן האסור מגינה כחרב בתוך הגבול וההתקדשות במותר מרחיבה את הקדושה למרחוק כקשת ולהבת יוסף, וכל פגם בקדושה יתרה מוסר את מידת הקשת לשליטת אומות העולם."
+    }
+  ],
   "self_refs": [
     {
       "self_ref_id": "sref-chanukah-5684-03-s01-198",

@@ -455,16 +455,6 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 22,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 156,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 423,
             "replace_len": 0,
             "text": "”"
@@ -1138,17 +1128,17 @@
       "citation_id": "cit-vag-shemos-5674-05-02-013",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 16,
+        "char_start": 22,
         "char_end": 203,
-        "exact_text": "ברכות לעולם ירגיז אדם יצה\"ט על יצה\"ר אם נצחו מוטב ואם לאו יעסוק בתורה, אם נצחו מוטב ואם לאו יקרא ק\"ש אם נצחי מוטב ואם לאו יזכור לו יום המיתה, והמפרשים דקדקו למה לא יזכור לו תיכף יום המיתה"
+        "exact_text": "לעולם ירגיז אדם יצה\"ט על יצה\"ר אם נצחו מוטב ואם לאו יעסוק בתורה, אם נצחו מוטב ואם לאו יקרא ק\"ש אם נצחי מוטב ואם לאו יזכור לו יום המיתה, והמפרשים דקדקו למה לא יזכור לו תיכף יום המיתה"
       },
-      "category": "acharonim_chassidus",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "diyuk_wording",
-      "display_ref_he": "באר מים חיים, דברים כ״א:י׳:ה׳",
-      "sefaria_ref": "Be'er Mayim Chaim, Deuteronomy 21:10:5",
-      "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Deuteronomy_21.10.5",
-      "canonical_excerpt_he": "...עם האדם והאדם יוצא לקראתו למלחמה. והנה חז\"ל אמרו (ברכות ה'.) לעולם ירגיז אדם יצר טוב על יצר הרע כו' אם נצחו מוטב ואם לא יעסוק בתורה אם נצחו מוטב ואם לאו יקרא קריאת שמע אם נצחו מוטב ואם לאו יזכור לו יום המיתה. ונודע קושית המפרשים שם למה לא יזכור לו יום המיתה תיכף ולא יצטרך לעצות אחרות כלל. וכבר כתבנו במקום אחר בפירושו שהוא להורות דרך הישרה שיבור לו האדם. כי מודעת לכל משכיל מעלת העובד מאהבה על העובד מיראה בכל המעלות שמנו חז\"ל בכמה מקומות. כי העובד מיראה הנה את עצמו דורש וכל כוונתו לעבוד לעצמו שירא שלא יגיע לו עונש בעולם הזה או בעולם הבא....",
+      "display_ref_he": "ברכות ה׳ ע״א",
+      "sefaria_ref": "Berakhot 5a:2",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "canonical_excerpt_he": "אָמַר רַבִּי לֵוִי בַּר חָמָא, אָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: לְעוֹלָם יַרְגִּיז אָדָם יֵצֶר טוֹב עַל יֵצֶר הָרַע, שֶׁנֶּאֱמַר: ״רִגְזוּ וְאַל תֶּחֱטָאוּ״ אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יַעֲסוֹק בַּתּוֹרָה, שֶׁנֶּאֱמַר: ״אִמְרוּ בִלְבַבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִקְרָא קְרִיאַת שְׁמַע, שֶׁנֶּאֱמַר: ״עַל מִשְׁכַּבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִזְכּוֹר לוֹ יוֹם הַמִּיתָה, שֶׁנֶּאֱמַר: ״וְדֹמּוּ סֶלָה״.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "attribution_note_he": "קושית המפרשים הידועה על מאמר חזל בברכות ה מדוע לא יזכור לו תיכף יום המיתה מובאת בבאר מים חיים ובמפרשים נוספים",
@@ -1163,26 +1153,25 @@
         "audit_id": "aud-cit-vag-shemos-5674-05-02-013",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6033,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "composite_score": 0.7305,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8944,
+            "lexical_fidelity": 0.8362,
             "relevance": 0.9,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.72
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Deuteronomy_21.10.5",
       "motif_id": "motif-berakhot-5a-kdkv-yzkr-7c5430",
       "collective_witnesses": [
         {
@@ -1220,76 +1209,24 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Deuteronomy_21.10.5",
+      "source_license_url": "https://www.sefaria.org/Berakhot_5a.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Deuteronomy_21.10.5",
-      "quote_spans": [
-        [
-          64,
-          260
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-cue-shemos-5674-05-s02-100",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 22,
-        "char_end": 156,
-        "exact_text": "לעולם ירגיז אדם יצה\"ט על יצה\"ר אם נצחו מוטב ואם לאו יעסוק בתורה, אם נצחו מוטב ואם לאו יקרא ק\"ש אם נצחי מוטב ואם לאו יזכור לו יום המיתה"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "ברכות ה׳ ע״א",
-      "sefaria_ref": "Berakhot 5a:2",
-      "sefaria_url": "https://www.sefaria.org/Berakhot_5a.2",
-      "canonical_excerpt_he": "אָמַר רַבִּי לֵוִי בַּר חָמָא, אָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: לְעוֹלָם יַרְגִּיז אָדָם יֵצֶר טוֹב עַל יֵצֶר הָרַע, שֶׁנֶּאֱמַר: ״רִגְזוּ וְאַל תֶּחֱטָאוּ״ אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יַעֲסוֹק בַּתּוֹרָה, שֶׁנֶּאֱמַר: ״אִמְרוּ בִלְבַבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִקְרָא קְרִיאַת שְׁמַע, שֶׁנֶּאֱמַר: ״עַל מִשְׁכַּבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִזְכּוֹר לוֹ יוֹם הַמִּיתָה, שֶׁנֶּאֱמַר: ״וְדֹמּוּ סֶלָה״.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-shemos-5674-05-s02-100",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7324,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8157,
-            "relevance": 0.9369,
-            "topic_alignment": 0.8762,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+      "source_version_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Be'er Mayim Chaim, Deuteronomy 21:10:5",
+          "display_he": "באר מים חיים, דברים כ״א:י׳:ה׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
         }
-      },
+      ],
       "quote_spans": [
         [
           68,
           413
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_5a.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_5a.2",
-      "angle_id": "ang-c9d7724a",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-shemos-5674-05-s02-01",
@@ -1376,12 +1313,12 @@
         "audit_id": "aud-cit-shemos-5674-05-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8374,
+          "composite_score": 0.8373,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.717,
-            "relevance": 0.8882,
+            "relevance": 0.8879,
             "topic_alignment": 0.7993,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1452,7 +1389,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.7266,
+            "relevance": 0.7265,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1631,7 +1568,7 @@
       "dibur_hamatchil_he": "ויען משה ויאמר והן לא יאמינו וגו'",
       "target_work": {
         "sefer_he": "מי השילוח",
-        "author_he": "רבי מרדכי יוסף ליינר מאיזביצה",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
         "intellectual_stream": "izhbitz_radzin_lublin",
         "stream_label_he": "איזביצה, ראדזין ולובלין",
         "court_id": "izbica",

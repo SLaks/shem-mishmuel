@@ -1920,12 +1920,12 @@
         "audit_id": "aud-cit-cue-vayigash-5675-01-s02-429",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9344,
+          "composite_score": 0.9343,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9259,
-            "relevance": 0.9104,
+            "relevance": 0.9103,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2223,7 +2223,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5033,
             "relevance": 0.6671,
-            "topic_alignment": 0.6337,
+            "topic_alignment": 0.6336,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2240,7 +2240,7 @@
       "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
       "apparatus_tier": "makor",
       "angle_id": "ang-d448a7a2",
-      "angle_label_he": "טעם ההדלקה מבחוץ ובשמאל שאור שמעל הטבע דוחה את החיצונים"
+      "angle_label_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין"
     },
     {
       "citation_id": "cit-vayigash-5675-01-08",
@@ -2537,7 +2537,7 @@
       "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
-      "angle_id": "ang-3fddc416",
+      "angle_id": "ang-5d36c982",
       "expounding_sources": [
         {
           "sefaria_ref": "Chanukat HaTorah 41:1",
@@ -2556,7 +2556,8 @@
           289
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_label_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם"
     },
     {
       "citation_id": "cit-vag-vayigash-5675-01-07-013",
@@ -2910,23 +2911,21 @@
         "audit_id": "aud-cit-vayigash-5675-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8234,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9125,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2934,7 +2933,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_37.16-19",
       "angle_id": "ang-4c73bd60",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "expounding_sources": [
         {
           "sefaria_ref": "Be'er Mayim Chaim, Genesis 38:1:1",
@@ -3059,7 +3057,8 @@
         }
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "בְּהָרֵ֣י יִשְׂרָאֵ֔ל וּמֶ֧לֶךְ אֶחָ֛ד יִהְיֶ֥ה לְכֻלָּ֖ם לְמֶ֑לֶךְ וְלֹ֤א (יהיה) [יִֽהְיוּ־]עוֹד֙ לִשְׁנֵ֣י"
+      "ellipsis_tail_he": "בְּהָרֵ֣י יִשְׂרָאֵ֔ל וּמֶ֧לֶךְ אֶחָ֛ד יִהְיֶ֥ה לְכֻלָּ֖ם לְמֶ֑לֶךְ וְלֹ֤א (יהיה) [יִֽהְיוּ־]עוֹד֙ לִשְׁנֵ֣י",
+      "angle_label_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד"
     },
     {
       "citation_id": "cit-vayigash-5675-01-23",
@@ -3090,12 +3089,12 @@
         "audit_id": "aud-cit-vayigash-5675-01-23",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6914,
+          "composite_score": 0.6915,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.46,
-            "relevance": 0.7181,
+            "relevance": 0.7185,
             "topic_alignment": 0.6122,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3226,12 +3225,12 @@
         "audit_id": "aud-cit-vayigash-5675-01-29",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7362,
+          "composite_score": 0.7361,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.7906,
+            "relevance": 0.7899,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3417,7 +3416,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.1626,
+            "relevance": 0.1627,
             "topic_alignment": 0.2228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3555,7 +3554,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2595,
+            "relevance": 0.2596,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3629,7 +3628,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.7834,
+            "relevance": 0.7835,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3664,7 +3663,7 @@
           "stance_note_he": "מרחיב ומקשר את לשון המדרש לפשוטו של מקרא בענין האסיפה"
         }
       ],
-      "angle_id": "ang-e46f5938",
+      "angle_id": "ang-9e75bf62",
       "angle_label_he": "הגלות כפירוד יהודה ויוסף והתאחדות הלבבות כעצה לגאולה",
       "apparatus_tier": "makor"
     },
@@ -3829,7 +3828,9 @@
       "source_license_url": "https://www.sefaria.org/Job_25.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_25.2",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-475212f7",
+      "angle_label_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s11-443",
@@ -3865,7 +3866,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5973,
-            "relevance": 0.8942,
+            "relevance": 0.8941,
             "topic_alignment": 0.7059,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4077,12 +4078,12 @@
         "audit_id": "aud-cit-vayigash-5675-01-36",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.759,
+          "composite_score": 0.7591,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.6736,
+            "relevance": 0.6737,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4171,13 +4172,13 @@
         "char_end": 444,
         "exact_text": "וזכור ושמור בדבור אחד נאמרו וזה"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על התורה, דברים ט״ו:י״ב:א׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_15.12.1",
-      "canonical_excerpt_he": "...צרים והציל בכורי ישראל. לכן ראוי לך שכל הבכור אשר יולד בבקרך הזכר תקדש. וסמך לכאן שמור את חדש האביב ועשית פסח. לפי שדיבר ביציאת מצרים ובקידוש הבכורות. וזה היה בחדש ניסן שכתב בו החדש הזה לכם ראש חדשים. לכן אמר בכאן שמור את חדש האביב. וזכרהו ושמרהו. כי זכור ושמור בדבור אחד נאמרו. וכן אמר שמור שימתין כשיבא זה החדש. אחר שהוא מלומד בנסים ובו יצאת ממצרים שתעשה בו קרבן הפסח. וזהו וזבחת פסח לה' אלהיך. וצוה שלא יאכל עליו חמץ. ולפי שבמצרים התיר להם לזבוח את הפסח ולאוכלו שם. לפי שלא היה להם מצוה להתעסק בה. אמר בכאן לא תוכל לזבוח את הפסח באחד שעריך כי אם אל המקום...",
+      "display_ref_he": "ראש השנה כ״ז ע״א",
+      "sefaria_ref": "Rosh Hashanah 27a:2",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
+      "canonical_excerpt_he": "וּשְׁתֵּי חֲצוֹצְרוֹת מִן הַצְּדָדִים. וּתְרֵי קָלֵי מִי מִשְׁתַּמְעִי? וְהָתַנְיָא: ״זָכוֹר״ וְ״שָׁמוֹר״, בְּדִיבּוּר אֶחָד נֶאֶמְרוּ, מַה שֶּׁאֵין הַפֶּה יְכוֹלָה לְדַבֵּר וְאֵין הָאוֹזֶן יְכוֹלָה לִשְׁמוֹעַ! לְכָךְ מַאֲרִיךְ בְּשׁוֹפָר.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -4191,13 +4192,13 @@
         "audit_id": "aud-cit-mem-vayigash-5675-01-s12-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8724,
+          "composite_score": 0.8205,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7625,
-            "relevance": 1.0,
-            "topic_alignment": 0.8347,
+            "lexical_fidelity": 0.6817,
+            "relevance": 0.8944,
+            "topic_alignment": 0.7717,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4209,16 +4210,26 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_15.12.1",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_15.12.1",
+      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
+          "display_he": "צרור המור על התורה, דברים ט״ו:י״ב:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          254,
-          280
+          85,
+          134
         ]
       ],
-      "apparatus_tier": "makor"
+      "angle_id": "ang-2ba9c228",
+      "angle_label_he": "עבודת השבת באיחוד זכור ושמור בסיוע מלאכי השלום"
     },
     {
       "citation_id": "cit-vayigash-5675-01-37",
@@ -4720,7 +4731,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "target_excerpt_he": "ויגש אליו יהודה בי אדני ידבר נא עבדך דבר באזני אדני ואל יחר אפך בעבדך כי כמוך כפרעה. היינו כי יהודה ויוסף היו שני מדות מחולקים, כי יוסף היה מדתו יראת שמים וגדר שלא לצאת חוץ מן הקו וההלכה, ויהודה היה מדתו שמסר נפשו תמיד לברר עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני.",
       "relationship_type": "dialectical_contrast",
       "rhetorical_stance": "plugta_counter_thesis",
       "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -4755,7 +4766,7 @@
       "dibur_hamatchil_he": "ומעתה נבוא לפרש דברי מדר\"ת",
       "target_work": {
         "sefer_he": "שני לוחות הברית (של״ה)",
-        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "author_he": "רבי ישעיה הורוביץ (השל\"ה)",
         "intellectual_stream": "mussar_machshavah",
         "stream_label_he": "מוסר ומחשבה",
         "reliability": "primary"
@@ -5088,7 +5099,7 @@
           "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
           "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
           "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "excerpt_he": "ויגש אליו יהודה בי אדני ידבר נא עבדך דבר באזני אדני ואל יחר אפך בעבדך כי כמוך כפרעה. היינו כי יהודה ויוסף היו שני מדות מחולקים, כי יוסף היה מדתו יראת שמים",
           "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
         }
       ]
@@ -5136,7 +5147,7 @@
       "blueprint_step_id": "p5-m1",
       "dibur_hamatchil_he": "ולפי\"ז יש לומר דכל ענין",
       "title_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
-      "synthesis_he": "סוטה ל״ו ע״ב: המקור המרכזי בסוגיא: סוטה ל״ו ע״ב. · חנוכת התורה מ״א:א׳: חנוכת התורה מבאר את הגמרא בסוטה על עמידת יוסף בניסיון אשת פוטיפר וזכותו להיכתב על אבני האפוד. · דברי סופרים כ״ג:א׳: ראה בדברי סופרים כיצד עמידת יוסף בסור מרע במצרים גודרת את כל קומת ישראל",
+      "synthesis_he": "סוטה ל״ו ע״ב: ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם · חנוכת התורה מ״א:א׳: חנוכת התורה מבאר את הגמרא בסוטה על עמידת יוסף בניסיון אשת פוטיפר וזכותו להיכתב על אבני האפוד. · דברי סופרים כ״ג:א׳: ראה בדברי סופרים כיצד עמידת יוסף בסור מרע במצרים גודרת את כל קומת ישראל",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -5145,7 +5156,7 @@
           "sefaria_ref": "Sotah 36b:10",
           "source_url": "https://www.sefaria.org/Sotah_36b.10",
           "excerpt_he": "אָמַר רַב חָנָא בַּר בִּיזְנָא אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר — הוֹסִיפוּ עָלָיו אוֹת אַחַת מִשְּׁמוֹ",
-          "note_he": "המקור המרכזי בסוגיא: סוטה ל״ו ע״ב."
+          "note_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם"
         },
         {
           "stratum": "rishonim_supercommentaries",

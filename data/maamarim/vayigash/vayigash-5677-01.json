@@ -1311,7 +1311,6 @@
           "resolves_step_id": "p6-m1",
           "linked_parallel_ids": [
             "par-pp-vayigash-5677-01-s10-sefat-emet-miketz-5632",
-            "par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
             "par-pp-vayigash-5677-01-s10-toldot-pshischa-elders"
           ],
           "linked_citation_ids": [
@@ -3040,10 +3039,11 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5677-01-s04-467",
-          "sefaria_ref": "Midrash Aggadah, Leviticus 10:1:9",
-          "display_he": "מדרש אגדה, ויקרא י׳:א׳:ט׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "sefaria_ref": "External:מדרש חז\"ל",
+          "display_he": "מדרש חז\"ל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-1e016fbe71"
         }
       ],
       "quote_spans": [
@@ -3099,38 +3099,36 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש אגדה, ויקרא י׳:א׳:ט׳",
-      "sefaria_ref": "Midrash Aggadah, Leviticus 10:1:9",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Leviticus_10.1.9",
-      "canonical_excerpt_he": "וכבר היו משה ואהרן מהלכים בדרך, ונדב ואביהוא היו מהלכים אחריהם, אמרו נדב ואביהוא אימתי ימותו שני זקנים הללו ואני ואתה ננהיג את הדור, אמר להם הקב\"ה נראה מי קובר את מי. ר' ירמיה אומר בארבעה מקומות הזכיר מיתת בני אהרן, ובכל מקום מזכיר סורחנן, ללמדך שלא מתו אלא על ההקרבה, ועל שנכנסו בלא עצה, ועל אש זרה. ר' אליעזר המודעי אומר כמה חביבין צדיקים לפני מי שאמר והיה העולם, שכל מקום שהזכיר מיתתן מזכיר סורחנן, להודיעך שלא היתה בהם אלא עון זה בלבד, והלא דברים קל וחומר, אם בשעת הכעס חס עליהם הקב\"ה, בשעת רצון על אחת כמה וכמה:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "מדרש חז\"ל",
+      "sefaria_ref": "External:מדרש חז\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_exact",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5677-01-s04-467",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8271,
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6938,
-            "relevance": 0.9,
-            "topic_alignment": 0.7812,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
       "chain_children": [
@@ -3142,10 +3140,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Aggadah,_Leviticus_10.1.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Leviticus_10.1.9",
       "angle_id": "ang-50703c68",
       "angle_label_he": "הבאת ביאור הישמח משה בהבדל שבין צדיקי בתי גואי לבתי בראי",
       "expounding_sources": [
@@ -3161,16 +3155,15 @@
         }
       ],
       "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          32,
-          55
-        ],
-        [
-          87,
-          131
-        ]
-      ]
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Midrash Aggadah, Leviticus 10:1:9",
+          "display_he": "מדרש אגדה, ויקרא י׳:א׳:ט׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-1e016fbe71"
     },
     {
       "citation_id": "cit-vayigash-5677-01-04",
@@ -3370,7 +3363,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5113,
-            "relevance": 0.8087,
+            "relevance": 0.8086,
             "topic_alignment": 0.6388,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4442,7 +4435,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3675,
-            "relevance": 0.5231,
+            "relevance": 0.5229,
             "topic_alignment": 0.2597,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4933,7 +4926,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2331,
+            "relevance": 0.2332,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4993,7 +4986,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.7737,
+            "relevance": 0.7736,
             "topic_alignment": 0.2857,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5158,7 +5151,7 @@
       "dibur_hamatchil_he": "מים עמוקים עצה בלב איש",
       "target_work": {
         "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "בית קוצק, פשיסחא וגור",
         "court_id": "gur",
@@ -5315,7 +5308,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "target_excerpt_he": "ויגש אליו יהודה בי אדני ידבר נא עבדך דבר באזני אדני ואל יחר אפך בעבדך כי כמוך כפרעה. היינו כי יהודה ויוסף היו שני מדות מחולקים, כי יוסף היה מדתו יראת שמים וגדר שלא לצאת חוץ מן הקו וההלכה, ויהודה היה מדתו שמסר נפשו תמיד לברר עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני.",
       "relationship_type": "dialectical_contrast",
       "rhetorical_stance": "plugta_counter_thesis",
       "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -5388,51 +5381,6 @@
       "sugya_dossier_id": "dos-fe4dbc8811",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
-    },
-    {
-      "parallel_id": "par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
-      "tier": "iyun",
-      "seg_index": 10,
-      "dibur_hamatchil_he": "כבר אמרנו בפרשיות הקודמות שיוסף הוא בחי'",
-      "target_work": {
-        "sefer_he": "פרי צדיק",
-        "author_he": "רבי צדוק הכהן מלובלין",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "lublin_kozhnitz"
-      },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
-      "relationship_type": "parallel_synthesis",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-      },
-      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
-      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "blueprint_step_ids": [
-        "p10-m1"
-      ],
-      "sugya_dossier_id": "dos-fe4dbc8811",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
     },
     {
       "parallel_id": "par-pp-vayigash-5677-01-s10-toldot-pshischa-elders",
@@ -5852,7 +5800,7 @@
       "blueprint_step_id": "p10-m1",
       "dibur_hamatchil_he": "והנה כבר אמרנו בפרשיות הקודמות",
       "title_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
-      "synthesis_he": "רש\"י על בראשית ל״ט:ו׳:ג׳: הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה · דברי דוד על רש״י ל״ט:ו׳:א׳: מוכיח מלשון ויהי שסלסול שערו ויופיו החיצוני של יוסף התחדשו בעת ממשלתו במצרים. · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו. · פרי צדיק, בראשית, ויגש י״ג:א׳: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "synthesis_he": "רש\"י על בראשית ל״ט:ו׳:ג׳: הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה · דברי דוד על רש״י ל״ט:ו׳:א׳: מוכיח מלשון ויהי שסלסול שערו ויופיו החיצוני של יוסף התחדשו בעת ממשלתו במצרים. · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו. · שיח שרפי קודש, מעשה בזקני חסידי פשיסחא: [תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -5883,15 +5831,6 @@
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
-          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "biographical_vignette",
           "display_ref_he": "שיח שרפי קודש, מעשה בזקני חסידי פשיסחא",
           "sefaria_ref": "Otzaria:שיח שרפי קודש",
@@ -5901,7 +5840,8 @@
           "is_biographical_bracket": true
         }
       ],
-      "sugya_dossier_id": "dos-fe4dbc8811"
+      "sugya_dossier_id": "dos-fe4dbc8811",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"ט אות א׳"
     },
     {
       "thread_id": "thr-vayigash-5677-01-s14",

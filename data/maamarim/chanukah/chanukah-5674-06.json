@@ -964,9 +964,10 @@
           165
         ]
       ],
-      "angle_id": "ang-7d1701b9",
+      "angle_id": "ang-69b7ae0b",
       "apparatus_tier": "makor",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_label_he": "קושית לבבכם ביצר הטוב ומהות עול מלכות שמים בהקדמת נעשה לנשמע"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s02-02",
@@ -1000,7 +1001,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3665,
-            "relevance": 0.6777,
+            "relevance": 0.6774,
             "topic_alignment": 0.4388,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1220,7 +1221,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6117,
+            "relevance": 0.6116,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1251,38 +1252,38 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על במדבר י״ג:ב׳:א׳",
-      "sefaria_ref": "External:רמב\"ן על במדבר י״ג:ב׳:א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "רמב\"ם, הלכות מלכים ומלחמות י״ב:ב׳",
+      "sefaria_ref": "Mishneh Torah, Kings and Wars 12:2",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Kings_and_Wars_12.2",
+      "canonical_excerpt_he": "...הַמָּשִׁיחַ תִּהְיֶה מִלְחֶמֶת גּוֹג וּמָגוֹג. וְשֶׁקֹּדֶם מִלְחֶמֶת גּוֹג וּמָגוֹג יַעֲמֹד נָבִיא לְיַשֵּׁר יִשְׂרָאֵל וּלְהָכִין לִבָּם. שֶׁנֶּאֱמַר (מלאכי ג, כג) \"הִנֵּה אָנֹכִי שׁלֵחַ לָכֶם אֵת אֵלִיָּה\" וְגוֹ'. וְאֵינוֹ בָּא לֹא לְטַמֵּא הַטָּהוֹר. וְלֹא לְטַהֵר הַטָּמֵא. וְלֹא לִפְסל אֲנָשִׁים שֶׁהֵם בְּחֶזְקַת כַּשְׁרוּת. וְלֹא לְהַכְשִׁיר מִי שֶׁהֻחְזְקוּ פְּסוּלִין. אֶלָּא לָשׂוּם שָׁלוֹם בָּעוֹלָם. שֶׁנֶּאֱמַר (מלאכי ג, כד) \"וְהֵשִׁיב לֵב אָבוֹת עַל בָּנִים\". וְיֵשׁ מִן הַחֲכָמִים שֶׁאוֹמְרִים שֶׁקֹּדֶם בִּיאַת הַמָּשִׁיחַ יָבוֹא אֵלִיָּהוּ....",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.4139,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.2385,
+            "relevance": 0.0282,
+            "topic_alignment": 0.1697,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_provider": "unavailable",
-      "apparatus_tier": "makor",
+      "source_provider": "sefaria",
+      "apparatus_tier": "remez",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Ramban on Numbers 13:2:1",
@@ -1291,8 +1292,11 @@
           "source_text_available": true
         }
       ],
-      "source_text_available": false,
-      "unresolved_source_id": "unres-a2a634ebbb"
+      "source_text_available": true,
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars_12.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars_12.2"
     },
     {
       "citation_id": "cit-chanukah-5674-06-s04-02",
@@ -1538,7 +1542,13 @@
       ]
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "kabalat-ol-malchut-shamayim",
+      "centrality": "supporting",
+      "distinctive_contribution_he": "מהות קבלת עול מלכות שמים של ישראל ('נעשה ונשמע') היא ההימשכות בתמימות אחר ציווי ה' ואדנותו בלא להתנות את הציות בהבנה שכלית או בתועלת – בניגוד גמור לחכמת יוון שביססה את המוסר על"
+    }
+  ],
   "correspondences": [
     {
       "kind": "halacha_chassidus",

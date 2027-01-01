@@ -970,7 +970,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.9345,
+            "relevance": 0.9344,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1282,7 +1282,7 @@
       "dibur_hamatchil_he": "המשכת השפע על ידי הצדיק",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "רבי חיים מצ'רנוביץ",
+        "author_he": "רבי חיים טירר מצ'רנוביץ",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",
@@ -1323,7 +1323,13 @@
       ]
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "maasar-yosef-yesod",
+      "centrality": "supporting",
+      "distinctive_contribution_he": "האחדות השלמה מחייבת שהמקבלים יכירו בצורכם בצדיק יסוד עולם המשפיע להם, ולשם כך הפריד יוסף את בנימין מהשבטים."
+    }
+  ],
   "self_refs": [
     {
       "self_ref_id": "sref-knal-miketz-5672-09-s02-1619",

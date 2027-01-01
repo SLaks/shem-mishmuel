@@ -999,47 +999,50 @@
       "citation_id": "cit-cue-vayechi-5673-05-s01-102",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 460,
+        "char_start": 468,
         "char_end": 492,
-        "exact_text": "שפירש\"י שמעציר את העם שלא יתפרדו"
+        "exact_text": "שמעציר את העם שלא יתפרדו"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י",
-      "sefaria_ref": "External:רש\"י",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayechi-5673-05-s01-102",
+      "display_ref_he": "רש״י על שמואל א ט׳:י״ז:א׳",
+      "sefaria_ref": "Rashi on I Samuel 9:17:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "canonical_excerpt_he": "זֶה יַעְצֹר בְּעַמִּי – יַשְׁלִיט וְיֶאֱסֹף אוֹתָם שֶׁלֹּא יִתְפַּזְּרוּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayechi-5673-05-s01-102",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.4693,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.1012,
+            "topic_alignment": 0.3778,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-05-s02-103",
@@ -1997,7 +2000,7 @@
       "dibur_hamatchil_he": "כעס הוא המפריד היפוך הדעת, ובאבן עזרא",
       "target_work": {
         "sefer_he": "מי השילוח",
-        "author_he": "רבי מרדכי יוסף ליינר מאיזביצה",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
         "intellectual_stream": "izhbitz_radzin_lublin",
         "stream_label_he": "איזביצה, ראדזין ולובלין",
         "court_id": "izbica",

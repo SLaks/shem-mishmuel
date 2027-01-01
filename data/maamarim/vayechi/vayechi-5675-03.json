@@ -1483,7 +1483,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.9469,
+            "relevance": 0.9468,
             "topic_alignment": 0.9125,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1844,7 +1844,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8708,
-            "relevance": 0.9821,
+            "relevance": 0.982,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2763,10 +2763,10 @@
           "scorer_version": "1.3.0",
           "composite_score": 0.9234,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9019,
-            "relevance": 0.9394,
+            "relevance": 0.9393,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2774,8 +2774,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "extra_anchors": [
@@ -3155,6 +3157,11 @@
     {
       "theme_id": "chillul-hashem-vetzaar-hashechinah",
       "centrality": "core",
+      "distinctive_contribution_he": "סדר הטבע מקביל לסדר התורה ושינוי ממנו מותר רק כהוראת שעה לשם קידוש שם שמים בפרהסיא."
+    },
+    {
+      "theme_id": "efrayim-umenasheh",
+      "centrality": "supporting",
       "distinctive_contribution_he": "סדר הטבע מקביל לסדר התורה ושינוי ממנו מותר רק כהוראת שעה לשם קידוש שם שמים בפרהסיא."
     }
   ],

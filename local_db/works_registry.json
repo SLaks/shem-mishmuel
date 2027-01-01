@@ -11228,8 +11228,8 @@
       "work_id": "midrash_sekhel_tov",
       "sefer_he": "מדרש שכל טוב",
       "sefer_en": "Midrash Sekhel Tov",
-      "author_id": "chazal",
-      "author_he": "מדרש שכל טוב",
+      "author_id": null,
+      "author_he": "רבי מנחם בן שלמה",
       "corpus_id": "midrash_aggadah",
       "category": "midrash_aggadah",
       "intellectual_stream": "parshanut_aggadah",
@@ -11237,7 +11237,7 @@
       "book_slug": "midrash-sekhel-tov",
       "canonical_order": 30,
       "chronology_tier": 4,
-      "author_death_year": 500,
+      "author_death_year": 1139,
       "published_year": null,
       "license_class": "public_domain",
       "reliability": "primary",
@@ -11264,9 +11264,10 @@
       "authority_cue_prefixes": [],
       "min_words_embed": 18,
       "display_ref_en_base": "Midrash Sekhel Tov",
-      "oral_tradition_author_he": "מדרש שכל טוב",
+      "oral_tradition_author_he": "רבי מנחם בן שלמה",
       "in_web_sefer_aliases": false,
-      "web_sefer_order": null
+      "web_sefer_order": null,
+      "is_secondary_anthology": true
     },
     {
       "work_id": "midrash_yelamdenu",
@@ -11755,12 +11756,16 @@
       "license_class": "public_domain",
       "reliability": "primary",
       "register": "he",
-      "is_supercommentary_of": null,
+      "is_supercommentary_of": "midrash_rabbah",
       "is_halachic": false,
       "is_multi_volume": false,
       "is_umbrella": false,
       "include_in_chassidic_catalog": false,
-      "sefaria_prefixes": [],
+      "sefaria_prefixes": [
+        "Rashi on Bereshit Rabbah",
+        "Rashi on Bereishit Rabbah",
+        "Commentary Attributed to Rashi on Bereishit Rabbah"
+      ],
       "provider_bindings": [],
       "external_work_he_aliases": [
         "פירוש רש\"י על בראשית רבה"
@@ -19805,6 +19810,51 @@
         "הרד\"ל"
       ],
       "min_words_embed": 12
+    },
+    {
+      "work_id": "midrash_talpiyot",
+      "sefer_he": "מדרש תלפיות",
+      "sefer_en": "Midrash Talpiyot",
+      "author_id": null,
+      "author_he": "רבי אליהו הכהן מאיזמיר",
+      "corpus_id": "chassidus_acharonim",
+      "category": "acharonim_chassidus",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "book_slug": "midrash-talpiyot",
+      "canonical_order": 42,
+      "chronology_tier": 6,
+      "author_death_year": 1729,
+      "published_year": 1736,
+      "license_class": "public_domain",
+      "reliability": "secondary",
+      "register": "he",
+      "is_supercommentary_of": null,
+      "is_halachic": false,
+      "is_multi_volume": false,
+      "is_umbrella": false,
+      "include_in_chassidic_catalog": false,
+      "sefaria_prefixes": [
+        "Midrash Talpiyot"
+      ],
+      "provider_bindings": [],
+      "external_work_he_aliases": [
+        "מדרש תלפיות"
+      ],
+      "aliases_he": [
+        "מדרש תלפיות"
+      ],
+      "aliases_en": [
+        "midrash talpiyot"
+      ],
+      "authority_cue_id": null,
+      "authority_cue_prefixes": [],
+      "min_words_embed": 18,
+      "display_ref_en_base": "Midrash Talpiyot",
+      "oral_tradition_author_he": "רבי אליהו הכהן מאיזמיר",
+      "in_web_sefer_aliases": false,
+      "web_sefer_order": null,
+      "is_secondary_anthology": true
     }
   ]
 }

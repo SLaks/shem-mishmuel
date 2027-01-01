@@ -1106,12 +1106,12 @@
         "audit_id": "aud-cit-vayechi-5678-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9017,
+          "composite_score": 0.9035,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8709,
-            "relevance": 0.8576,
+            "relevance": 0.8616,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1272,7 +1272,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.597,
-            "relevance": 0.8985,
+            "relevance": 0.8983,
             "topic_alignment": 0.7057,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1396,7 +1396,7 @@
           "dimensions": {
             "lexical_fidelity": 0.3043,
             "relevance": 0.5756,
-            "topic_alignment": 0.4223,
+            "topic_alignment": 0.4224,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1623,12 +1623,12 @@
         "audit_id": "aud-cit-vayechi-5678-02-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8196,
+          "composite_score": 0.8197,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6879,
-            "relevance": 0.859,
+            "relevance": 0.8591,
             "topic_alignment": 0.7766,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1795,13 +1795,13 @@
         "audit_id": "aud-cit-vayechi-5678-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7644,
+          "composite_score": 0.7653,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6556,
-            "topic_alignment": 0.8538,
+            "relevance": 0.663,
+            "topic_alignment": 0.8539,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2114,12 +2114,12 @@
         "audit_id": "aud-cit-vayechi-5678-02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8482,
+          "composite_score": 0.8487,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.8299,
+            "relevance": 0.8345,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2260,7 +2260,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6489,
-            "relevance": 0.7436,
+            "relevance": 0.7437,
             "topic_alignment": 0.7461,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2293,7 +2293,7 @@
       "dibur_hamatchil_he": "מחלוקת התנאים בתשובה וגאולה",
       "target_work": {
         "sefer_he": "חידושי אגדות מהר\"ל",
-        "author_he": "מהר\"ל מפראג",
+        "author_he": "רבי שמואל אליעזר איידלס (מהרש\"א)",
         "intellectual_stream": "maharal",
         "stream_label_he": "תורת המהר\"ל מפראג",
         "reliability": "primary"
@@ -2339,7 +2339,7 @@
       "dibur_hamatchil_he": "אין ישראל נגאלין אלא בתשובה",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "רבי חיים מצ'רנוביץ",
+        "author_he": "רבי חיים טירר מצ'רנוביץ",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",
@@ -2434,7 +2434,7 @@
       "dibur_hamatchil_he": "ויקרא יעקב אל בניו ויאמר",
       "target_work": {
         "sefer_he": "שני לוחות הברית (של״ה)",
-        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "author_he": "רבי ישעיה הורוביץ (השל\"ה)",
         "intellectual_stream": "mussar_machshavah",
         "stream_label_he": "מוסר ומחשבה",
         "reliability": "primary"

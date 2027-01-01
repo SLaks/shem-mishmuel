@@ -676,7 +676,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7277,
-            "relevance": 0.8496,
+            "relevance": 0.8495,
             "topic_alignment": 0.8076,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -734,7 +734,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.419,
-            "relevance": 0.5467,
+            "relevance": 0.5465,
             "topic_alignment": 0.1814,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -771,10 +771,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש שכל טוב, בראשית ל״ז:ב׳:ט׳",
-      "sefaria_ref": "Midrash Sekhel Tov, Bereshit 37:2:9",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_37.2.9",
-      "canonical_excerpt_he": "איזה דבה הביא ר' מאיר אומר כך אמר חשודין בניך על אבר מן החי, אמר הקב\"ה חייך אפי' בשעת הקלקלה הן שוחטין, שנ' וישחטו שעיר עזים (בראשית לז לא). ר' שמעון אומר כך אמר תולין בניך עיניהן בבנות הארץ, אמר הקב\"ה חייך שאני מגרה בך את הדוב, שנא' ותשא אשת אדוניו וגו' (שם לט ז). ר' יודא אומר כך אמר מזלזלין בניך בבני השפחות וקורין להם עבדים, א\"ל הקב\"ה חייך שאתה נמכר לעבד. ר' יודא ב\"ר סימון אומר על שלשתן הוא אומר פלס ומאזני (משקל) [משפט] לה' (משלי טז יא):",
+      "display_ref_he": "בראשית רבה פ״ד:ז׳",
+      "sefaria_ref": "Bereshit Rabbah 84:7",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
+      "canonical_excerpt_he": "...מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים... ... ...עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא):...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -806,18 +806,26 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_37.2.9",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_37.2.9",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
       "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אמר הקב\"ה חייך אפי' בשעת הקלקלה הן שוחטין, שנ' וישחטו שעיר עזים (בראשית לז לא). ר' שמעון אומר כך אמר תולין בניך",
+      "source_text_available": true,
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Midrash Sekhel Tov, Bereshit 37:2:9",
+          "display_he": "מדרש שכל טוב, בראשית ל״ז:ב׳:ט׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          34,
-          59
+          71,
+          110
         ]
-      ],
-      "ellipsis_tail_he": "אמר הקב\"ה חייך אפי' בשעת הקלקלה הן שוחטין, שנ' וישחטו שעיר עזים (בראשית לז לא). ר' שמעון אומר כך אמר תולין בניך",
-      "source_text_available": true
+      ]
     }
   ],
   "parallels": [

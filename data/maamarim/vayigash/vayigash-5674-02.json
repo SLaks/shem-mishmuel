@@ -1131,47 +1131,48 @@
       "citation_id": "cit-cue-vayigash-5674-02-s01-422",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 941,
+        "char_start": 949,
         "char_end": 979,
-        "exact_text": "שפירש\"י שמקבצם יחד שלא יתפזרו אנה ואנה"
+        "exact_text": "שמקבצם יחד שלא יתפזרו אנה ואנה"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פירוש רש\"י",
-      "sefaria_ref": "External:פירוש רש\"י",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayigash-5674-02-s01-422",
+      "display_ref_he": "רש״י על שמואל א ט׳:י״ז:א׳",
+      "sefaria_ref": "Rashi on I Samuel 9:17:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "canonical_excerpt_he": "זֶה יַעְצֹר בְּעַמִּי – יַשְׁלִיט וְיֶאֱסֹף אוֹתָם שֶׁלֹּא יִתְפַּזְּרוּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5674-02-s01-422",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
+          "composite_score": 0.6676,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.438,
+            "relevance": 0.5862,
+            "topic_alignment": 0.6235,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1"
     },
     {
       "citation_id": "cit-vayigash-5674-02-13",
@@ -1813,7 +1814,7 @@
       "dibur_hamatchil_he": "והיו לאחדים בידך",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "רבי מנחם נחום מטשרנוביל",
+        "author_he": "רבי חיים טירר מצ'רנוביץ",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",

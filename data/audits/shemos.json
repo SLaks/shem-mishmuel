@@ -569,19 +569,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:16-18:2",
-        "candidate_sefaria_ref": "External:שמות רבה",
+        "candidate_sefaria_ref": "Shemot Rabbah 9:10",
         "input_payload_sha256": "ab9261c127e581a172860dbaed6eabbe29256ad4d61b4d70fc1cae23bdc06845"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5672-03-s02-034",
@@ -1792,28 +1792,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-cue-shemos-5674-04-s01-097",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-shemos-5674-04-s01-097",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:16:1",
-        "candidate_sefaria_ref": "External:תלמוד בבלי ראש השנה",
-        "input_payload_sha256": "b2e8775d8333af06bd4e46164ce3204b2c4f4ffb27ac7dc82643dde188671d3c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "marked_unconfirmed"
-    },
-    {
       "audit_id": "aud-cit-cue-shemos-5674-04-s01-098",
       "connection_class": "citation",
       "target_object_id": "cit-cue-shemos-5674-04-s01-098",
@@ -1856,34 +1834,6 @@
         "ngram_jaccard_overlap": 0.0
       },
       "verdict": "marked_unconfirmed"
-    },
-    {
-      "audit_id": "aud-cit-cue-shemos-5674-05-s02-100",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-shemos-5674-05-s02-100",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:17-20:2",
-        "candidate_sefaria_ref": "Berakhot 5a:2",
-        "input_payload_sha256": "2644524293b3f00ac3d5e9605bf2b90ea51297bc8357b6a4dc609456f267f3e7"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.727
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "לעולם ירגיז אדם יצר טוב על יצר הרע ואם לא ניצחו יעסוק בתורה קרא שמע ויזכור המיתה",
-        "independent_target_claim_he": "ריש לקיש מלמד להרגיז יצר טוב על יצר הרע ואחר כך לעסוק בתורה קריאת שמע ויום המיתה",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5674-05-s03-101",
@@ -2791,7 +2741,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:3",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 836:1",
+        "candidate_sefaria_ref": "Berakhot 20b:15",
         "input_payload_sha256": "7162e95b8208227f21055381227622ec8bd5e422cfd6388940659e81f7354fb7"
       },
       "deterministic_checks": {
@@ -2853,19 +2803,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:5",
-        "candidate_sefaria_ref": "External:רש\"י על שמות א:א",
+        "candidate_sefaria_ref": "Rashi on Exodus 1:1:1",
         "input_payload_sha256": "7d29fc7b576b2402c2f49422c75b630f31aa459da8c8ee90b6129921cfe938b6"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5677-01-s05-155",
@@ -3041,19 +2991,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:7",
-        "candidate_sefaria_ref": "External:רש\"י שמואל א ט:יז",
+        "candidate_sefaria_ref": "Rashi on I Samuel 9:17:1",
         "input_payload_sha256": "5cd85c1233e2ee130df04e2cebe630479fed30b8e195856785a0af10a86e9e50"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5677-01-s07-165",
@@ -5683,7 +5633,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:16:1",
-        "candidate_sefaria_ref": "Sanhedrin 46a:15",
+        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
         "input_payload_sha256": "93e78aa50ebf39b5647be8665fd4b812a57450d13a8ed872354b3abdbcc12305"
       },
       "deterministic_checks": {
@@ -8389,7 +8339,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:25-27:1",
-        "candidate_sefaria_ref": "Midrash Aggadah, Exodus 2:23:2",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "30bd6e70f73b0a4afe091400456675a86526a525a7d434d0446ec1afa17d73bd"
       },
       "deterministic_checks": {
@@ -8397,7 +8347,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.96
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-ob-shemos-5677-05-s03-01",
@@ -9091,7 +9041,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:1-13:13",
-        "candidate_sefaria_ref": "Recanati on the Torah, Ki Tisa 7",
+        "candidate_sefaria_ref": "Shabbat 118b:3",
         "input_payload_sha256": "f8e1c04cd359f11c0dd0f191b584ba03feddf4a9c5204d777bacdd74e9078613"
       },
       "deterministic_checks": {
@@ -9331,7 +9281,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:16-18:2",
-        "candidate_sefaria_ref": "Midrash Sekhel Tov, Shemot 16:29:79",
+        "candidate_sefaria_ref": "Mishnah Shabbat 5:1",
         "input_payload_sha256": "b8d328d34a4403849fc38cb861039aad2af6ee46bb2ec51b1259e67bb98b4910"
       },
       "deterministic_checks": {
@@ -14956,7 +14906,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 11:4",
-        "candidate_sefaria_ref": "Sanhedrin 46a:15",
+        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
         "input_payload_sha256": "1cef44b319666aa62eff8a3122c0ead7f36682520d1d42103f2ce33a491b38cb"
       },
       "deterministic_checks": {
@@ -15731,7 +15681,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:18",
-        "candidate_sefaria_ref": "Be'er Mayim Chaim, Deuteronomy 21:10:5",
+        "candidate_sefaria_ref": "Berakhot 5a:2",
         "input_payload_sha256": "ea6fac675bf63cfc050a21a9f90756197803177fa3cc539c1693232b4cdbb2d7"
       },
       "deterministic_checks": {

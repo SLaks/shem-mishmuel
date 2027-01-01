@@ -527,9 +527,6 @@
           "resolves_step_id": "p2-m2",
           "linked_citation_ids": [
             "cit-chanukah-5676-07-s02-10"
-          ],
-          "linked_self_ref_ids": [
-            "sref-chanukah-5676-07-s02-076"
           ]
         },
         {
@@ -1031,7 +1028,7 @@
       "source_license_url": "https://www.sefaria.org/Shabbat_21b.10-11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.10-11",
-      "angle_id": "ang-01ac00d3",
+      "angle_id": "ang-f62c7bae",
       "apparatus_tier": "makor",
       "source_text_available": true,
       "quoted_in_witnesses": [
@@ -1047,7 +1044,8 @@
           65,
           121
         ]
-      ]
+      ],
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
     },
     {
       "citation_id": "cit-chanukah-5676-07-s02-02",
@@ -1490,7 +1488,7 @@
         ]
       ],
       "angle_id": "ang-54c64747",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
       "apparatus_tier": "makor",
       "source_text_available": true
     },
@@ -1529,7 +1527,7 @@
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.6597,
-            "topic_alignment": 0.0803,
+            "topic_alignment": 0.0804,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1720,13 +1718,13 @@
         "char_end": 191,
         "exact_text": "בכל לבו ונפשו ומאדו"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "אברבנאל על התורה, בראשית, הקדמה ב׳",
-      "sefaria_ref": "Abarbanel on Torah, Genesis, Introduction 2",
-      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Genesis%2C_Introduction_2",
-      "canonical_excerpt_he": "...הנכספת לדעת דבר אמת לאמתו. ואולם בעבור זאת כל נדיב לב אשר מלאו לבו להוציא לאור דברי איזה חובר חברי' מחוכם. בחצוצרות וקול שופר יריע אף יצריח כי שבט מישור שבט מלכותו למען יהיו לרצון אמרי פיו לברי לבב יחיו דגן יפיקו כגפן בכנה אשר נטעה ימינו. אנחנו מעתה אשר זרח עלינו אור החבור הנכבד הלזה. לא בחיל ולא בכח נעיר ממזרח צדק לקוח ספר והעד עדים על כמה מעלות טובות אשר קשרו כתרים על ראש מחברו כי שמו נאה לו השר הטפסר עתיר תקוע עתיר משח נר ישראל החכם דון יצחק אברבנאל זצ\"ל אשר שם נפשו ומאדו ללמד את בני יהודה קשת במלחמתה של תורה ועם כל הרפתקי דעדו עליה לא הניח מקרא...",
+      "display_ref_he": "מלכים ב כ״ג:כ״ה",
+      "sefaria_ref": "II Kings 23:25",
+      "sefaria_url": "https://www.sefaria.org/II_Kings_23.25",
+      "canonical_excerpt_he": "וְכָמֹ֩הוּ֩ לֹא־הָיָ֨ה לְפָנָ֜יו מֶ֗לֶךְ אֲשֶׁר־שָׁ֤ב אֶל־יְהֹוָה֙ בְּכׇל־לְבָב֤וֹ וּבְכׇל־נַפְשׁוֹ֙ וּבְכׇל־מְאֹד֔וֹ כְּכֹ֖ל תּוֹרַ֣ת מֹשֶׁ֑ה וְאַחֲרָ֖יו לֹא־קָ֥ם כָּמֹֽהוּ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1738,13 +1736,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6199,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7137,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4144,
-            "relevance": 0.8804,
-            "topic_alignment": 0.2775,
+            "lexical_fidelity": 0.4875,
+            "relevance": 0.803,
+            "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1752,22 +1750,26 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis,_Introduction_2",
+      "source_license_url": "https://www.sefaria.org/II_Kings_23.25",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis,_Introduction_2",
-      "quote_spans": [
-        [
-          472,
-          482
-        ]
-      ],
+      "source_version_url": "https://www.sefaria.org/II_Kings_23.25",
       "apparatus_tier": "remez",
-      "source_text_available": true
+      "source_text_available": true,
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Abarbanel on Torah, Genesis, Introduction 2",
+          "display_he": "אברבנאל על התורה, בראשית, הקדמה ב׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "angle_id": "ang-4f0709e8",
+      "angle_label_he": "עבודת תיקון פגם הברית בימי חנוכה והשלמתה לחירות עולם ביום השמיני"
     },
     {
       "citation_id": "cit-chanukah-5676-07-s04-02",
@@ -1864,8 +1866,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3683,
-            "relevance": 0.5696,
-            "topic_alignment": 0.1175,
+            "relevance": 0.5697,
+            "topic_alignment": 0.1176,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2140,27 +2142,6 @@
   "theme_memberships": [],
   "self_refs": [
     {
-      "self_ref_id": "sref-chanukah-5676-07-s02-076",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1006,
-        "char_end": 1011,
-        "exact_text": "אתמול"
-      },
-      "cue_kind": "prior_maamar",
-      "target_unit_ref": "Shem MiShmuel, Chanukah 33",
-      "display_ref_he": "שם משמואל, חנוכה תרע\"ו",
-      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_33",
-      "target_excerpt_he": "ליל ז' כ\"ק אבי אדמו\"ר זצללה\"ה הגיד היות התחלת ירחין דעשו הוא בחנוכה ששנים או שלשה ימים מטבת מובלעים בחנוכה זהו ענין כמ\"ש מחצת ראש מבית רשע, עכת\"ד, ויש להוסיף בה ולומר, דהנה בזוה\"ק ח\"ב (רנ\"ח.) דבית שני קטרוגא דערלה הוי בי', וכבר פרשנו דהוא חטא נשים נכריות שלקחו בבבל שגורם המשכת ערלה רח\"ל וקיימנו ג\"כ דברי הב\"ח שאמר שהחטא בימי יוונים הי' התרשלות וקרירות בעבודה כי שומר הברית נקרא חי ולהיפוך הפוגם ברית יש בו רוח עצב וקרירות, וע\"כ פגם ברית שמאז הביא בהם רוח התרשלות וקרירות, ע\"כ היו דברינו מאז, ונראה עוד לומר דרוח חיים ורגש הנפש שבאדם הוא המאסף כל כחות האדם וכל הרגשות להיות לאחדים בידו, ולהיפוך בלי רגש הנפש כל כחותיו מתפרדין, ובאשר ישראל הי' אז בלי",
-      "resolution_method": "blind_verified",
-      "confidence": 0.98,
-      "target_maamar_id": "chanukah-5676-06",
-      "target_seg_index": 2,
-      "shared_source_refs": [
-        "Zohar, Pekudei 51:736"
-      ]
-    },
-    {
       "self_ref_id": "sref-chanukah-5676-07-s02-079",
       "seg_index": 2,
       "source_anchor": {
@@ -2175,8 +2156,8 @@
       "target_excerpt_he": "ליל ח' בחנוכה יש שתי מצות, נרות, הלל והודאה, והגיד כ\"ק אבי אדומו\"ר זצללה\"ה כי אור הנר הוא בעין, והלל והודאה הם בפה, והוא לעומת חם שפגם בעין ובפה, וירא ויגד ושם ויפת שתקנו שתיהן ויכסו את ערות אביהם שלא יתפרסם הוא היפוך ויגד, וערות אביהם לא ראו הוא היפוך וירא, ובשביל זה הי' להיוונים הבאין מיפת כח בפה ועין שהי' בהם מעט קדושה, וכשגברו בית חשמונאי ונצחום ולקחו מהם מעלתם זה, תקנו כנגדם נר חנוכה לעומת העין, והלל והודאה לעומת הפה ודפח\"ח, ויש להסביר הדברים עפי\"מ דאיתא בספר עשרה מאמרות ויגד לשני אחיו בחוץ, חוץ הוא מקום החיצונים חוץ מגבול הקדושה והיינו שהמשיך קדושה להחיצונים עכ\"ד, ונראה דזה כוונת המדרש ואמר להון ואגיד להון, היינו שלשון הגדה הוא המשכה כב",
       "resolution_method": "blind_verified",
       "confidence": 0.85,
-      "target_maamar_id": "chanukah-5673-10",
-      "target_seg_index": 2
+      "target_maamar_id": "chanukah-5673-11",
+      "target_seg_index": 1
     },
     {
       "self_ref_id": "sref-knal-chanukah-5676-07-s03-0",
@@ -2307,7 +2288,7 @@
         }
       ],
       "sugya_dossier_id": "dos-123b9dbedc",
-      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ו אות א׳"
     }
   ]
 }

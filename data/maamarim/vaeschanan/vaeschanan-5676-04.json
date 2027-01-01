@@ -1137,8 +1137,8 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6981,
-            "relevance": 0.8082,
-            "topic_alignment": 0.8144,
+            "relevance": 0.8081,
+            "topic_alignment": 0.8145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1265,7 +1265,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5464,
-            "relevance": 0.4892,
+            "relevance": 0.4891,
             "topic_alignment": 0.6662,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1613,7 +1613,7 @@
       "dibur_hamatchil_he": "קבלת מלכות שמים מעומד",
       "target_work": {
         "sefer_he": "טור",
-        "author_he": "רבי יעקב בעל הטורים",
+        "author_he": "רבי יעקב בן אשר (בעל הטורים)",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"
@@ -1656,8 +1656,13 @@
   ],
   "theme_memberships": [
     {
-      "theme_id": "kabalat-ol-malchut-shamayim-alyba",
+      "theme_id": "kabalat-ol-malchut-shamayim-akeidat-yitzchak-tanna-debei",
       "centrality": "flagship",
+      "distinctive_contribution_he": "עבודה נחשבת עול רק כשהיא נגד הטבע; אצל האדם המתחיל ההליכה לפנים היא עול, ואילו אצל מלאך וצדיק הטועם מתיקות העבודה העמידה במקומו היא העול."
+    },
+    {
+      "theme_id": "kabalat-ol-malchut-shamayim",
+      "centrality": "supporting",
       "distinctive_contribution_he": "עבודה נחשבת עול רק כשהיא נגד הטבע; אצל האדם המתחיל ההליכה לפנים היא עול, ואילו אצל מלאך וצדיק הטועם מתיקות העבודה העמידה במקומו היא העול."
     }
   ],

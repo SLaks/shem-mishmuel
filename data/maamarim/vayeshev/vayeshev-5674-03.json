@@ -542,7 +542,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6381,
+            "relevance": 0.6382,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1340,12 +1340,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s13-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5434,
+          "composite_score": 0.5435,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.297,
-            "relevance": 0.4647,
+            "relevance": 0.4648,
             "topic_alignment": 0.2322,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1470,7 +1470,7 @@
       "dibur_hamatchil_he": "והשני והנה השמש והירח וגו' בגרמיים השמימים",
       "target_work": {
         "sefer_he": "מדרש תנחומא",
-        "author_he": "חז\"ל",
+        "author_he": "מדרש תנחומא (בובר)",
         "intellectual_stream": "parshanut_aggadah",
         "stream_label_he": "פרשנות המקרא ואגדתא",
         "reliability": "primary"
@@ -1507,7 +1507,13 @@
       "sugya_dossier_id": "dos-12d80cffcf"
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "maasar-yosef-yesod",
+      "centrality": "supporting",
+      "distinctive_contribution_he": "מדת יוסף הצדיק וקדושת השבת הן כח החיבור בין שמים לארץ ובין מוח ללב, המגלה אור אלקי במציאות והופך את הסתרת הפנים של גלות עשו ועמלק לגאולה."
+    }
+  ],
   "composite_threads": [
     {
       "thread_id": "thr-vayeshev-5674-03-s01",

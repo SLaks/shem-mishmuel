@@ -2008,7 +2008,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8291,
+            "relevance": 0.8292,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2122,7 +2122,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.636,
-            "relevance": 0.8582,
+            "relevance": 0.8583,
             "topic_alignment": 0.7361,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2523,7 +2523,7 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.1",
-      "angle_id": "ang-3d902e68",
+      "angle_id": "ang-8fce9782",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Exodus 1:12:1",
@@ -2581,7 +2581,8 @@
           "stance_note_he": "מרחיב ומדייק את ניסוח רשי בכוונתו המתמדת של הקדוש ברוך הוא"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
     },
     {
       "citation_id": "cit-vc-miketz-5676-01-s03-01",
@@ -2671,12 +2672,12 @@
         "audit_id": "aud-cit-miketz-5676-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8109,
+          "composite_score": 0.811,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6976,
-            "relevance": 0.7372,
+            "relevance": 0.7373,
             "topic_alignment": 0.7841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2883,7 +2884,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.6892,
+            "relevance": 0.6893,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3150,7 +3151,9 @@
       "source_license_url": "https://www.sefaria.org/Psalms_118.21",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_118.21",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-152a6624",
+      "angle_label_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s05-01",
@@ -3243,7 +3246,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.73,
-            "relevance": 0.7962,
+            "relevance": 0.796,
             "topic_alignment": 0.8094,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3750,7 +3753,9 @@
           "exact_text": "אסף אלקים את חרפתי"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-ed2a8d13",
+      "angle_label_he": "שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים"
     },
     {
       "citation_id": "cit-miketz-5676-01-37",
@@ -4026,7 +4031,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-e3589fd4",
+      "angle_label_he": "זכיית יוסף בפתרון החלום מכוח העלאת השכחה ובירור הניצוצות"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s10-01",
@@ -4093,7 +4100,9 @@
           36,
           68
         ]
-      ]
+      ],
+      "angle_id": "ang-9fbf4ba8",
+      "angle_label_he": "זכיית יוסף בפתרון החלום מכוח העלאת השכחה ובירור הניצוצות"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s11-01",
@@ -4181,7 +4190,7 @@
           "dimensions": {
             "lexical_fidelity": 0.6083,
             "relevance": 0.6025,
-            "topic_alignment": 0.7283,
+            "topic_alignment": 0.7284,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4213,7 +4222,7 @@
       "dibur_hamatchil_he": "בשביל שאמר זכרתני והזכרתני",
       "target_work": {
         "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "בית קוצק, פשיסחא וגור",
         "court_id": "gur",
@@ -4309,7 +4318,7 @@
       "dibur_hamatchil_he": "החמס קם למטה רשע",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "רבי חיים מצ'רנוביץ",
+        "author_he": "רבי חיים טירר מצ'רנוביץ",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",
@@ -4497,8 +4506,8 @@
       "target_excerpt_he": "וְעַתָּה אַל תֵּעָצְבוּ וְאַל יִחַר בְּעֵינֵיכֶם כִּי מְכַרְתֶּם אוֹתִי הֵנָּה כִּי לְמִחְיָ' וכו', וְיֵשׁ לִתְמוֹהַּ שֶׁהֲרֵי מִי שֶׁהוֹשִׁיט יָדוֹ לִיקַּח בְּשַׂר חֲזִיר וְהֶעֱלָה בְּיָדוֹ בְּשַׂר טָלֶה צָרִיךְ כַּפָּרָה דְּאִיהוּ מִיהוּ אִיכַּוֵּין לְאִיסּוּרָא, וְעוֹד שֶׁאָמְרוּ ז\"ל שֶׁעֲשָׂרָה הֲרוּגֵי מַלְכוּת מִינַּיְיהוּ הוּא, הֲרֵי שֶׁהִנָּם אֲשֵׁמִים בְּחֵטְא זֶה, וְאֵיךְ הֶחֱלִיק יוֹסֵף הַדָּבָר בְּעֵינֵיהֶם, כִּי זֶה גּוֹרֵם מְנִיעַת הַתְּשׁוּבָה, וְנִרְאֶה דְּהִנֵּה מָצִינוּ שֶׁאָמַר לָהֶם יוֹסֵף שְׁלֹשָׁה לְשׁוֹנוֹת אַל תֵּעָצְבוּ וְאַל יִחַר בְּעֵינֵיכֶם, וְאַל תִּרְגְּזוּ בַּדֶּרֶךְ, וְכַאֲשֶׁר",
       "resolution_method": "shared_source_plus_e5",
       "confidence": 0.903,
-      "target_maamar_id": "vayigash-5674-03",
-      "target_seg_index": 1
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 4
     },
     {
       "self_ref_id": "sref-miketz-5676-01-s07-276",
@@ -4557,8 +4566,8 @@
       "target_excerpt_he": "וְהִנֵּה יָדוּעַ שֶׁיּוֹסֵף הוּא שַׁבָּת, ע\"כ נִמְצָא בְּיוֹסֵף נַמִּי שְׁנֵי עִנְיָנִים אֵלּוּ בְּעֶצֶם, וְהַיְינוּ מֶלֶךְ וְשׁוֹפֵט שֶׁהוּא עִנְיַן מֶמְשָׁלָה לְבַד לִשְׁמִירָה כנ\"ל, אַךְ אָחִיו לֹא עָלָה עַל דַּעְתָּם שֶׁיִּהְיֶ' מַעֲלָתוֹ כ\"כ גְּדוֹלָה אַף שֶׁיָּדְעוּ מִמֶּנּוּ שֶׁהוּא אִישׁ צַדִּיק שׁוֹמֵר הַבְּרִית כִּי אֲנָשִׁים צַדִּיקִים וַחֲכָמִים כְּמוֹהֶם בְּוַדַּאי הָיָ' לָהֶם טְבִיעַת עַיִן בְּתּוֹאַר הַפָּנִים וּכְמוֹ שֶׁאָמְרוּ ז\"ל סִימָן לַעֲבֵירָה הִדְרוֹקָן, עאכו\"כ שֶׁמִּדָּה טוֹבָה מְרוּבָּה שֶׁנִּיכָּר בְּאוֹר הַפָּנִים מִי שֶׁהוּא שׁוֹמֵר הַבְּרִית, אַךְ הֵם חֲשָׁבוּהוּ שֶׁכְּמוֹ שֶׁהוּא",
       "resolution_method": "shared_source_plus_e5",
       "confidence": 0.85,
-      "target_maamar_id": "miketz-5674-01",
-      "target_seg_index": 9
+      "target_maamar_id": "miketz-5680-01",
+      "target_seg_index": 5
     },
     {
       "self_ref_id": "sref-knal-miketz-5676-01-s09-164",

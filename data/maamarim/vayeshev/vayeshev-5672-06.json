@@ -626,8 +626,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.3399,
-            "topic_alignment": 0.5419,
+            "relevance": 0.3402,
+            "topic_alignment": 0.542,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -721,7 +721,7 @@
       "dibur_hamatchil_he": "לא מצד הטענות אלא שמיאן בפשיטות",
       "target_work": {
         "sefer_he": "אגרא דכלה",
-        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
+        "author_he": "רבי צבי אלימלך שפירא מדינוב",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",
@@ -758,7 +758,13 @@
       ]
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "chochmat-yavan-kedushat-hatorah",
+      "centrality": "supporting",
+      "distinctive_contribution_he": "אין לדחות את ניסיון היצר באמצעות טענות שכליות העלולות להשתחד ולהתעות, אלא במיאון מוחלט מתוך עצם הנפש. סגולה זו הוריש יוסף לכל ישראל, והיא המבדילה בין קדושת ישראל לחכמת יוון המיוסדת"
+    }
+  ],
   "self_refs": [
     {
       "self_ref_id": "sref-vayeshev-5672-06-s01-374",

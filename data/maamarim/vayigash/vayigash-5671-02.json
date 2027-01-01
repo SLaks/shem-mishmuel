@@ -426,7 +426,6 @@
             "par-vayigash-5671-02-05",
             "par-vayigash-5671-02-06",
             "par-vayigash-5671-02-07",
-            "par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
             "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah"
           ],
           "linked_citation_ids": [
@@ -762,10 +761,11 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5671-02-s01-338",
-          "sefaria_ref": "Midrash Sekhel Tov, Bereshit 44:34:1",
-          "display_he": "מדרש שכל טוב, בראשית מ״ד:ל״ד:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "sefaria_ref": "External:מדרש חז\"ל",
+          "display_he": "מדרש חז\"ל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-72f2208fd0"
         }
       ],
       "quote_spans": [
@@ -814,39 +814,36 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש שכל טוב, בראשית מ״ד:ל״ד:א׳",
-      "sefaria_ref": "Midrash Sekhel Tov, Bereshit 44:34:1",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_44.34.1",
-      "canonical_excerpt_he": "...את אבי ח\"ו שמא יאבד עצמו מדעת על צערו, ונמצא שאנו מונעין ממנו שלא לכבדו, ולא לסופדו, ולא לחלוץ, ולא לקרוע עליו, לכך הוא אומר שאולה, שכל המאבד עצמו לדעת יורד לגיהנם, כל כך היה סודר את דבריו, כדי להודיע אהבתו שעל בנימין ויראתו את השבועה אשר נשבע לאביו, וחיבת אבא על בניו מרחל, דא\"ר חייא רבא כל הדברים שאתה קורא שדיבר יהודה ליוסף בפני אחיו עד שאתה מגיע ולא יכול יוסף להתאפק, לא היו בהן אלא פיוס, פיוס ליוסף לומר היאך נותן אבא נפשו על בניו של רחל, פיוס לאחיו, לומר היאך נותן אני נפשי על אחי, פיוס לבנימין, לומר ראה כשם שאני נותן נפשי על אחיך כך אני נותן נפשי עליך:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור וניסוח חופשי של לשון המדרש מהזיכרון בתוספת תיבת כו"
-      },
+      "display_ref_he": "מדרש חז\"ל",
+      "sefaria_ref": "External:מדרש חז\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-338",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8951,
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8305,
-            "relevance": 0.9035,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
       "chain_children": [
@@ -858,10 +855,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_44.34.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_44.34.1",
       "angle_id": "ang-5c0b6789",
       "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
       "expounding_sources": [
@@ -878,16 +871,15 @@
       ],
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "לומר היאך נותן אבא נפשו על בניו של רחל, פיוס לאחיו, לומר היאך נותן אני נפשי על אחי, פיוס לבנימין, לומר ראה כשם שאני",
-      "quote_spans": [
-        [
-          295,
-          373
-        ],
-        [
-          396,
-          406
-        ]
-      ]
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Midrash Sekhel Tov, Bereshit 44:34:1",
+          "display_he": "מדרש שכל טוב, בראשית מ״ד:ל״ד:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-72f2208fd0"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-344",
@@ -1328,7 +1320,7 @@
       "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו עברו יחדיו",
       "target_work": {
         "sefer_he": "ישמח משה",
-        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
+        "author_he": "רבי משה טייטלבוים מאוהל",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד"
       },
@@ -1420,7 +1412,7 @@
       "dibur_hamatchil_he": "נתמלא יוסף עברה על יהודה",
       "target_work": {
         "sefer_he": "שני לוחות הברית (של\"ה)",
-        "author_he": "ספרי המחשבה והחסידות",
+        "author_he": "רבי ישעיה הורוביץ (השל\"ה)",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -1455,51 +1447,6 @@
         "p1-m1"
       ],
       "sugya_dossier_id": "dos-1a5f92dbd9"
-    },
-    {
-      "parallel_id": "par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו",
-      "target_work": {
-        "sefer_he": "פרי צדיק",
-        "author_he": "רבי צדוק הכהן מלובלין",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "lublin_kozhnitz"
-      },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
-      "relationship_type": "parallel_synthesis",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-      },
-      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
-      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "sugya_dossier_id": "dos-1a5f92dbd9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
     },
     {
       "parallel_id": "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",

@@ -3768,7 +3768,7 @@
         }
       ],
       "angle_id": "ang-e01c3a63",
-      "angle_label_he": "פתיחת שאלות בשינוי שמות האבות והשוואת ישראל לכוכבים ולמלאכים"
+      "angle_label_he": "יסוד הריצוי מצד הכלל ומצד הפרט והנהגת האדם כעולם קטן"
     },
     {
       "citation_id": "cit-shemos-5677-01-09",
@@ -3915,8 +3915,6 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.1.1",
-      "angle_id": "ang-4e28d23d",
-      "angle_label_he": "קושיות על שבח שבעים הנפש משל הכוכבים ושינוי רש״י מהמדרש",
       "apparatus_tier": "makor"
     },
     {
@@ -3927,16 +3925,15 @@
         "char_end": 954,
         "exact_text": "ממלאכי השרת ישראל יותר חביבין"
       },
-      "category": "midrash_aggadah",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "ילקוט שמעוני על התורה תתל״ו:א׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 836:1",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_836.1",
-      "canonical_excerpt_he": "...(להלן פסוק ט) וּכְתַבְתָּם עַל מְזֻזוֹת בֵּיתֶךָ, וְלֹא בֵּית חֲבֵרֶךָ. חֲבִיבִין יִשְׂרָאֵל לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא יוֹתֵר מִמַּלְאֲכֵי הַשָּׁרֵת, שֶׁיִּשְׂרָאֵל אוֹמְרִים שִׁירָה בְּכָל עֵת וּבְכָל שָׁעָה שֶׁיִּרְצוּ וּמַלְאֲכֵי הַשָּׁרֵת אֵין אוֹמְרִין שִׁירָה אֶלָּא פַּעַם אַחַת בְּיוֹם, וְאָמְרֵי לָהּ פַּעַם אַחַת בַּשַּׁבָּת, [וְאָמְרֵי לָהּ פַּעַם אַחַת בְּחֹדֶשׁ, וְאָמְרֵי לָהּ פַּעַם אַחַת בְּשָׁנָה], וְאָמְרֵי לָהּ פַּעַם אַחַת בְּשָׁבוּעַ, וְאָמְרֵי לָהּ פַּעַם אַחַת בְּיוֹבֵל, וְאָמְרֵי לָהּ פַּעַם אַחַת לְעוֹלָם, וְיִשְׂרָאֵל...",
+      "display_ref_he": "ברכות כ׳ ע״ב",
+      "sefaria_ref": "Berakhot 20b:15",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_20b.15",
+      "canonical_excerpt_he": "...עַוִּירָא, זִמְנִין אָמַר לַהּ מִשְּׁמֵיהּ דְּרַבִּי אַמֵּי וְזִמְנִין אָמַר לַהּ מִשְּׁמֵיהּ דְּרַבִּי אַסִּי: אָמְרוּ מַלְאֲכֵי הַשָּׁרֵת לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא: רִבּוֹנוֹ שֶׁל עוֹלָם, כָּתוּב בְּתוֹרָתֶךָ ״אֲשֶׁר לֹא יִשָּׂא פָנִים וְלֹא יִקַּח שֹׁחַד״, וַהֲלֹא אַתָּה נוֹשֵׂא פָּנִים לְיִשְׂרָאֵל, דִּכְתִיב: ״יִשָּׂא ה׳ פָּנָיו אֵלֶיךָ״?! אָמַר לָהֶם: וְכִי לֹא אֶשָּׂא פָּנִים לְיִשְׂרָאֵל, שֶׁכָּתַבְתִּי לָהֶם בַּתּוֹרָה ״וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ אֶת ה׳ אֱלֹהֶיךָ״, וְהֵם מְדַקְדְּקִים [עַל] עַצְמָם עַד כְּזַיִת וְעַד כְּבֵיצָה.",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_836.1",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -3948,13 +3945,13 @@
         "audit_id": "aud-cit-cue-shemos-5677-01-s03-144",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9117,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.5513,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8438,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.414,
+            "relevance": 0.7683,
+            "topic_alignment": 0.1419,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3962,20 +3959,28 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_20b.15",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_20b.15",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Yalkut Shimoni on Torah 836:1",
+          "display_he": "ילקוט שמעוני על התורה תתל״ו:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          136,
-          174
+          123,
+          142
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_836.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_836.1",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vc-shemos-5677-01-s03-01",
@@ -4029,7 +4034,7 @@
       "source_version_url": "https://www.sefaria.org/Psalms_91.11",
       "apparatus_tier": "makor",
       "angle_id": "ang-c4df21e0",
-      "angle_label_he": "פתיחת שאלות בשינוי שמות האבות והשוואת ישראל לכוכבים ולמלאכים",
+      "angle_label_he": "קושיות על שבח שבעים הנפש משל הכוכבים ושינוי רש״י מהמדרש",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5677-01-s03-051",
@@ -4063,7 +4068,7 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-shemos-5677-01-s03-051",
@@ -4071,7 +4076,7 @@
           "scorer_version": "1.3.0",
           "composite_score": 0.9216,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9284,
             "relevance": 0.9,
@@ -4082,8 +4087,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "extra_anchors": [
@@ -4172,7 +4179,7 @@
       "source_version_url": "https://www.sefaria.org/Psalms_91.12",
       "apparatus_tier": "makor",
       "angle_id": "ang-6a510489",
-      "angle_label_he": "פתיחת שאלות בשינוי שמות האבות והשוואת ישראל לכוכבים ולמלאכים"
+      "angle_label_he": "קושיות על שבח שבעים הנפש משל הכוכבים ושינוי רש״י מהמדרש"
     },
     {
       "citation_id": "cit-cue-shemos-5677-01-s03-149",
@@ -4482,7 +4489,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_label_he": "פתיחת שאלות בשינוי שמות האבות והשוואת ישראל לכוכבים ולמלאכים"
+      "angle_label_he": "יסוד הריצוי מצד הכלל ומצד הפרט והנהגת האדם כעולם קטן"
     },
     {
       "citation_id": "cit-shemos-5677-01-44",
@@ -4587,7 +4594,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_32.8",
       "angle_id": "ang-fe736821",
-      "angle_label_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת"
+      "angle_label_he": "הקבלת שבעים נפש לכלל והשבטים לפרט ויישוב רש״י והמדרש"
     },
     {
       "citation_id": "cit-cue-shemos-5677-01-s05-155",
@@ -4716,7 +4723,7 @@
         }
       ],
       "apparatus_tier": "makor",
-      "angle_label_he": "פתיחת שאלות בשינוי שמות האבות והשוואת ישראל לכוכבים ולמלאכים"
+      "angle_label_he": "יסוד הריצוי מצד הכלל ומצד הפרט והנהגת האדם כעולם קטן"
     },
     {
       "citation_id": "cit-cue-shemos-5677-01-s05-156",
@@ -4774,7 +4781,9 @@
       "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_48.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_48.2",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-cac2c51d",
+      "angle_label_he": "הקבלת שבעים נפש לכלל והשבטים לפרט ויישוב רש״י והמדרש"
     },
     {
       "citation_id": "cit-cue-shemos-5677-01-s05-157",
@@ -4832,44 +4841,41 @@
       "citation_id": "cit-cue-shemos-5677-01-s05-056",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 637,
+        "char_start": 649,
         "char_end": 726,
-        "exact_text": "ורש\"י מיירי מהריצוי של כלל ישראל שמקביל לזה השבעים נפש ע\"כ מביא קרא דישעי' לכולם בשם יקרא"
+        "exact_text": "מהריצוי של כלל ישראל שמקביל לזה השבעים נפש ע\"כ מביא קרא דישעי' לכולם בשם יקרא"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שמות א:א",
-      "sefaria_ref": "External:רש\"י על שמות א:א",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-shemos-5677-01-s05-056",
+      "display_ref_he": "רש״י על שמות א׳:א׳:א׳",
+      "sefaria_ref": "Rashi on Exodus 1:1:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus.1.1.1",
+      "canonical_excerpt_he": "ואלה שמות בני ישראל – אף על פי שמנאן בחייהן בשמותם, חזר ומנאן במיתתן להודיע חיבתן, שנמשלו לכוכבים, שמוציאן ומכניסן במספר ובשמותם, שנאמר המוציא במספר צבאם לכולם בשם יקרא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-shemos-5677-01-s05-056",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
+          "composite_score": 0.5905,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.3329,
+            "relevance": 0.4679,
+            "topic_alignment": 0.3579,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "chain_children": [
@@ -4881,7 +4887,17 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus.1.1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus.1.1.1",
+      "quote_spans": [
+        [
+          154,
+          168
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-shemos-5677-01-s05-158",
@@ -4934,11 +4950,10 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5677-01-s05-056",
-          "sefaria_ref": "External:רש\"י על שמות א:א",
-          "display_he": "רש\"י על שמות א:א",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-shemos-5677-01-s05-056"
+          "sefaria_ref": "Rashi on Exodus 1:1:1",
+          "display_he": "רש״י על שמות א׳:א׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ],
       "apparatus_tier": "makor",
@@ -5190,7 +5205,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.784,
+            "relevance": 0.7839,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5266,7 +5281,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_18.10",
       "angle_id": "ang-c9904e18",
-      "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים",
+      "angle_label_he": "מירוק הגלות בשני הפנים והקשר בין המילה לאחדות בארץ",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5677-01-s07-060",
@@ -5350,44 +5365,41 @@
       "citation_id": "cit-cue-shemos-5677-01-s07-061",
       "seg_index": 7,
       "source_anchor": {
-        "char_start": 628,
+        "char_start": 641,
         "char_end": 654,
-        "exact_text": "כברש\"י בפסוק זה יעצור בעמי"
+        "exact_text": "זה יעצור בעמי"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י שמואל א ט:יז",
-      "sefaria_ref": "External:רש\"י שמואל א ט:יז",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-shemos-5677-01-s07-061",
+      "display_ref_he": "רש״י על שמואל א ט׳:י״ז:א׳",
+      "sefaria_ref": "Rashi on I Samuel 9:17:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "canonical_excerpt_he": "זֶה יַעְצֹר בְּעַמִּי – יַשְׁלִיט וְיֶאֱסֹף אוֹתָם שֶׁלֹּא יִתְפַּזְּרוּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-shemos-5677-01-s07-061",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -5399,7 +5411,13 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_I_Samuel.9.17.1",
+      "angle_id": "ang-ef822900",
+      "angle_label_he": "מירוק הגלות בשני הפנים והקשר בין המילה לאחדות בארץ"
     },
     {
       "citation_id": "cit-mem-shemos-5677-01-s07-02",
@@ -5429,9 +5447,9 @@
         "audit_id": "aud-cit-mem-shemos-5677-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7896,
+          "weakest_dimension": "chain_coherence",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
@@ -5439,11 +5457,13 @@
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
+            "chain_coherence": 0.55,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "CHAIN_BACKWARD_INVERSION"
+          ],
+          "recommended_action": "repair_chain_links"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -5461,11 +5481,10 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5677-01-s07-061",
-          "sefaria_ref": "External:רש\"י שמואל א ט:יז",
-          "display_he": "רש\"י שמואל א ט:יז",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-shemos-5677-01-s07-061"
+          "sefaria_ref": "Rashi on I Samuel 9:17:1",
+          "display_he": "רש״י על שמואל א ט׳:י״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -5638,7 +5657,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8769,
-            "relevance": 0.8949,
+            "relevance": 0.8948,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5684,7 +5703,8 @@
           63,
           463
         ]
-      ]
+      ],
+      "angle_label_he": "מירוק הגלות בשני הפנים והקשר בין המילה לאחדות בארץ"
     },
     {
       "citation_id": "cit-iv-shemos-5677-01-s07-02",
@@ -5919,7 +5939,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Hosea_5.7",
       "angle_id": "ang-b5586c21",
-      "angle_label_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת ה׳"
+      "angle_label_he": "הפרת ברית המילה גרמה לאיבוד מעלת הכלל והתגברות השעבוד"
     },
     {
       "citation_id": "cit-shemos-5677-01-02",
@@ -5955,7 +5975,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9371,
-            "relevance": 0.9364,
+            "relevance": 0.9365,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6129,7 +6149,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7858,
-            "relevance": 0.388,
+            "relevance": 0.3879,
             "topic_alignment": 0.8529,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6484,7 +6504,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7819,
-            "relevance": 0.93,
+            "relevance": 0.9299,
             "topic_alignment": 0.8499,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
@@ -6541,12 +6561,12 @@
         "audit_id": "aud-cit-shemos-5677-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9307,
+          "composite_score": 0.9308,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.919,
+            "relevance": 0.9191,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6622,7 +6642,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.9099,
+            "relevance": 0.9098,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6702,7 +6722,7 @@
         ]
       ],
       "angle_id": "ang-1aafbc3d",
-      "angle_label_he": "מצרים כשורש הגליות והתחדשות החיות בשלשה קשרים שבת ברית ותורה",
+      "angle_label_he": "יישוב כפילות פסוקי הגאולה בזכות האבות מצד הכלל ומצד הפרט",
       "apparatus_tier": "remez"
     },
     {
@@ -7589,7 +7609,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.6213,
+            "relevance": 0.6214,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7729,7 +7749,7 @@
       "dibur_hamatchil_he": "הבה נתחכמה לו",
       "target_work": {
         "sefer_he": "זוהר הקדוש",
-        "author_he": "תנא רבי שמעון בר יוחאי",
+        "author_he": "רשב\"י (זוהר הקדוש)",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -7828,8 +7848,8 @@
       "target_excerpt_he": "בִּזְמִירוֹת נוֹטְרֵי לַיּוֹם הַשְּׁבִיעִי זָכוֹר וְשָׁמוֹר לְהָקֵם שַׂמְּחֵם בְּבִנְיַן שָׁלֵם בְּאוֹר פָּנֶיךָ תַּבְהִיקֵם יִרְוְיֻן מִדֶּשֶׁן בֵּיתֶךָ וְנַחַל עֲדָנֶיךָ תַשְׁקֵם, נִרְאֶה דְּהִנֵּה כְּבָר אָמַרְנוּ שֶׁיּוֹסֵף הוּא זָכוֹר וִיהוּדָה הוּא שָׁמוֹר, שֶׁיּוֹסֵף הוּא בִּבְחִינַת הָרֹאשׁ שֶׁבְּיִשְׂרָאֵל כִּבְמִדְרַשׁ וַיְחִי שֶׁאָמַר יוֹסֵף לַשְּׁבָטִים אַתֶּם הַגּוּף וַאֲנִי הָרֹאשׁ שֶׁנֶּאֱמַר תָּבוֹאתָה לְרֹאשׁ יוֹסֵף, וְהוּא זָכוֹר וְשָׁמוֹר שֶׁהוּא בַּמּוֹחַ, וִיהוּדָה הוּא הַלֵּב שֶׁל יִשְׂרָאֵל שֶׁהוּא מֶלֶךְ וְלִבּוֹ לֵב כׇּל הָעָם כמ\"ש הרמב\"ם, וּבְשַׁבָּת שֶׁזָּכוֹר וְשָׁמוֹר בְּדִבּוּר אֶחָד",
       "resolution_method": "shared_source_plus_e5",
       "confidence": 0.85,
-      "target_maamar_id": "vayigash-5674-02",
-      "target_seg_index": 1
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 5
     },
     {
       "self_ref_id": "sref-shemos-5677-01-s07-det08",

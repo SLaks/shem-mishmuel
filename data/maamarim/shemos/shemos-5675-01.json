@@ -216,32 +216,22 @@
             "text": "“"
           },
           {
-            "raw_pos": 512,
+            "raw_pos": 547,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 547,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
             "raw_pos": 570,
             "replace_len": 0,
-            "text": "‘"
+            "text": "“"
           },
           {
             "raw_pos": 644,
             "replace_len": 0,
-            "text": "’"
+            "text": "”"
           },
           {
             "raw_pos": 658,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 740,
             "replace_len": 0,
             "text": "“"
           }
@@ -1679,7 +1669,7 @@
         "exact_text": "מי גדול השומר או הנשמר מן מה דכתיב כי מלאכיו יצוה לך לשמרך הוי הנשמר גדול מן השומר ר' יהודה אומר מי גדול הנושא או הנושא מן מה דכתיב על כפים ישאונך הוי הנישא גדול מן הנושא ר\"ש אומר מן מה דכתיב ויאמר שלחני הוי המשלח גדול מן המשתלח"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "display_ref_he": "בראשית רבה ע״ח:א׳",
       "sefaria_ref": "Bereshit Rabbah 78:1",
@@ -1692,7 +1682,7 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-shemos-5675-01-s02-104",
@@ -1700,7 +1690,7 @@
           "scorer_version": "1.3.0",
           "composite_score": 0.9365,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9667,
             "relevance": 1.0,
@@ -1711,8 +1701,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "chain_children": [
@@ -2258,13 +2250,13 @@
         "audit_id": "aud-cit-cue-shemos-5675-01-s03-107",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5667,
+          "composite_score": 0.5668,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.5532,
-            "topic_alignment": 0.2462,
+            "topic_alignment": 0.2463,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2372,7 +2364,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6356,
-            "relevance": 0.7484,
+            "relevance": 0.7485,
             "topic_alignment": 0.7358,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

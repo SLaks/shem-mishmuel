@@ -255,16 +255,6 @@
             "text": "."
           },
           {
-            "raw_pos": 602,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 623,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 1483,
             "replace_len": 0,
             "text": "”"
@@ -737,7 +727,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.828,
-            "relevance": 0.9092,
+            "relevance": 0.9091,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -947,46 +937,38 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש אגדה, שמות ב׳:כ״ג:ב׳",
-      "sefaria_ref": "Midrash Aggadah, Exodus 2:23:2",
-      "canonical_excerpt_he": "וימת מלך מצרים. מלמד שנצטרע ומצורע חשוב כמת:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "מדרש חז\"ל",
+      "sefaria_ref": "External:מדרש חז\"ל",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_exact",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-ob-shemos-5677-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7369,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_2.23.2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_2.23.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_2.23.2",
+      "sefaria_url": "",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5677-05-s01-176",
@@ -999,7 +981,16 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-d1d62dde",
-      "angle_label_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו"
+      "angle_label_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Midrash Aggadah, Exodus 2:23:2",
+          "display_he": "מדרש אגדה, שמות ב׳:כ״ג:ב׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-3e4eba9bf3"
     },
     {
       "citation_id": "cit-cue-shemos-5677-05-s01-176",
@@ -1048,10 +1039,11 @@
       "chain_children": [
         {
           "citation_id": "cit-ob-shemos-5677-05-s01-01",
-          "sefaria_ref": "Midrash Aggadah, Exodus 2:23:2",
-          "display_he": "מדרש אגדה, שמות ב׳:כ״ג:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "sefaria_ref": "External:מדרש חז\"ל",
+          "display_he": "מדרש חז\"ל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-3e4eba9bf3"
         }
       ],
       "apparatus_tier": "makor"
@@ -1130,12 +1122,12 @@
         "audit_id": "aud-cit-shemos-5677-05-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5424,
+          "composite_score": 0.5425,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6952,
+            "relevance": 0.6961,
             "topic_alignment": 0.1353,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1252,7 +1244,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.9178,
+            "relevance": 0.9177,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

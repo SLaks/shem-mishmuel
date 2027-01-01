@@ -2572,7 +2572,6 @@
           "linked_citation_ids": [
             "cit-miketz-5678-01-04",
             "cit-iv-miketz-5678-01-s16-01",
-            "cit-miketz-5678-01-60",
             "cit-cue-miketz-5678-01-s16-214",
             "cit-mem-miketz-5678-01-s16-07",
             "cit-mem-miketz-5678-01-s16-01",
@@ -3060,7 +3059,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8291,
+            "relevance": 0.8292,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3340,7 +3339,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2629,
-            "relevance": 0.4617,
+            "relevance": 0.4616,
             "topic_alignment": 0.1322,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3499,7 +3498,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -3671,7 +3671,7 @@
         ]
       ],
       "angle_id": "ang-9fb33eca",
-      "angle_label_he": "מזוזה כשמירת אש יעקב ונר חנוכה כלהבת יוסף הדוחה חיצונים למרחוק",
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
       "apparatus_tier": "makor"
     },
     {
@@ -3752,7 +3752,7 @@
         ]
       ],
       "angle_id": "ang-05e05555",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "angle_label_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
       "apparatus_tier": "makor"
     },
     {
@@ -3875,7 +3875,7 @@
       "source_version_url": "https://www.sefaria.org/Obadiah_1.3",
       "apparatus_tier": "makor",
       "angle_id": "ang-48164ea6",
-      "angle_label_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע"
+      "angle_label_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s04-01",
@@ -4021,12 +4021,12 @@
         "audit_id": "aud-cit-mem-miketz-5678-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8018,
+          "composite_score": 0.8017,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.6798,
+            "relevance": 0.6797,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4186,7 +4186,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sukkah_28a.7",
       "angle_id": "ang-7d74fe54",
-      "angle_label_he": "מזוזה כשמירת אש יעקב ונר חנוכה כלהבת יוסף הדוחה חיצונים למרחוק",
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -4487,7 +4487,8 @@
         ]
       ],
       "angle_id": "ang-52772dee",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_label_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
     },
     {
       "citation_id": "cit-iv-miketz-5678-01-s06-01",
@@ -4549,7 +4550,7 @@
         }
       ],
       "angle_id": "ang-1c22628c",
-      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "angle_label_he": "יישום היסוד להוצאת נשמת אסנת מבית פוטיפר בעת בריחת יוסף",
       "apparatus_tier": "makor"
     },
     {
@@ -4781,7 +4782,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -4818,7 +4818,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.8408,
+            "relevance": 0.8407,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4876,7 +4876,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3862,
-            "relevance": 0.7032,
+            "relevance": 0.7031,
             "topic_alignment": 0.2019,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4957,7 +4957,9 @@
           48
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-af831e82",
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-02",
@@ -5142,7 +5144,8 @@
           22,
           55
         ]
-      ]
+      ],
+      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s08-05",
@@ -5717,7 +5720,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-65f162f2",
+      "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s12-211",
@@ -6059,7 +6064,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8775,
+            "relevance": 0.8774,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6315,7 +6320,7 @@
         ]
       ],
       "angle_id": "ang-f0a05b84",
-      "angle_label_he": "יישוב כוונת יוסף לברר שר המשקים והטעות בלשון זכירה",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
       "apparatus_tier": "makor"
     },
     {
@@ -6367,89 +6372,9 @@
       "source_license_url": "https://www.sefaria.org/Ecclesiastes_4.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_4.14",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5678-01-60",
-          "sefaria_ref": "Yalkut Shimoni on Nach 971:13",
-          "display_he": "ילקוט שמעוני על נ\"ך תתקע״א:י״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "apparatus_tier": "makor",
       "angle_id": "ang-a4b0442a",
       "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
-    },
-    {
-      "citation_id": "cit-miketz-5678-01-60",
-      "seg_index": 16,
-      "source_anchor": {
-        "char_start": 132,
-        "char_end": 190,
-        "exact_text": "כי גם במלכותו נולד רש, במלכותו של יוסף נולד רשתו של פוטיפר"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על נ\"ך תתקע״א:י״ג",
-      "sefaria_ref": "Yalkut Shimoni on Nach 971:13",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
-      "canonical_excerpt_he": "דבר אחר כי מבית הסורים יצא למלוך זה יוסף. כי גם במלכותו נולד רש במלכותו של יוסף נולד (רשתו) [רישו] של פוטיפר:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5678-01-60",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7466,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 0.9,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
-      "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
-      "angle_id": "ang-1d1649d8",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
-      "apparatus_tier": "makor",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-miketz-5678-01-s16-01",
-          "sefaria_ref": "Ecclesiastes 4:14",
-          "display_he": "קהלת ד׳:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          42,
-          108
-        ]
-      ]
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s16-214",
@@ -6530,7 +6455,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -6562,7 +6488,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_41.54",
       "apparatus_tier": "makor",
       "angle_id": "ang-95ef154e",
-      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב",
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
       "quote_spans": [
         [
           16,
@@ -6680,7 +6606,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_114.1",
       "angle_id": "ang-d995abba",
-      "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים",
       "apparatus_tier": "remez"
     },
     {
@@ -6821,7 +6746,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.8329,
+            "relevance": 0.833,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6999,12 +6924,12 @@
         "audit_id": "aud-cit-miketz-5678-01-63",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8682,
+          "composite_score": 0.8683,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.7918,
+            "relevance": 0.7919,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7487,7 +7412,6 @@
         }
       ],
       "angle_id": "ang-c819173a",
-      "angle_label_he": "סיכום השגגה הכפולה של יוסף שדרשה מירוק של שתי שנים",
       "apparatus_tier": "remez"
     },
     {
@@ -7525,7 +7449,7 @@
           "dimensions": {
             "lexical_fidelity": 0.7651,
             "relevance": 0.8135,
-            "topic_alignment": 0.964,
+            "topic_alignment": 0.9641,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -7695,7 +7619,7 @@
         "Genesis 41:1"
       ],
       "one_line_note_he": "במאמר אחר על פרשת מקץ מבאר המחבר כי שמו של יוסף מורה על איסוף כל הכוחות לשמים והתחדשות תמידית בעבודה",
-      "target_maamar_id": "miketz-5681-01",
+      "target_maamar_id": "miketz-5676-01",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
       "stratum": "internal_same_parsha_cross_year",
@@ -7713,7 +7637,7 @@
       "dibur_hamatchil_he": "דבר שפתים אך למחסור",
       "target_work": {
         "sefer_he": "מדרש תנחומא",
-        "author_he": "חז\"ל",
+        "author_he": "מדרש תנחומא (בובר)",
         "intellectual_stream": "parshanut_aggadah",
         "stream_label_he": "פרשנות המקרא ואגדתא",
         "reliability": "primary"
@@ -7928,8 +7852,8 @@
       "target_excerpt_he": "וּלְפִי הָאָמוּר יֵשׁ לְפָרֵשׁ הָא דְּאָמְרוּ ז\"ל לַעֲשׂוֹת צְרָכָיו נִכְנַס אֶלָּא שֶׁנִּרְאֵית לוֹ דְּמוּת דְּיוֹקְנוֹ שֶׁל אָבִיו, וְלִכְאוֹרָה בִּלְתִּי מוּבָן אֵיךְ יִתָּכֵן לוֹמַר עַל אִישׁ מֶרְכָּבָה לְמִדַּת צַדִּיק יְסוֹד עוֹלָם לַעֲשׂוֹת צְרָכָיו נִכְנַס, אַךְ להנ\"ל י\"ל דְּהִנֵּה לְעֵיל הִגַּדְנוּ שֶׁעֵשָׂו נוֹלַד עִם כָּל תְּכוּנוֹת הָרָעוֹת כְּדֵי שֶׁיִּהְיֶ' לוֹ מִמַּה לִבְרוֹחַ וְלָסוּר מְרַע, וע\"כ יַעֲקֹב כְּשֶׁקִּיבֵּל עָלָיו לְתַקֵּן גַּם בְּחִי' זוֹ, וְהוּא לֹא הָיָ' בּוֹ שׁוּם רַע שֶׁיִּהְיֶ' לוֹ מִמַּה לִבְרוֹחַ, הָיְתָה עֲצַת רִבְקָה שֶׁיֵּלֵךְ לְבֵית לָבָן, וְעֵשָׂו מִכָּאן וְלָבָן מִכָּאן",
       "resolution_method": "shared_source_plus_e5",
       "confidence": 0.97,
-      "target_maamar_id": "vayeshev-5678-01",
-      "target_seg_index": 17
+      "target_maamar_id": "vayeshev-5678-02",
+      "target_seg_index": 4
     },
     {
       "self_ref_id": "sref-knal-miketz-5678-01-s08-725",
@@ -8029,9 +7953,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.1-4",
       "target_excerpt_he": "שנת תרע\"א. מקץ ושבת חנוכה במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנית, ויש להבין לשון עצתן של שבטים שמשמע שהי' בזה עצה עמוקה, ועוד מלשון עוד לא נבנית משמע שעדיין לא נבנה ומ\"מ עוד יבא יום ויבנה: ונראה דהנה בשבת אין בו מצות שמחה רק עונג וביו\"ט יש בו מצות שמחה, וי\"ל בזה הטעם משום דשבת הוא יומא דנשמתא והוא לגמרי פנימיות כמו הנשמה שהיא נעלמה בתוך הגוף, וע\"כ אין בו מצות שמחה ששמחה היא התגלות הנעלם, כמו שאנו רואין שלפעמים מביא לידי ריקוד שהוא לגמרי באברים החיצונים, ובשבת הוא רק עונג להתענג על ה', אין אומר ואין דברים רק התגברות כח השכלי עד שכל כחות הנפשי הם כמעט שובתים לבטלים, ומעין עוה\"ב שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מז",
       "resolution_method": "blind_verified",
-      "confidence": 0.85,
-      "target_maamar_id": "miketz-5671-01",
-      "target_seg_index": 2
+      "confidence": 0.85
     },
     {
       "self_ref_id": "sref-knal-miketz-5678-01-s13-420",

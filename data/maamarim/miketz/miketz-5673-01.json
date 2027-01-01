@@ -1183,7 +1183,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8291,
+            "relevance": 0.8292,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1262,7 +1262,7 @@
       ],
       "apparatus_tier": "remez",
       "angle_id": "ang-6bcccb8e",
-      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה"
+      "angle_label_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל"
     },
     {
       "citation_id": "cit-cue-miketz-5673-01-s02-078",
@@ -1367,7 +1367,7 @@
         ]
       ],
       "angle_id": "ang-54c64747",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
       "apparatus_tier": "makor"
     },
     {
@@ -1769,17 +1769,17 @@
       "citation_id": "cit-miketz-5673-01-14",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 2381,
+        "char_start": 2385,
         "char_end": 2431,
-        "exact_text": "זרע אהרן אוהב שלום ורודף שלום ומאחד את לבבות ישראל"
+        "exact_text": "אהרן אוהב שלום ורודף שלום ומאחד את לבבות ישראל"
       },
-      "category": "midrash_aggadah",
+      "category": "mishnah_tosefta",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "אוצר מדרשים מ״ב",
-      "sefaria_ref": "Otzar Midrashim, Midrash Gadol u'Gedolah 42",
-      "sefaria_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrash_Gadol_u'Gedolah_42",
-      "canonical_excerpt_he": "...עון עמך וגו' ואעפ״כ השלום חביב מכלם שהוא באחרונה שנאמר וישם לך שלום. גדול השלום שניתן לבעלי תשובה שנאמר בורא ניב שפתים שלום שלום (ישעיה נ״ז י״ט). גדול השלום ששמו של הקב״ה נקרא שלום שנאמר ויקרא לו ה׳ שלום (שופטים ו׳ כ״ד). מכאן אמרו חז\"ל שאין שואלין בשלום לא בבית הכסא ולא בבית המרחץ ולא במקום הטנופת. וגרסינן באבות דר״נ הלל אומר הוי מתלמידיו של אהרן אוהב שלום ורודף שלום וכו׳, מלמד שהיה אהרן שואל בשלום בוגדי ישראל ורשעי ישראל, וכשהיה אחד מהם מבקש לעשות עבירה היה אומר: אוי לי מחר יבא אהרן ושואל בשלומי האיך אני משיבו והיה בוש ולא היה סורח. וכן איש שהיה צוהב...",
+      "display_ref_he": "פרקי אבות א׳:י״ב",
+      "sefaria_ref": "Pirkei Avot 1:12",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot.1.12",
+      "canonical_excerpt_he": "הִלֵּל וְשַׁמַּאי קִבְּלוּ מֵהֶם. הִלֵּל אוֹמֵר, הֱוֵי מִתַּלְמִידָיו שֶׁל אַהֲרֹן, אוֹהֵב שָׁלוֹם וְרוֹדֵף שָׁלוֹם, אוֹהֵב אֶת הַבְּרִיּוֹת וּמְקָרְבָן לַתּוֹרָה.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1794,34 +1794,44 @@
         "audit_id": "aud-cit-miketz-5673-01-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8122,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6552,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6625,
-            "relevance": 0.9058,
-            "topic_alignment": 0.7568,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.5714,
+            "relevance": 0.5668,
+            "topic_alignment": 0.6857,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrash_Gadol_u'Gedolah_42",
+      "source_license_url": "https://www.sefaria.org/Pirkei_Avot.1.12",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrash_Gadol_u'Gedolah_42",
+      "source_version_url": "https://www.sefaria.org/Pirkei_Avot.1.12",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Otzar Midrashim, Midrash Gadol u'Gedolah 42",
+          "display_he": "אוצר מדרשים מ״ב",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          347,
-          372
+          75,
+          115
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5673-01-s03-02",
@@ -1970,7 +1980,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5866,
+            "relevance": 0.5867,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2117,7 +2127,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_51.10",
       "angle_id": "ang-24273876",
-      "angle_label_he": "קושיא על דברי הזוהר בחיי יעקב ותיקון ק״ל שנות פגם הברית",
+      "angle_label_he": "יישוב דברי הב״ח שפגם המוח גורם עצבות והתרשלות וריבוי חכמות חיצוניות",
       "apparatus_tier": "makor"
     },
     {
@@ -2154,7 +2164,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7858,
-            "relevance": 0.388,
+            "relevance": 0.3879,
             "topic_alignment": 0.8529,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2292,7 +2302,7 @@
       "source_version_url": "https://www.sefaria.org/Proverbs_14.6",
       "source_url": "https://www.sefaria.org/Proverbs_14.6",
       "angle_id": "ang-11001a73",
-      "angle_label_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה",
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
       "apparatus_tier": "remez",
       "cited_via": [
         {
@@ -2737,8 +2747,8 @@
       "target_excerpt_he": "וּלְפִי הַדְּבָרִים הנ\"ל יֵשׁ לְהָבִין בְּעִנְיַן נֵר חֲנוּכָּה עפי\"מ שֶׁשָּׁמַעְתִּי מכ\"ק אָבִי אדומו\"ר זצללה\"ה עִנְיַן שְׁמָנִים שֶׁטִּבְעָם לִהְיוֹת נִמְשָׁכִים אַחַר הַפְּתִילָה אַף שֶׁנִּמְשָׁכִים לְכַלּוֹת בָּאֵשׁ הַבּוֹעֵר בְּפִי הַפְּתִילָה, כֵּן בַּדּוּגְמָא זוֹ צְרִיכִין לִהְיוֹת נִמְשָׁךְ אַחַר הש\"י אַף שֶׁלְּפִי רְאוֹת עֵינָיו יָבוֹא לוֹ מִזֶּה רַע ח\"ו בְּעִסְקוֹ בַּתּוֹרָה וּבַתְּפִילָּה לֹא יִהְיֶ' לוֹ פְּנַאי לְהַרְוִיחַ כְּדֵי פַּרְנָסָתוֹ וְכַדּוֹמֶה אעפי\"כ יִהְיֶ' נִמְשָׁךְ אַחַר השי\"ת וְיִבְטַח בְּשֵׁם ה' שֶׁהַהוֹלֵךְ בְּדַרְכֵי ה' כׇּל הַמְאֹרָעוֹת שֶׁיָּבוֹאוּ עָלָיו הֵם לְטוֹב לוֹ, עכת\"ד",
       "resolution_method": "shared_source_plus_e5",
       "confidence": 0.97,
-      "target_maamar_id": "miketz-5672-01",
-      "target_seg_index": 6
+      "target_maamar_id": "miketz-5672-02",
+      "target_seg_index": 1
     }
   ]
 }

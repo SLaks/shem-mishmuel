@@ -2253,7 +2253,7 @@
           "dimensions": {
             "lexical_fidelity": 0.7637,
             "relevance": 0.9,
-            "topic_alignment": 0.8898,
+            "topic_alignment": 0.8899,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -2785,12 +2785,12 @@
         "audit_id": "aud-cit-chanukah-5674-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6666,
+          "composite_score": 0.6667,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4286,
-            "relevance": 0.6453,
+            "relevance": 0.6454,
             "topic_alignment": 0.5708,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3037,8 +3037,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4783,
-            "relevance": 0.8014,
-            "topic_alignment": 0.3505,
+            "relevance": 0.8015,
+            "topic_alignment": 0.3506,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3240,7 +3240,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.8154,
-            "topic_alignment": 0.0742,
+            "topic_alignment": 0.0741,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3639,7 +3639,7 @@
       "dibur_hamatchil_he": "אסור להרצות מעות נגד נר חנוכה",
       "target_work": {
         "sefer_he": "ר\"ן על הש\"ס",
-        "author_he": "רבינו ניסים (הר\"ן)",
+        "author_he": "רבנו נסים בן ראובן גירונדי (הר\"ן)",
         "intellectual_stream": "lomdus_halacha",
         "stream_label_he": "למדנות והלכה",
         "reliability": "primary"
@@ -3717,7 +3717,13 @@
       ]
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
+      "centrality": "core",
+      "distinctive_contribution_he": "הקצאת חפץ (או אדם) למצווה מחילה עליו 'שם שמים', ומשעה שחל עליו שם שמים – כבודה של המצווה (המתייחסת לכנסת ישראל, 'תאומתי') מחייב לנהוג בה בשעתה כבוד שווה ל'תשמישי קדושה' (המתייחסים"
+    }
+  ],
   "self_refs": [
     {
       "self_ref_id": "sref-knal-chanukah-5674-04-s05-0",

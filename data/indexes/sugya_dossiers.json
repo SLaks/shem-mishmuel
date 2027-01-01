@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T15:23:12.059579+00:00",
+  "generated_at": "2026-12-31T21:53:00.255140+00:00",
   "stats": {
     "dossier_count": 56,
-    "total_occurrences": 157,
-    "deduplicated_occurrence_count": 101,
+    "total_occurrences": 155,
+    "deduplicated_occurrence_count": 99,
     "multi_stratum_count": 56
   },
   "dossiers": [
@@ -1590,9 +1590,9 @@
       "anchor_ref": "Genesis 39:6",
       "anchor_display_he": "בראשית ל״ט:ו׳",
       "title_he": "סוגיית בראשית ל״ט:ו׳",
-      "synthesis_he": "רש\"י על בראשית ל״ט:ו׳:ג׳: הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה · מדרש תנחומא, וישב ח׳: ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו · דברי דוד על רש״י ל״ט:ו׳:א׳: מוכיח מלשון ויהי שסלסול שערו ויופיו החיצוני של יוסף התחדשו בעת ממשלתו במצרים. · גור אריה: המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב",
-      "primary_maamar_id": "vayigash-5677-01",
-      "primary_seg_index": 10,
+      "synthesis_he": "רש\"י על בראשית ל״ט:ו׳:ג׳: תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו · מדרש תנחומא, וישב ח׳: ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו · גור אריה: המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב · דברי דוד על רש״י ל״ט:ו׳:א׳: מוכיח מלשון ויהי שסלסול שערו ויופיו החיצוני של יוסף התחדשו בעת ממשלתו במצרים.",
+      "primary_maamar_id": "vayeshev-5679-07",
+      "primary_seg_index": 1,
       "musag_ids": [],
       "witnesses": [
         {
@@ -1602,7 +1602,7 @@
           "sefaria_ref": "Rashi on Genesis 39:6:3",
           "source_url": "https://www.sefaria.org/Rashi_on_Genesis_39.6.3",
           "excerpt_he": "ויהי יוסף יפה תואר. כֵּיוָן שֶׁרָאָה עַצְמוֹ מוֹשֵׁל, הִתְחִיל אוֹכֵל וְשׁוֹתֶה וּמְסַלְסֵל בְּשַׂעֲרוֹ, אָמַר הַקָּבָּ\"ה אָבִיךָ מִתְאַבֵּל וְאַתָּה",
-          "role_note_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה"
+          "role_note_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו"
         },
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1616,6 +1616,14 @@
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 39:6:2",
+          "excerpt_he": "כיון שראה כו'. דאם לא כן למה ליה למכתב \"ויהי יוסף יפה תואר\", אי למסמך אחריו \"ויהי אחר הדברים האלה\" לומר בשביל כך נשאה עיניה אליו, מאי נפקא",
+          "role_note_he": "המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "דברי דוד על רש״י ל״ט:ו׳:א׳",
           "sefaria_ref": "Divrei David on Rashi, Genesis 39:6:1",
           "source_url": "https://www.sefaria.org/Divrei_David_on_Rashi%2C_Genesis_39.6.1",
@@ -1623,12 +1631,13 @@
           "role_note_he": "מוכיח מלשון ויהי שסלסול שערו ויופיו החיצוני של יוסף התחדשו בעת ממשלתו במצרים."
         },
         {
-          "stratum": "rishonim_supercommentaries",
+          "stratum": "beshtian_chabad_general",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "גור אריה",
-          "sefaria_ref": "Gur Aryeh on Bereishit 39:6:2",
-          "excerpt_he": "כיון שראה כו'. דאם לא כן למה ליה למכתב \"ויהי יוסף יפה תואר\", אי למסמך אחריו \"ויהי אחר הדברים האלה\" לומר בשביל כך נשאה עיניה אליו, מאי נפקא",
-          "role_note_he": "המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב"
+          "display_ref_he": "תפארת שלמה, על התורה, וישב י״ז",
+          "sefaria_ref": "Tiferet Shlomo, on Torah, Vayeshev 17",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_17",
+          "excerpt_he": "ויהי יוסף יפה תואר ויפה מראה. ערש\"י כשראה עצמו מושל התחיל אוכל ושותה ומסלסל בשערו אמר הקב\"ה אביך מתאבל עליך כו' ע\"ש. הנה יש להבין באמת מה היתה דעת יוסף בזה",
+          "role_note_he": "התפארת שלמה שואל כבמאמרנו ממש מה היתה כוונת יוסף בעוד אביו מתאבל עליו. בעוד השם משמואל מסביר שהתייפותו של יוסף נועדה להתקרב למלכות כדי לקיים את חלומותיו הנבואיים, התפארת"
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -1638,15 +1647,6 @@
           "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
           "excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
           "role_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
-          "role_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -1666,7 +1666,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "ויהי יוסף יפה תואר ויפה",
           "local_delta_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו",
-          "is_primary_note": false
+          "is_primary_note": true
         },
         {
           "maamar_id": "vayigash-5677-01",
@@ -1675,7 +1675,7 @@
           "seg_index": 10,
           "dibur_hamatchil_he": "והנה כבר אמרנו בפרשיות הקודמות",
           "local_delta_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
-          "is_primary_note": true
+          "is_primary_note": false
         }
       ]
     },
@@ -2089,8 +2089,8 @@
       "anchor_ref": "Genesis 45:1",
       "anchor_display_he": "בראשית מ״ה:א׳",
       "title_he": "סוגיית בראשית מ״ה:א׳",
-      "synthesis_he": "בראשית מ״ה:א׳: המקור המרכזי בסוגיא: בראשית מ״ה:א׳. · שמות רבה ל״ב:ו׳: דרשת שמות רבה על נתינת מלאך שומר כנגד כל מצוה שעושה האדם · הכתב והקבלה, בראשית מ״ה:א׳:א׳: הכתב והקבלה מביא את מחלוקת הרמב\"ן והאברבנאל מדוע לא יכול יוסף להתאפק והוציא כל · גור אריה על בראשית מ״ה:א׳:א׳: פירוש הגור אריה שעיכוב ההתאפקות נבע מצער הבושה של האחים בעלילת הגניבה",
-      "primary_maamar_id": "vayigash-5672-02",
+      "synthesis_he": "בראשית מ״ה:א׳: המקור המרכזי בסוגיא: בראשית מ״ה:א׳. · שמות רבה ל״ב:ו׳: דרשת שמות רבה על נתינת מלאך שומר כנגד כל מצוה שעושה האדם · הכתב והקבלה, בראשית מ״ה:א׳:א׳: מביא את פירוש הרמב\"ן והשגת האברבנאל מדוע לא יכול יוסף להתאפק בפני הנצבים עליו. · גור אריה על בראשית מ״ה:א׳:א׳: פירוש הגור אריה שעיכוב ההתאפקות נבע מצער הבושה של האחים בעלילת הגניבה",
+      "primary_maamar_id": "vayigash-5677-02",
       "primary_seg_index": 1,
       "musag_ids": [],
       "witnesses": [
@@ -2119,7 +2119,7 @@
           "sefaria_ref": "HaKtav VeHaKabalah, Genesis 45:1:1",
           "source_url": "https://www.sefaria.org/HaKtav_VeHaKabalah%2C_Genesis_45.1.1",
           "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא",
-          "role_note_he": "הכתב והקבלה מביא את מחלוקת הרמב\"ן והאברבנאל מדוע לא יכול יוסף להתאפק והוציא כל איש מעליו בהתודעו אל אחיו."
+          "role_note_he": "מביא את פירוש הרמב\"ן והשגת האברבנאל מדוע לא יכול יוסף להתאפק בפני הנצבים עליו."
         },
         {
           "stratum": "maharal_shelah_ramchal",
@@ -2132,6 +2132,15 @@
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "ויגש אליו יהודה בי אדני ידבר נא עבדך דבר באזני אדני ואל יחר אפך בעבדך כי כמוך כפרעה. היינו כי יהודה ויוסף היו שני מדות מחולקים, כי יוסף היה מדתו יראת שמים",
+          "role_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "שפת אמת, בראשית, וישלח תר\"מ",
           "sefaria_ref": "Sefat Emet, Genesis, Vayishlach 10:4",
@@ -2140,22 +2149,13 @@
           "role_note_he": "השפת אמת מבאר כי חיצוניות האדם המפסקת מצריכה סיוע מהמלאכים הנולדים מן המצוות עד שיתעלה למעלה מהם."
         },
         {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
-          "role_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-          "role_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_1.4",
+          "excerpt_he": "...למה נתמלא יוסף עברה על יהודה, בשלמא יהודה על יוסף ניחא, אבל יוסף על יהודה מה כעס הי' לו עליו, והלא מבואר במ\"ר שכל הדברים שדיבר יהודה ליוסף עד ולא הי'",
+          "role_note_he": "בשם משמואל ויגש מובאת אותה קושיא מדוע ביקש יוסף להמתין עוד, ומבואר שכל רגע עיכוב נדרש להשלמת התיקונים עד הגאולה."
         }
       ],
       "occurrences": [
@@ -2166,7 +2166,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "ולא עמד איש אתו בהתודע",
           "local_delta_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול",
-          "is_primary_note": true
+          "is_primary_note": false
         },
         {
           "maamar_id": "vayigash-5677-02",
@@ -2175,7 +2175,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "ולא יכול יוסף להתאפק לכל",
           "local_delta_he": "טעם עיכוב התוודעות יוסף לאחיו וסוד השלמת המירוק באריכות הגלות",
-          "is_primary_note": false
+          "is_primary_note": true
         },
         {
           "maamar_id": "vayigash-5678-02",
@@ -2609,15 +2609,6 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "רב עוד יוסף בני חי",
           "local_delta_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "vayigash-5680-02",
-          "section_id": "vayigash",
-          "year_he": "תר\"פ",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "והנה כתיב רב עוד יוסף",
-          "local_delta_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
           "is_primary_note": false
         }
       ]
@@ -3932,74 +3923,6 @@
       ]
     },
     {
-      "dossier_id": "dos-f6d8be5063",
-      "anchor_ref": "Sanhedrin 46a:15",
-      "anchor_display_he": "סנהדרין מ״ו ע״א",
-      "title_he": "סוגיית סנהדרין מ״ו ע״א",
-      "synthesis_he": "סנהדרין מ״ו ע״א: המקור המרכזי בסוגיא: סנהדרין מ״ו ע״א. · עבודת הקודש (גבאי) ב׳:י׳:י״א: העבודת הקודש מבאר על פי סנהדרין שתפילה לרפואת האדם היא לצורך גבוה מפני צער · באר מים חיים, שמות י״ד:ט״ו:ז׳: באר מים חיים מנסח הנהגה מקבילה בתפילה: אין לבקש רחמים לצורך עצמו כלל אלא לכבוד · עבודת ישראל, פרשת מקץ: בעבודת ישראל מבואר שהתפילה למען כבוד ה׳ ותענוגו בהשפעה מסלקת כל קטרוג, שהרי",
-      "primary_maamar_id": "vaeschanan-5676-01",
-      "primary_seg_index": 3,
-      "musag_ids": [],
-      "witnesses": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "סנהדרין מ״ו ע״א",
-          "sefaria_ref": "Sanhedrin 46a:15",
-          "source_url": "https://www.sefaria.org/Sanhedrin_46a.15",
-          "excerpt_he": "אָמַר רַבִּי מֵאִיר: בְּשָׁעָה שֶׁאָדָם מִצְטַעֵר, שְׁכִינָה מָה לָשׁוֹן אוֹמֶרֶת? ״קַלַּנִי מֵרֹאשִׁי, קַלַּנִי מִזְּרוֹעִי״. אִם כֵּן הַמָּקוֹם",
-          "role_note_he": "המקור המרכזי בסוגיא: סנהדרין מ״ו ע״א."
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "עבודת הקודש (גבאי) ב׳:י׳:י״א",
-          "sefaria_ref": "Avodat HaKodesh (Ibn Gabbai) 2:10:11",
-          "source_url": "https://www.sefaria.org/Avodat_HaKodesh_%28Ibn_Gabbai%29_2.10.11",
-          "excerpt_he": "ברכה חמישית ברכת הרפואה, וגם היא לצורך גבוה, בהיות האדם בריא למטה כביכול הבריאות נוגע לדמות העליון, ובפרק הקורא את המגלה ומה ראו לומר רפואה",
-          "role_note_he": "העבודת הקודש מבאר על פי סנהדרין שתפילה לרפואת האדם היא לצורך גבוה מפני צער השכינה"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "באר מים חיים, שמות י״ד:ט״ו:ז׳",
-          "sefaria_ref": "Be'er Mayim Chaim, Exodus 14:15:7",
-          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Exodus_14.15.7",
-          "excerpt_he": "אשר על כן ודאי אין זה אופן כלל שיבקש אדם רחמים לצורך עצמו, כי אם כל עיקר התפילה והבקשה שאדם יוכל להתפלל לפני בורא שמים וארץ בעת צר לו הוא רק לכבוד שמים, כי",
-          "role_note_he": "באר מים חיים מנסח הנהגה מקבילה בתפילה: אין לבקש רחמים לצורך עצמו כלל אלא לכבוד שמים, שכן בצרת היחיד והציבור כאחד צר כביכול למעלה."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "עבודת ישראל, פרשת מקץ",
-          "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ",
-          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
-          "excerpt_he": "...והנה בתפלה על דרך זה נסתם פי המקטריגים, כי אפילו שזה האיש אינו ראוי במעשיו לקבל שפע רחמנות אבל בודאי הקב\"ה ראוי להשפיע למען יתרומם כבודו ולמען תענוגו",
-          "role_note_he": "בעבודת ישראל מבואר שהתפילה למען כבוד ה׳ ותענוגו בהשפעה מסלקת כל קטרוג, שהרי הקב״ה ראוי להשפיע אף כשאין המקבל ראוי מצד מעשיו."
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "shemos-5680-01",
-          "section_id": "shemos",
-          "year_he": "תר\"פ",
-          "seg_index": 4,
-          "dibur_hamatchil_he": "אשר ע\"כ נראה לומר טעם",
-          "local_delta_he": "שתיקת המקטרגים מכוח צער השכינה לעומת הקטרוג על הים",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "vaeschanan-5676-01",
-          "section_id": "vaeschanan",
-          "year_he": "תרע\"ו",
-          "seg_index": 3,
-          "dibur_hamatchil_he": "ונראה עפ\"י מה שאיתא בספרי",
-          "local_delta_he": "עצת גדולי החסידות להתפלל על צער השכינה כדי לסתום פי המקטרגים",
-          "is_primary_note": true
-        }
-      ]
-    },
-    {
       "dossier_id": "dos-d2ca188f59",
       "anchor_ref": "Sefer Yetzirah 5:2",
       "anchor_display_he": "ספר יצירה ה׳:ב׳",
@@ -4086,11 +4009,11 @@
       ]
     },
     {
-      "dossier_id": "dos-14e61506b6",
-      "anchor_ref": "Shabbat 21b:1",
-      "anchor_display_he": "שבת כ״א ע״ב",
-      "title_he": "סוגיית שבת כ״א ע״ב",
-      "synthesis_he": "בראשית רבה ב׳:ד׳: המקור המרכזי בסוגיא: בראשית רבה ב׳:ד׳. · עץ יוסף: המפרש מסביר בשם רבינו בחיי שדברי המדרש על הגלויות מראים שתכלית הבריאה היא לימות · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · תפארת שלמה, על הזמנים ומועדים, לשבת חנוכה ט׳: בתפארת שלמה מבואר שהחכמים המשיכו בנרות חנוכה את האור הראשון הגנוז לצדיקים, ולכן",
+      "dossier_id": "dos-bd46d54053",
+      "anchor_ref": "Shabbat 21a:12",
+      "anchor_display_he": "שבת כ״א ע״א",
+      "title_he": "סוגיית שבת כ״א ע״א",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: המקור המרכזי בסוגיא: בראשית רבה ב׳:ד׳. · עץ יוסף: המפרש מסביר בשם רבינו בחיי שדברי המדרש על הגלויות מראים שתכלית הבריאה היא לימות · פני יהושע על שבת כ״א ע״א:י׳: הפני יהושע מבחין בין חשש פשיעה שבפירש״י לחשש שכחה שבתוספות, הבחנה המאירה את · חדושי הלכות מהרש\"א על שבת כ״א ע״א:ג׳: תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת",
       "primary_maamar_id": "chanukah-5683-02",
       "primary_seg_index": 2,
       "musag_ids": [],
@@ -4113,6 +4036,24 @@
           "role_note_he": "המפרש מסביר בשם רבינו בחיי שדברי המדרש על הגלויות מראים שתכלית הבריאה היא לימות המשיח"
         },
         {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "פני יהושע על שבת כ״א ע״א:י׳",
+          "sefaria_ref": "Penei Yehoshua on Shabbat 21a:10",
+          "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21a.10",
+          "excerpt_he": "והנראה מזה דהתוספות לא נחתו לפרש כפירש\"י דטעמא משום שמא יפשע אלא משום שמא ישכח והיינו דקשיא להו דכ\"ש דבשבת יש לחוש טפי דע\"כ לא ידליק אלא דלפ\"ז לא משני התוס",
+          "role_note_he": "הפני יהושע מבחין בין חשש פשיעה שבפירש״י לחשש שכחה שבתוספות, הבחנה המאירה את יישובו של השם משמואל."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "חדושי הלכות מהרש\"א על שבת כ״א ע״א:ג׳",
+          "sefaria_ref": "Chidushei Halachot on Shabbat 21a:3",
+          "source_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21a.3",
+          "excerpt_he": "בד\"ה ומותר להשתמש כו' לא המ\"ל מדליקין סתם דה\"א דוקא בחול אבל בשבת אין מדליקין כו' עכ\"ל ויש לדקדק דלעיל נמי לרב הונא אימא דלא המ\"ל סתם אין מדליקין דה\"א דוקא",
+          "role_note_he": "תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת"
+        },
+        {
           "stratum": "beshtian_chabad_general",
           "rhetorical_stance": "oral_ur_source",
           "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
@@ -4120,24 +4061,6 @@
           "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
           "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
           "role_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "תפארת שלמה, על הזמנים ומועדים, לשבת חנוכה ט׳",
-          "sefaria_ref": "Tiferet Shlomo, on Festivals, Shabbat Chanukah 9",
-          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Shabbat_Chanukah_9",
-          "excerpt_he": "...וגם בחנוכה כתיב קבעו שמונת ימי חנוכה שיהי' בקביעות יום כמ\"ש גנזו לצדיקים לע\"ל שבכל דור ודור ולהם לילה כיום יאיר אבל הרשעים בחשך ידמו. והאור הזה שופע",
-          "role_note_he": "בתפארת שלמה מבואר שהחכמים המשיכו בנרות חנוכה את האור הראשון הגנוז לצדיקים, ולכן לילה כיום יאיר בכל מצב."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "באר מים חיים, במדבר ח׳:ב׳:ט״ו",
-          "sefaria_ref": "Be'er Mayim Chaim, Numbers 8:2:15",
-          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Numbers_8.2.15",
-          "excerpt_he": "ראיתי לבאר כאן מאמר חז\"ל פלאי (במדבר רבה ט\"ו, ו') הנאמר על פסוק הזה וזה לשונו: דבר אל אהרן וגו' בהעלותך את הנרות וגו' זה שאמר הכתוב (תהלים ל\"ד, י') יראו את",
-          "role_note_he": "דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות בחנוכה"
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -4169,6 +4092,92 @@
           "is_primary_note": true
         },
         {
+          "maamar_id": "miketz-5673-02",
+          "section_id": "miketz",
+          "year_he": "תרע\"ג",
+          "seg_index": 1,
+          "dibur_hamatchil_he": "א\"ר הונא פתילות ושמנים וכו'",
+          "local_delta_he": "ביאור שיטת רבא ורב בנר חנוכה מצד שמירת השבת והימנעות מפשיעה",
+          "is_primary_note": false
+        }
+      ]
+    },
+    {
+      "dossier_id": "dos-14e61506b6",
+      "anchor_ref": "Shabbat 21b:1",
+      "anchor_display_he": "שבת כ״א ע״ב",
+      "title_he": "סוגיית שבת כ״א ע״ב",
+      "synthesis_he": "תפארת שלמה, על הזמנים ומועדים, לשבת חנוכה ט׳: בתפארת שלמה מבואר שהחכמים המשיכו בנרות חנוכה את האור הראשון הגנוז לצדיקים, ולכן · באר מים חיים, במדבר ח׳:ב׳:ט״ו: דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות · מראה יחזקאל על התורה, תולדות י״ט: ביסוס במראה יחזקאל לקושי העלייה בשבת כשינוי ווסת לנפש שלא הורגלה בכך מול אתערותא · שפת אמת, בראשית, לחנוכה תרל\"ו: השפת אמת מפרש כי נרות חנוכה הם תורה שבעל פה שישראל זכו בה במעשיהם, ולכן אף נפשות",
+      "primary_maamar_id": "miketz-5677-03",
+      "primary_seg_index": 1,
+      "musag_ids": [],
+      "witnesses": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על הזמנים ומועדים, לשבת חנוכה ט׳",
+          "sefaria_ref": "Tiferet Shlomo, on Festivals, Shabbat Chanukah 9",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Shabbat_Chanukah_9",
+          "excerpt_he": "...וגם בחנוכה כתיב קבעו שמונת ימי חנוכה שיהי' בקביעות יום כמ\"ש גנזו לצדיקים לע\"ל שבכל דור ודור ולהם לילה כיום יאיר אבל הרשעים בחשך ידמו. והאור הזה שופע",
+          "role_note_he": "בתפארת שלמה מבואר שהחכמים המשיכו בנרות חנוכה את האור הראשון הגנוז לצדיקים, ולכן לילה כיום יאיר בכל מצב."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "באר מים חיים, במדבר ח׳:ב׳:ט״ו",
+          "sefaria_ref": "Be'er Mayim Chaim, Numbers 8:2:15",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Numbers_8.2.15",
+          "excerpt_he": "ראיתי לבאר כאן מאמר חז\"ל פלאי (במדבר רבה ט\"ו, ו') הנאמר על פסוק הזה וזה לשונו: דבר אל אהרן וגו' בהעלותך את הנרות וגו' זה שאמר הכתוב (תהלים ל\"ד, י') יראו את",
+          "role_note_he": "דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות בחנוכה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מראה יחזקאל על התורה, תולדות י״ט",
+          "sefaria_ref": "Mareh Yechezkel on Torah, Toldot 19",
+          "source_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Toldot_19",
+          "excerpt_he": "...להרדם ואח\"כ בכסליו ישנים מכל וכל, אמנם באמת בחודש הזה יש לנו התעוררות גדול להעירנו משינתנו והיא נס חנוכה, והוא שכבר ביארתי עמ\"ש פתילות ושמנים שאמרו אין",
+          "role_note_he": "ביסוס במראה יחזקאל לקושי העלייה בשבת כשינוי ווסת לנפש שלא הורגלה בכך מול אתערותא דלעילא דחנוכה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.6",
+          "excerpt_he": "...והם עדות שהקב\"ה בחר בישראל ויש לו התקרבות אליהם שהרי מסר לנו מעדות שלו וזהו שם מועד מלשון עדות כמ\"ש במ\"א. וחנוכה ופורים הם מועדות שזכו להם בנ\"י במעשיהן",
+          "role_note_he": "השפת אמת מפרש כי נרות חנוכה הם תורה שבעל פה שישראל זכו בה במעשיהם, ולכן אף נפשות שקשה להן העלייה בשבת מוצאות תיקון בחנוכה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, יג",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
+          "excerpt_he": "יא מעתה מיושב קושיית התוס' דבשבת דאינו מחויב ואסור לו אחר כך להדליקה שוב לאו כמאן דכביי' בידים דמי. ואי משום קצת מצוה דהדלקה שלא יוכל להדליקה משום קצת מצוה",
+          "role_note_he": "באבני נזר נדונה סוגיית פתילות ושמנים לאור הכלל שהדלקה עושה מצווה, וממילא אין חשש פשיעה שמא לא יתקן את הנר"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תר\"ס",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 28:9",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_28.9",
+          "excerpt_he": "אמו\"ז ז\"ל הגיד בשם הקדושים על הגמ' פתילות ושמנים שאין מדליקין בשבת מדליקין בחנוכה. שהוא רמז שאותן הנפשות שאין יכולין לעלות בש\"ק מ\"מ יש להם עלי' בחנוכה.",
+          "role_note_he": "השפת אמת מביא בשם קדושים כי נפש היא נוטריקון נר פתילה ושמן כנגד מחשבה דיבור ומעשה, ובימי חנוכה יש סיוע עליון להעלות גם נפשות שלא נתקנו דיין לעלות בשבת."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויקהל תר\"ע",
+          "sefaria_ref": "Shem MiShmuel, Vayakhel 1:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayakhel_1.5",
+          "excerpt_he": "ברש\"י והנשיאים הביאו א\"ר נתן מה ראו נשיאים להתנדב בחנוכת המזבח תחילה ובמלאכת המשכן לא התנדבו תחילה, אלא כך אמרו נשיאים יתנדבו ציבור מה שמתנדבים ומה שמחסרין",
+          "role_note_he": "השלמת עבודת הציבור על ידי נשיאי הדור וראשיו בשם משמואל לפרשת ויקהל"
+        }
+      ],
+      "occurrences": [
+        {
           "maamar_id": "miketz-5674-06",
           "section_id": "miketz",
           "year_he": "תרע\"ד",
@@ -4184,7 +4193,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "פתילות ושמנים שאמרו חכמים אין",
           "local_delta_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר היחיד",
-          "is_primary_note": false
+          "is_primary_note": true
         }
       ]
     },
@@ -4193,8 +4202,8 @@
       "anchor_ref": "Shabbat 21b:10",
       "anchor_display_he": "שבת כ״א ע״ב",
       "title_he": "סוגיית שבת כ״א ע״ב",
-      "synthesis_he": "בראשית רבה ב׳:ד׳: נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון · עץ יוסף: מבאר בשם רבינו בחיי שארבעת מצבי הבריאה נכתבו לרמוז סוף הזמן ותכליתו לימות המשיח · נר מצוה, חלק ב׳ י״א: המהר\"ל בספרו נר מצווה מבאר מדוע נותר פך אחד חתום בחותמו של כהן גדול בטהרתו: מפני · נר מצוה, חלק ב׳ י׳: המהר\"ל ב'נר מצוה' קובע את היסוד שכוח יוון מיוחד מכל שאר האומות להתגבר על ההיכל",
-      "primary_maamar_id": "chanukah-5674-08",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון · עץ יוסף: מבאר בשם רבינו בחיי שארבעת מצבי הבריאה נכתבו לרמוז סוף הזמן ותכליתו לימות המשיח · תפארת ישראל ח׳:ב׳: ראו בתפארת ישראל למהר\"ל על ענין עבירה מטמטמת לבו של אדם מצד התנגדותה לנפש · תפארת שלמה, על הזמנים ומועדים, חנוכה א׳: ראו בתפארת שלמה המבאר כי טומאת השמנים היא בליעת נשמות ישראל בקליפת יוון והצלתן",
+      "primary_maamar_id": "chanukah-5672-02",
       "primary_seg_index": 2,
       "musag_ids": [],
       "witnesses": [
@@ -4214,155 +4223,6 @@
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
           "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ",
           "role_note_he": "מבאר בשם רבינו בחיי שארבעת מצבי הבריאה נכתבו לרמוז סוף הזמן ותכליתו לימות המשיח"
-        },
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "נר מצוה, חלק ב׳ י״א",
-          "sefaria_ref": "Ner Mitzvah, Volume II 11",
-          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
-          "excerpt_he": "ולא נשאר רק פך אחד קטון, שהיה מונח בחותם של כהן גדול (שבת כא:). כי כהן גדול יש לו קדושה על קדושה, כי כהן גדול נכנס לפני ולפנים לקודש* הקדשים, וזהו* קדושה",
-          "role_note_he": "המהר\"ל בספרו נר מצווה מבאר מדוע נותר פך אחד חתום בחותמו של כהן גדול בטהרתו: מפני שהכהן הגדול נכנס לפני ולפנים לקודש הקדשים שהוא בחינת קדושה על קדושה (ונרמז באות יו\"ד"
-        },
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "נר מצוה, חלק ב׳ י׳",
-          "sefaria_ref": "Ner Mitzvah, Volume II 10",
-          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
-          "excerpt_he": "כי היונים היו מטמאים את ההיכל שכך כח יון מיוחד להתגבר על ההיכל יותר מכל האומות. וסימן לדבר 'היכל' עולה למספרו ס\"ה, ו'יון' מספרו ס\"ו, להורות כי יש למלכות",
-          "role_note_he": "המהר\"ל ב'נר מצוה' קובע את היסוד שכוח יוון מיוחד מכל שאר האומות להתגבר על ההיכל ולטמא דווקא את השמנים המיוחדים לקדושה (ורומז לכך ש'יון' עולה ס\"ו, אחד יותר מ'היכל' העולה"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "תפארת שלמה, על הזמנים ומועדים, חנוכה א׳",
-          "sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 1",
-          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
-          "excerpt_he": "...אכן הנ\"ל דהנה מה שהי' מונח בחותמו של כה\"ג ונעשה הנס ע\"י כה\"ג דוקא. הוא כי בחי' שמ\"ן רמז לנשמ\"ה כנודע וזהו שטמאו כל השמנים היינו הני\"ק ונשמות ישראל",
-          "role_note_he": "עיין בתפארת שלמה לחנוכה המפרש שמן כרמז לנשמה שגאולתה בידי כהן גדול."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "בני יששכר, מאמרי חדשי כסלו וטבת ד׳:צ״ד:א׳",
-          "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:94:1",
-          "source_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.94.1",
-          "excerpt_he": "בחצרות קדשך (צב) הלל והודא') בחצרות וכו'. הדברים תמוהים וכי בחצר הית' המנור\"ה עומדת הרי בהיכל הית' ויצדק הדבר עפ\"י האמור בזוהר פ' לך בפסוק אשרי תבחר ותקרב",
-          "role_note_he": "ה'בני יששכר' נדרש אף הוא לזוהר בפרשת לך לך על הפסוק 'אשרי תבחר ותקרב ישכון חצריך (נה\"י) נשבעה בטוב ביתך (חג\"ת) קדוש היכלך (חב\"ד)' ולכוונת שלושת הייחודים של האריז\"ל העולים"
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "mashal_isomorphism",
-          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרמ\"ז",
-          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 16:4",
-          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.4",
-          "excerpt_he": "ענין מה שהיה הנס בדרך זה להיות שמן על לילה אחת ולעשות בו נס. להודיע כי לעולם נשאר נקודה אחת בנפשות בנ\"י אשר עי\"ז יכולין להיות נושע בהשי\"ת. ואמו\"ז ז\"ל אמר",
-          "role_note_he": "שני המאורות מזהים את הפך החתום בחותם כהן גדול עם נקודת פנימיות קדושה הנשמרת תמיד בלב ישראל ואין ליון שליטה בה. ואולם השפת אמת (בשם זקנו החידושי הרי\"ם ובתוספת משלו) מדגיש"
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "chanukah-5672-01",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ב",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "בכ\"ה בכסלו יומי דחנוכה, בודאי",
-          "local_delta_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח ונשמה",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "chanukah-5672-03",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ב",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "ולא הי' בו להדליק אלא",
-          "local_delta_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "chanukah-5672-08",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ב",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "כשנכנסו יוונים בהיכל טמאו כל",
-          "local_delta_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "chanukah-5674-08",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ד",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
-          "local_delta_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
-          "is_primary_note": true
-        },
-        {
-          "maamar_id": "chanukah-5675-01",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ה",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "ברש\"י פ' בחקותי בזמן שהאומות",
-          "local_delta_he": "טומאת החכמה הפנימית בהיכל והפיכתה להארה אלקית גם בחיצוניות",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "chanukah-5677-08",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ז",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "ענין נרות חנוכה, יש לומר",
-          "local_delta_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת את החיצונים",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "chanukah-5681-07",
-          "section_id": "chanukah",
-          "year_he": "תרפ\"א",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
-          "local_delta_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "chanukah-5683-06",
-          "section_id": "chanukah",
-          "year_he": "תרפ\"ג",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "קבעום ועשאום ימים טובים בהלל",
-          "local_delta_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
-          "is_primary_note": false
-        },
-        {
-          "maamar_id": "miketz-5676-05",
-          "section_id": "miketz",
-          "year_he": "תרע\"ו",
-          "seg_index": 1,
-          "dibur_hamatchil_he": "ועשאום ימים טובים בהלל והודאה,",
-          "local_delta_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש החיצונים",
-          "is_primary_note": false
-        }
-      ]
-    },
-    {
-      "dossier_id": "dos-123b9dbedc",
-      "anchor_ref": "Shabbat 21b:10-11",
-      "anchor_display_he": "שבת כ״א ע״ב",
-      "title_he": "סוגיית שבת כ״א ע״ב",
-      "synthesis_he": "ערוך השולחן תר״ע:ח׳: בהבחנה ההלכתית של ערוך השולחן בין יום טוב ממש לבין ימי שמחה בהקבלה לגמרא במגילה. · תפארת ישראל ח׳:ב׳: ראו בתפארת ישראל למהר\"ל על ענין עבירה מטמטמת לבו של אדם מצד התנגדותה לנפש · תפארת שלמה, על הזמנים ומועדים, חנוכה א׳: ראו בתפארת שלמה המבאר כי טומאת השמנים היא בליעת נשמות ישראל בקליפת יוון והצלתן · שפת אמת, בראשית, לחנוכה תרל\"ג: השפת אמת מביא בשם זקנו החידושי הרי\"ם שפך השמן החתום בחותמו של כהן גדול מסמל",
-      "primary_maamar_id": "chanukah-5672-02",
-      "primary_seg_index": 2,
-      "musag_ids": [],
-      "witnesses": [
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "ערוך השולחן תר״ע:ח׳",
-          "sefaria_ref": "Arukh HaShulchan, Orach Chaim 670:8",
-          "source_url": "https://www.sefaria.org/Arukh_HaShulchan%2C_Orach_Chaim_670.8",
-          "excerpt_he": "חנוכה מותר בעשיית מלאכה. והגמרא שם שאמרה \"ועשאום ימים טובים בהלל והודאה\" – לאו ימים טובים ממש הוא, אלא כלומר: ימי שמחה. והרי אפילו פורים לא קבלו יום טוב",
-          "role_note_he": "בהבחנה ההלכתית של ערוך השולחן בין יום טוב ממש לבין ימי שמחה בהקבלה לגמרא במגילה."
         },
         {
           "stratum": "maharal_shelah_ramchal",
@@ -4401,15 +4261,6 @@
           "role_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
         },
         {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "חידושי הרי\"ם על התורה, חנוכה ב׳",
-          "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
-          "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
-          "excerpt_he": "ימים טובים בהלל והודאה. שקרא ה' לאור יום. וכ' בזה\"ק אמור שנקרא י\"ט שמאיר מטוב שגנז הקב\"ה לעולם הבא. ובנס דחנוכה קבעו חז\"ל ועשאום יו\"ט בהלל והודאה שיאיר",
-          "role_note_he": "חידושי הרי\"ם מבאר על פי הזוהר בפרשת אמור כי משמעות התואר ימים טובים היא הארת הטוב הגנוז לצדיקים לעולם הבא, וקובע כי חז\"ל תקנו את הלל והודאה כדי שאור גנוז זה יאיר בנקודה"
-        },
-        {
           "stratum": "internal_same_parsha_cross_year",
           "rhetorical_stance": "longitudinal_evolution",
           "display_ref_he": "שם משמואל, חנוכה תרע\"ב",
@@ -4421,6 +4272,15 @@
       ],
       "occurrences": [
         {
+          "maamar_id": "chanukah-5672-01",
+          "section_id": "chanukah",
+          "year_he": "תרע\"ב",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "בכ\"ה בכסלו יומי דחנוכה, בודאי",
+          "local_delta_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח ונשמה",
+          "is_primary_note": false
+        },
+        {
           "maamar_id": "chanukah-5672-02",
           "section_id": "chanukah",
           "year_he": "תרע\"ב",
@@ -4430,12 +4290,39 @@
           "is_primary_note": true
         },
         {
-          "maamar_id": "chanukah-5676-07",
+          "maamar_id": "chanukah-5672-08",
           "section_id": "chanukah",
-          "year_he": "תרע\"ו",
+          "year_he": "תרע\"ב",
           "seg_index": 2,
-          "dibur_hamatchil_he": "קבעום ועשאום ימים טובים בהלל",
-          "local_delta_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+          "dibur_hamatchil_he": "כשנכנסו יוונים בהיכל טמאו כל",
+          "local_delta_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
+          "is_primary_note": false
+        },
+        {
+          "maamar_id": "chanukah-5674-08",
+          "section_id": "chanukah",
+          "year_he": "תרע\"ד",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
+          "local_delta_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+          "is_primary_note": false
+        },
+        {
+          "maamar_id": "chanukah-5675-01",
+          "section_id": "chanukah",
+          "year_he": "תרע\"ה",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "ברש\"י פ' בחקותי בזמן שהאומות",
+          "local_delta_he": "טומאת החכמה הפנימית בהיכל והפיכתה להארה אלקית גם בחיצוניות",
+          "is_primary_note": false
+        },
+        {
+          "maamar_id": "chanukah-5677-08",
+          "section_id": "chanukah",
+          "year_he": "תרע\"ז",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "ענין נרות חנוכה, יש לומר",
+          "local_delta_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת את החיצונים",
           "is_primary_note": false
         },
         {
@@ -4448,6 +4335,118 @@
           "is_primary_note": false
         },
         {
+          "maamar_id": "chanukah-5681-07",
+          "section_id": "chanukah",
+          "year_he": "תרפ\"א",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
+          "local_delta_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול",
+          "is_primary_note": false
+        },
+        {
+          "maamar_id": "chanukah-5683-06",
+          "section_id": "chanukah",
+          "year_he": "תרפ\"ג",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "קבעום ועשאום ימים טובים בהלל",
+          "local_delta_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב",
+          "is_primary_note": false
+        }
+      ]
+    },
+    {
+      "dossier_id": "dos-123b9dbedc",
+      "anchor_ref": "Shabbat 21b:10-11",
+      "anchor_display_he": "שבת כ״א ע״ב",
+      "title_he": "סוגיית שבת כ״א ע״ב",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: הקבלת שלוש קליפות יון לשלושת האבות ופגיעתם בהיכל ובשמנה · תורה תמימה על אסתר ט׳:כ״ב:ה׳: דיוק התורה תמימה בהשמטת לשון יום טוב באסתר לאחר שלא קיבלו איסור מלאכה · עץ יוסף: מסביר בשם רבינו בחיי שתחילת הבריאה כללה רמזי ארבע גלויות ותכליתה לימות המשיח · דרך מצותיך ב׳: בעל דרך מצותיך מבאר על פי כתבי האריז״ל כי בחנוכה ופורים ממשיכים הארה מן הייחודים",
+      "primary_maamar_id": "miketz-5676-05",
+      "primary_seg_index": 1,
+      "musag_ids": [],
+      "witnesses": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ב׳:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 2:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+          "excerpt_he": "...לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל",
+          "role_note_he": "הקבלת שלוש קליפות יון לשלושת האבות ופגיעתם בהיכל ובשמנה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תורה תמימה על אסתר ט׳:כ״ב:ה׳",
+          "sefaria_ref": "Torah Temimah on Esther 9:22:5",
+          "source_url": "https://www.sefaria.org/Torah_Temimah_on_Esther_9.22.5",
+          "excerpt_he": "משתה ושמחה. משתה – מלמד שאסור בתענית, שמחה – מלמד שאסור בהספד, אבל במלאכה מותר, מאי טעמא, יו\"ט לא קבלו עלייהו כאוע\"פ זה יש לכוין דיוק נמרץ מה שבפסוק זה",
+          "role_note_he": "דיוק התורה תמימה בהשמטת לשון יום טוב באסתר לאחר שלא קיבלו איסור מלאכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ",
+          "role_note_he": "מסביר בשם רבינו בחיי שתחילת הבריאה כללה רמזי ארבע גלויות ותכליתה לימות המשיח"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך מצותיך ב׳",
+          "sefaria_ref": "Derekh Mitzvotekha, The commandment of kindling the Chanukah candle 2",
+          "source_url": "https://www.sefaria.org/Derekh_Mitzvotekha,_The_commandment_of_kindling_the_Chanukah_candle_2",
+          "excerpt_he": "א) הנה מבואר בפע\"ח בענין ההפרש בין שבת ומועדי ה' לחנוכה ופורים שבשבת ובג' רגלים הוא יחוד זו\"נ פב\"פ דהיינו שעולת עד בחי' כתר שלו ומתייחדת עם הז\"א, אבל",
+          "role_note_he": "בעל דרך מצותיך מבאר על פי כתבי האריז״ל כי בחנוכה ופורים ממשיכים הארה מן הייחודים העליונים דווקא באמצעות הדלקת הנר ומידת ההודאה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "חידושי הרי\"ם על התורה, חנוכה ב׳",
+          "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
+          "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
+          "excerpt_he": "ימים טובים בהלל והודאה. שקרא ה' לאור יום. וכ' בזה\"ק אמור שנקרא י\"ט שמאיר מטוב שגנז הקב\"ה לעולם הבא. ובנס דחנוכה קבעו חז\"ל ועשאום יו\"ט בהלל והודאה שיאיר",
+          "role_note_he": "חידושי הרי״ם מביא בשם הזוהר כי יום טוב נקרא על שם הארת האור הגנוז, ובחנוכה קבעו הלל והודאה כדי להאיר מאור זה בנקודה הפנימית שבישראל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרמ\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 16:9",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.9",
+          "excerpt_he": "בנוסח דעל הנסים ואח\"כ באו בניך כו' והדליקו נרות. נראה דהוא נרות המנורה א\"כ משמע שבהתלהבות לבות בני ישראל לחזור לעבודת המקדש. בכח זה הדליקו מפך ח' ימים.",
+          "role_note_he": "השפת אמת מבאר כי תשוקת ישראל לחזור לעבודת המקדש החזירה את השכינה, ובכל שנה מצוות הנר והלל והודאה מעוררות מחדש הארה זו בנפשות ישראל."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 60:2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_60.2",
+          "excerpt_he": "קבעום ועשאום ימים טובים בהלל והודאה, בסמ\"ג קבעום היינו הנרות, וכבר הגדנו דהא דעשאן ימים טובים נמי אנרות קאי, שמאיר בהם מאור שנברא ביום ראשון כמו בכל יו\"ט",
+          "role_note_he": "המחבר מבאר במקום נוסף כי שם יום טוב בחנוכה מוסב על הנרות עצמם, שדרכם מאיר האור שנברא ביום הראשון אף בלא איסור מלאכה."
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-03",
+          "section_id": "chanukah",
+          "year_he": "תרע\"ב",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "ולא הי' בו להדליק אלא",
+          "local_delta_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה",
+          "is_primary_note": false
+        },
+        {
+          "maamar_id": "chanukah-5676-07",
+          "section_id": "chanukah",
+          "year_he": "תרע\"ו",
+          "seg_index": 2,
+          "dibur_hamatchil_he": "קבעום ועשאום ימים טובים בהלל",
+          "local_delta_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+          "is_primary_note": false
+        },
+        {
           "maamar_id": "miketz-5676-03",
           "section_id": "miketz",
           "year_he": "תרע\"ו",
@@ -4455,6 +4454,15 @@
           "dibur_hamatchil_he": "וקבעום ימים טובים בהלל והודאה,",
           "local_delta_he": "הקבלת שלוש קליפות יון לשלושת האבות ופגיעתם בהיכל ובשמנה",
           "is_primary_note": false
+        },
+        {
+          "maamar_id": "miketz-5676-05",
+          "section_id": "miketz",
+          "year_he": "תרע\"ו",
+          "seg_index": 1,
+          "dibur_hamatchil_he": "ועשאום ימים טובים בהלל והודאה,",
+          "local_delta_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש החיצונים",
+          "is_primary_note": true
         }
       ]
     },

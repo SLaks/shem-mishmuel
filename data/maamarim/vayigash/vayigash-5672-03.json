@@ -191,8 +191,7 @@
             "par-vayigash-5672-03-03",
             "par-vayigash-5672-03-10",
             "par-vayigash-5672-03-11",
-            "par-pp-vayigash-5672-03-s01-sefat-emet-miketz-5632",
-            "par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1"
+            "par-pp-vayigash-5672-03-s01-sefat-emet-miketz-5632"
           ],
           "linked_citation_ids": [
             "cit-vayigash-5672-03-03",
@@ -490,7 +489,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.5241,
+            "relevance": 0.5242,
             "topic_alignment": 0.1969,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -608,7 +607,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -873,7 +873,7 @@
       "dibur_hamatchil_he": "ויוכיח כל אחד",
       "target_work": {
         "sefer_he": "ישמח משה",
-        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
+        "author_he": "רבי משה טייטלבוים מאוהל",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",
@@ -969,7 +969,7 @@
       "dibur_hamatchil_he": "כי נבהלו מפניו",
       "target_work": {
         "sefer_he": "רבנו בחיי",
-        "author_he": "חז\"ל / מפרשים",
+        "author_he": "רבנו בחיי בן אשר",
         "intellectual_stream": "parshanut_aggadah",
         "stream_label_he": "פרשנות המקרא ואגדתא",
         "reliability": "primary"
@@ -1016,7 +1016,7 @@
       "dibur_hamatchil_he": "לפי מה שהוא",
       "target_work": {
         "sefer_he": "אדרת אליהו (ר' יוסף חיים)",
-        "author_he": "הגאון מווילנא (הגר\"א)",
+        "author_he": "רבי יוסף חיים מבגדאד (הבן איש חי)",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
@@ -1101,51 +1101,6 @@
       "sugya_dossier_id": "dos-c818e24d03",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
-    },
-    {
-      "parallel_id": "par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "אותו כי נבהלו מפניו, ולא נאמר ממנו",
-      "target_work": {
-        "sefer_he": "פרי צדיק",
-        "author_he": "רבי צדוק הכהן מלובלין",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "lublin_kozhnitz"
-      },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
-      "relationship_type": "parallel_synthesis",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-      },
-      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
-      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "sugya_dossier_id": "dos-c818e24d03",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
     }
   ],
   "theme_memberships": [],

@@ -1038,13 +1038,13 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6743,
+          "composite_score": 0.6742,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.7039,
-            "topic_alignment": 0.5549,
+            "relevance": 0.7038,
+            "topic_alignment": 0.5548,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1090,12 +1090,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6098,
+          "composite_score": 0.6103,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.3198,
+            "relevance": 0.3209,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1323,12 +1323,12 @@
         "audit_id": "aud-cit-cue-chanukah-5677-07-s03-043",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5685,
+          "composite_score": 0.5686,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3505,
-            "relevance": 0.5235,
+            "relevance": 0.5238,
             "topic_alignment": 0.4037,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1561,6 +1561,11 @@
       "theme_id": "kavah-zakuk-lah",
       "centrality": "core",
       "distinctive_contribution_he": "יישוב קושיית הט\"ז על השולחן ערוך: תקנת נר חנוכה נקבעה על עצם מעשה ההדלקה בפועל כנגד כפירת היוונים במצוות המעשיות."
+    },
+    {
+      "theme_id": "tumah-dechuyah-pach-chasum",
+      "centrality": "supporting",
+      "distinctive_contribution_he": "כנגד פילוסופיית יוון שהחשיבה רק את המושכלות ושללה את ערך המעשה הגשמי, מורה מצות נר חנוכה שהקדושה האלוקית שורה דווקא בחלק הנמוך והחיצוני ביותר בכל שלושת הממדים של עולם, שנה ונפש"
     }
   ],
   "correspondences": [

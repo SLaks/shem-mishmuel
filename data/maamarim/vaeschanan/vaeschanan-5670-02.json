@@ -446,16 +446,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 80,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 102,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 572,
             "replace_len": 0,
             "text": "”"
@@ -512,9 +502,8 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-vaeschanan-5670-02-09",
-            "cit-iv-vaeschanan-5670-02-s04-01",
             "cit-vaeschanan-5670-02-08",
+            "cit-iv-vaeschanan-5670-02-s04-01",
             "cit-mem-vaeschanan-5670-02-s04-01"
           ]
         }
@@ -692,8 +681,8 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5864,
-            "relevance": 0.6779,
-            "topic_alignment": 0.9935,
+            "relevance": 0.6777,
+            "topic_alignment": 0.9934,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -981,7 +970,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6412,
-            "relevance": 0.7844,
+            "relevance": 0.7843,
             "topic_alignment": 0.7401,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1006,15 +995,15 @@
       ]
     },
     {
-      "citation_id": "cit-vaeschanan-5670-02-09",
+      "citation_id": "cit-vaeschanan-5670-02-08",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 80,
-        "char_end": 102,
-        "exact_text": "כי מלאה הארץ דעה את ה'"
+        "char_end": 176,
+        "exact_text": "כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו, ונא' והסירותי את לב האבן ויזכו"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "ישעיהו י״א:ט׳",
       "sefaria_ref": "Isaiah 11:9",
@@ -1027,19 +1016,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vaeschanan-5670-02-09",
+        "audit_id": "aud-cit-vaeschanan-5670-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
+          "composite_score": 0.5948,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.4258,
+            "relevance": 0.5113,
+            "topic_alignment": 0.3134,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1047,52 +1036,38 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "cited_via": [
+      "chain_children": [
         {
-          "citation_id": "cit-vaeschanan-5670-02-08",
-          "sefaria_ref": "Mishneh Torah, Repentance 9:2",
-          "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+          "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
+          "sefaria_ref": "Ezekiel 36:26",
+          "display_he": "יחזקאל ל״ו:כ״ו",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "quote_spans": [
-        [
-          55,
-          99
-        ]
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Isaiah_11.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_11.9",
-      "angle_id": "ang-2c6c99c2",
-      "expounding_sources": [
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
         {
-          "sefaria_ref": "Chomat Anakh on Isaiah 11:9:1",
-          "display_he": "חומת אנך על ישעיהו י״א:ט׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_11.9.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "שלום העולם בזכות ידיעת השם",
-          "one_line_note_he": "חומת אנך מבאר שהשלום והסרת המקטרגים לעתיד לבוא נובעים ממילוי הארץ בדעת התורה",
-          "excerpt_he": "ולא ירעו ולא ישחיתו. אפשר לא ירעו המקטרגים וסטרא אוחרא למעלה ולכן לא ישחיתו אומות העולם למטה. ונתן טעם כי מלאה הארץ דעה ואמרו רז\"ל פ\"ק דבתרא אין פורענות בא לעולם אלא בשביל עמי הארץ ואתיא כי הא דאמרו בתנא דבי אליהו דכל הצרות לכלל ופרט הן בעון ביטול תורה כמ\"ש בפשע יעקב כל זאת. וא\"ש מ\"ש אין פורענות בא אלא בשביל עמי הארץ.",
-          "stance": "expands"
-        },
-        {
-          "sefaria_ref": "Chomat Anakh on Isaiah 11:9:2",
-          "display_he": "חומת אנך על ישעיהו י״א:ט׳:ב׳",
-          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_11.9.2",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "מדרגות ידיעת התורה לעתיד לבוא",
-          "one_line_note_he": "החידא מבאר שלעתיד לבוא יזכו כולם לידיעת התורה ומי שטרח בגלות יזכה לפנימיותה",
-          "excerpt_he": "כמים לים מכסים. פירשו הראשונים דבים יש מקומות עמוקים ויש שאינם עמוקים ובחינות בחינות יש והים מכסה הכל ונראה שהכל שוה. כן לעת\"ל הת\"ח שעסקו בתורה בגלות וטרחו מאד יזכו לתורה הפנימית רזין עילאין. ואשר לא טרח בתורה בגלות יהיה להם ידיעה בתורה בפשטיה ורמזיה ויהיו ת\"ח אבל לא יגיעו למדרגת הת\"ח שבגלות טרחו מאד בתורה. אך דרך כלל",
-          "stance": "parallel_reading"
+          "sefaria_ref": "Mishneh Torah, Repentance 9:2",
+          "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
         }
       ],
-      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          61,
+          99
+        ]
+      ],
+      "angle_id": "ang-2c6c99c2",
       "angle_label_he": "ביאור הנחמה הכפולה בקבלת שכר על ימי הגלות כחישב לעשות מצוה ונאנס"
     },
     {
@@ -1147,8 +1122,8 @@
       "cited_via": [
         {
           "citation_id": "cit-vaeschanan-5670-02-08",
-          "sefaria_ref": "Mishneh Torah, Repentance 9:2",
-          "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
+          "sefaria_ref": "Isaiah 11:9",
+          "display_he": "ישעיהו י״א:ט׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -1191,81 +1166,6 @@
           "excerpt_he": "ונתתי לכם לב חדש, שעד עתה היו הסבות אל החטא, הלב והרוח, הלב מצייר כח המושל שנוטה אל התאוה, והרוח מצייר הציורים הרעים שמעלה ציורים אל הלב לרוע, ועי\"ז הלב מושל וגומר הרע, ואני אתן לכם לב חדש שיהיה נוטה רק אל הטוב וכן הציורים שיעלו ברוח יהיו רק טובים, וכן עד עתה היה הלב קשה מלקבל המוסר והתוכחה כמו האבן שקשה לחקוק בו אסיר",
           "stance": "expands"
         }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vaeschanan-5670-02-08",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 56,
-        "char_end": 176,
-        "exact_text": "והדעה והחכמה והאמת שנא' כי מלאה הארץ דעה את ה', ונאמר ולא ילמדו איש את אחיו ואיש את רעהו, ונא' והסירותי את לב האבן ויזכו"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ם, הלכות תשובה ט׳:ב׳",
-      "sefaria_ref": "Mishneh Torah, Repentance 9:2",
-      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
-      "canonical_excerpt_he": "...כַּהֹגֶן. וְיִמְצְאוּ לָהֶם מַרְגּוֹעַ וְיִרְבּוּ בְּחָכְמָה כְּדֵי שֶׁיִּזְכּוּ לְחַיֵּי הָעוֹלָם הַבָּא. לְפִי שֶׁבְּאוֹתָן הַיָּמִים תִּרְבֶּה הַדֵּעָה וְהַחָכְמָה וְהָאֱמֶת שֶׁנֶּאֱמַר (ישעיה יא ט) \"כִּי מָלְאָה הָאָרֶץ דֵּעָה אֶת ה'\". וְנֶאֱמַר (ירמיה לא לג) \"וְלֹא יְלַמְּדוּ אִישׁ אֶת אָחִיו וְאִישׁ אֶת רֵעֵהוּ\". וְנֶאֱמַר (יחזקאל לו כו) \"וַהֲסִרֹתִי אֶת לֵב הָאֶבֶן מִבְּשַׂרְכֶם\". מִפְּנֵי שֶׁאוֹתוֹ הַמֶּלֶךְ שֶׁיַּעֲמֹד מִזֶּרַע דָּוִד בַּעַל חָכְמָה יִהְיֶה יֶתֶר מִשְּׁלֹמֹה. וְנָבִיא גָּדוֹל הוּא קָרוֹב לְמשֶׁה רַבֵּנוּ....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vaeschanan-5670-02-08",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6381,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.9134,
-            "relevance": 0.9196,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vaeschanan-5670-02-09",
-          "sefaria_ref": "Isaiah 11:9",
-          "display_he": "ישעיהו י״א:ט׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vaeschanan-5670-02-s04-01",
-          "sefaria_ref": "Ezekiel 36:26",
-          "display_he": "יחזקאל ל״ו:כ״ו",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_9.2",
-      "quote_spans": [
-        [
-          149,
-          377
-        ]
       ],
       "apparatus_tier": "makor"
     },

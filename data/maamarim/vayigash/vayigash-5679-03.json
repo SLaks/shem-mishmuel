@@ -332,7 +332,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -453,12 +454,12 @@
         "audit_id": "aud-cit-vayigash-5679-03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8353,
+          "composite_score": 0.8354,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7329,
+            "relevance": 0.733,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -729,7 +730,7 @@
       "dibur_hamatchil_he": "אשר אמרתם העודנו חי, והשיבו לו שלום",
       "target_work": {
         "sefer_he": "הטור הארוך",
-        "author_he": "רבותינו המפרשים וחז\"ל",
+        "author_he": "רבי יעקב בן אשר (בעל הטורים)",
         "intellectual_stream": "parshanut_aggadah",
         "stream_label_he": "פרשנות המקרא ואגדתא"
       },
@@ -818,7 +819,7 @@
       "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו",
       "target_work": {
         "sefer_he": "ישמח משה",
-        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
+        "author_he": "רבי משה טייטלבוים מאוהל",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",

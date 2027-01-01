@@ -391,7 +391,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:1-11:5",
-        "candidate_sefaria_ref": "Zohar, Chayei Sara 19:206",
+        "candidate_sefaria_ref": "Zohar, Vayechi 1:1",
         "input_payload_sha256": "8590b901219559bd95a0e641d691c70bd4cde1e3855bb5d5d93ddbafb8ce5766"
       },
       "deterministic_checks": {
@@ -475,7 +475,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:1-11:10",
-        "candidate_sefaria_ref": "Zohar, Vayechi 16:112",
+        "candidate_sefaria_ref": "Zohar, Vayechi 1:1",
         "input_payload_sha256": "6da16d97d6a59ea195d098adc854809e69eacc102dc0172f6d660633a1a7b33f"
       },
       "deterministic_checks": {
@@ -1557,19 +1557,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 3:20-24:1",
-        "candidate_sefaria_ref": "External:רש\"י",
+        "candidate_sefaria_ref": "Rashi on I Samuel 9:17:1",
         "input_payload_sha256": "b7ab14f428d326277a769a49bbaa24cccc5a8ca219217eb5e6802c28b17d35c1"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5673-05-s02-103",
@@ -1957,19 +1957,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:10:1",
-        "candidate_sefaria_ref": "External:תרגום אונקלוס",
+        "candidate_sefaria_ref": "Onkelos Genesis 48:14",
         "input_payload_sha256": "e6dadd4adefb216979f0ec55608b7258e4cc2bc2996ee6ccfd99c06fc51b2f97"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5674-03-s01-120",
@@ -1983,7 +1983,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:10:1",
-        "candidate_sefaria_ref": "Zohar, Lech Lecha 10:19",
+        "candidate_sefaria_ref": "Zohar, Vayakhel 7:15",
         "input_payload_sha256": "4b48b16e0472659728c1fb241e9e70772a267594a48d3ed112ae7999129fb096"
       },
       "deterministic_checks": {
@@ -2111,7 +2111,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:13:1",
-        "candidate_sefaria_ref": "Eikhah Rabbah, Petichta 16",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "198088d21c4bc16b4e39cfd9ee2ff3c7d55cee439ef33df8feee8f08a4adfa4f"
       },
       "deterministic_checks": {
@@ -2119,7 +2119,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.8
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5674-06-s01-130",
@@ -6426,28 +6426,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-iv-vayechi-5676-02-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vayechi-5676-02-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 6:6-17:1",
-        "candidate_sefaria_ref": "Exodus 6:6",
-        "input_payload_sha256": "56ce071ab275603be224b2aa6e7ddfda1b207f1261f6e6dd76597ee76d69427f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.94
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-iv-vayechi-5676-02-s09-01",
       "connection_class": "citation",
       "target_object_id": "cit-iv-vayechi-5676-02-s09-01",
@@ -7669,7 +7647,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 3:14-15:2",
-        "candidate_sefaria_ref": "Bereshit Rabbah 97:4",
+        "candidate_sefaria_ref": "Bereshit Rabbah 87:6",
         "input_payload_sha256": "baf54b6502cd52796df5c6a48531295d67fb1fd8e0538a6c9ddcd7ab39813ff5"
       },
       "deterministic_checks": {
@@ -9011,7 +8989,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 6:6-17:1",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 30:1:1",
+        "candidate_sefaria_ref": "Exodus 6:6",
         "input_payload_sha256": "4594b088a85bff00668a188d302ef6dcb596bc5348e087e160b9f3afd207b48d"
       },
       "deterministic_checks": {
@@ -9407,7 +9385,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 7:1-18:10",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 13:1:6",
+        "candidate_sefaria_ref": "Bereishit Rabbah 22:4",
         "input_payload_sha256": "070839f890f041b35b7687a75239561194b8e18a193b99baa03de0135952f4ff"
       },
       "deterministic_checks": {
@@ -12027,7 +12005,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:3",
-        "candidate_sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
+        "candidate_sefaria_ref": "Pesikta Rabbati 8:1",
         "input_payload_sha256": "94f2a05ee5039d68d1dac0df29cfe0574c30b30582c350cbb35e9f56768b1158"
       },
       "deterministic_checks": {
@@ -12856,7 +12834,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:1-11:9",
-        "candidate_sefaria_ref": "Abarbanel on Ezekiel, Introduction 23",
+        "candidate_sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
         "input_payload_sha256": "1b3cfc4ecdf3cafba5174d94238860cffab101adcc1534db520093baa79e023c"
       },
       "deterministic_checks": {
@@ -15730,35 +15708,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vayechi-5675-01-18",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayechi-5675-01-18",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:1-11:8",
-        "candidate_sefaria_ref": "Sha'arei Orah, Fifth Gate, Sixth Sefirah 280",
-        "input_payload_sha256": "d162372a5c1bd60b6cc9688cecefde84afabeac0d0a9bcf9ff4724aabb77816e"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.85
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "יוסף חשב שיעקב דומה לאברהם ויצחק שהייתה בהם פסולת מסוימת ולכן הקדים את מנשה.",
-        "independent_target_claim_he": "שערי אורה מסביר שיעקב היה טהור לגמרי לעומת אברהם ויצחק שיצאו מהם ישמעאל ועשיו.",
-        "scores": {},
-        "notes": "אומת עיוורת מול לשון ספריא."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vayechi-5675-01-20",
       "connection_class": "citation",
       "target_object_id": "cit-vayechi-5675-01-20",
@@ -16149,7 +16098,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:18-23:2",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 166:1",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "8cd324c11b68ca0557eea02cc3d5bbebea71c4504208d9b196034d7ba08da28e"
       },
       "deterministic_checks": {
@@ -16164,7 +16113,7 @@
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayechi-5675-03-10",
@@ -17438,7 +17387,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 7:1-18:5",
-        "candidate_sefaria_ref": "Rashi on Bereshit Rabbah 22:2:7",
+        "candidate_sefaria_ref": "Bereshit Rabbah 22:2",
         "input_payload_sha256": "cc3c109cbaf2f253b7a0559c40d03304fc37dfe64afa38efefb863c090123fbf"
       },
       "deterministic_checks": {
@@ -21045,7 +20994,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 14:9-12:2",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 47:1:4",
+        "candidate_sefaria_ref": "Bereshit Rabbah 98:2",
         "input_payload_sha256": "11c5f1017cc0458985637dd5e5a17f8b966fd518d2fc400e6c707118c967f185"
       },
       "deterministic_checks": {

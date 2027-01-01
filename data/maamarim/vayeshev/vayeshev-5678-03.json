@@ -1168,7 +1168,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4928,
-            "relevance": 0.526,
+            "relevance": 0.5261,
             "topic_alignment": 0.6244,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1401,7 +1401,7 @@
           "scorer_version": "1.3.0",
           "composite_score": 0.9283,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8833,
             "relevance": 1.0,
@@ -1412,8 +1412,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "AMBIGUOUS_TITLE_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -1877,7 +1879,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7068,
-            "relevance": 0.8307,
+            "relevance": 0.8306,
             "topic_alignment": 0.7913,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1958,7 +1960,7 @@
       "dibur_hamatchil_he": "וחשבו שהוא פסולת שיצא מיעקב",
       "target_work": {
         "sefer_he": "זוהר וקבלה",
-        "author_he": "חז\"ל / מקובלים",
+        "author_he": "רבי נתן נטע שפירא מקראקא",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

@@ -4336,7 +4336,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7321,
-            "relevance": 0.9213,
+            "relevance": 0.9214,
             "topic_alignment": 0.811,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4997,13 +4997,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6249,
+          "composite_score": 0.6248,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.39,
-            "relevance": 0.7476,
-            "topic_alignment": 0.3312,
+            "relevance": 0.7475,
+            "topic_alignment": 0.331,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5505,7 +5505,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9268,
-            "relevance": 0.9808,
+            "relevance": 0.9809,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5568,7 +5568,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.865,
-            "relevance": 0.9076,
+            "relevance": 0.9077,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5831,9 +5831,10 @@
           "exact_text": "דרגלי חסידיו ישמור"
         }
       ],
-      "angle_id": "ang-ab18ea3d",
+      "angle_id": "ang-555530b7",
       "apparatus_tier": "makor",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-08",
@@ -5901,7 +5902,9 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_id": "ang-503979b0",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-cue-vayeshev-5677-01-s06-126",
@@ -6027,7 +6030,9 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_id": "ang-13048bf3",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-mem-vayeshev-5677-01-s06-01",
@@ -6078,7 +6083,9 @@
       "source_license_url": "https://www.sefaria.org/Proverbs_10.25",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-cc76db24",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-11",
@@ -6217,7 +6224,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציטוט מהזיכרון בחילוף מילת היחס על לאל והתאמה ללשון רבים"
+        "girsa_variant_note_he": "ציטוט מהזיכרון בחילוף מילת היחס על לאל והתאמה ללשון רבים",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -6226,13 +6234,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s06-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.594,
+          "composite_score": 0.5941,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.7582,
-            "topic_alignment": 0.234,
+            "topic_alignment": 0.2341,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -6409,12 +6417,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5677-01-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8166,
+          "composite_score": 0.8165,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7119,
+            "relevance": 0.7118,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6472,7 +6480,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5145,
-            "relevance": 0.7469,
+            "relevance": 0.7467,
             "topic_alignment": 0.6413,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6559,7 +6567,7 @@
           257
         ]
       ],
-      "angle_id": "ang-ddb07b93",
+      "angle_id": "ang-ba3815ba",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 38:1:1",
@@ -6585,7 +6593,8 @@
         }
       ],
       "apparatus_tier": "makor",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_label_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s08-02",
@@ -6620,7 +6629,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4417,
             "relevance": 0.3998,
-            "topic_alignment": 0.0961,
+            "topic_alignment": 0.0962,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -6679,13 +6688,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4781,
+          "composite_score": 0.4754,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.075,
-            "relevance": 0.5,
-            "topic_alignment": 0.3511,
+            "relevance": 0.4782,
+            "topic_alignment": 0.3469,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -6741,13 +6750,13 @@
         "audit_id": "aud-cit-vag-vayeshev-5677-01-08-072",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6189,
+          "composite_score": 0.619,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3789,
-            "relevance": 0.5427,
-            "topic_alignment": 0.3744,
+            "relevance": 0.5425,
+            "topic_alignment": 0.3747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -7053,7 +7062,8 @@
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_2.13",
       "angle_id": "ang-e1114015",
       "apparatus_tier": "remez",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s10-02",
@@ -7439,7 +7449,7 @@
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.5826,
-            "topic_alignment": 0.242,
+            "topic_alignment": 0.2421,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -7547,7 +7557,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5265,
-            "relevance": 0.8649,
+            "relevance": 0.8648,
             "topic_alignment": 0.6507,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7666,7 +7676,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6711,
+            "relevance": 0.6713,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7690,7 +7700,9 @@
           181,
           234
         ]
-      ]
+      ],
+      "angle_id": "ang-13048bf3",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s11-07",
@@ -8043,7 +8055,9 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_19.21",
       "apparatus_tier": "makor",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_id": "ang-7d1fa736",
+      "angle_label_he": "ממחשבת השבטים למנוע פיצול קמה עצת ה׳ שיתברר טובתה לעתיד"
     },
     {
       "citation_id": "cit-iv-vayeshev-5677-01-s13-01",
@@ -8145,8 +8159,8 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7418,
-            "relevance": 0.7977,
-            "topic_alignment": 0.8199,
+            "relevance": 0.7976,
+            "topic_alignment": 0.8198,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -8422,7 +8436,8 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-dc5e0f53",
-      "source_text_available": true
+      "source_text_available": true,
+      "angle_label_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-04",
@@ -8492,55 +8507,48 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על נ\"ך תקס״ט:ז׳",
-      "sefaria_ref": "Yalkut Shimoni on Nach 569:7",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_569.7",
-      "canonical_excerpt_he": "...כל בשר מפני ה' כי נעור ממעון קדשו. רבי פנחס בשם ר' ראובן חמש פעמים מקים דוד להקב\"ה בספר ראשון של תהלים קומה ה' הושיעני אלהי, קומה ה' באפך, קומה ה' אל נשא ידך, קומה ה' אל יעוז אנוש, קומה ה' קדמה פניו, אמר לו הקב\"ה דוד בני אפילו אתה מקימני אלף פעמים איני קם, אימתי אני קם לכשאראה עניים נשדדים ואביונים נאנקים, הדא הוא דכתיב משוד עניים מאנקת אביונים עתה אקום יאמר ה'. רבי שמעון ברבי יונה אומר עתה אקום כל זמן שהיא מוכפשת באפר כביכול, אלא כשיבוא אותו היום שנאמר בו קומי שבי ירושלים באותה שעה הם כל בשר מפני ה' כי נעור ממעון קדשו, כהדא תרנגולתא דמנערא גרמא מן קיטמא:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח בגוף המדרש בין גפה לגרמא בצירוף ציון המקור"
-      },
+      "display_ref_he": "מדרש חז\"ל",
+      "sefaria_ref": "External:מדרש חז\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5677-01-s14-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5706,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4324,
-            "relevance": 0.6645,
-            "topic_alignment": 0.3091,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "LITURGY_VARIANT_CONFLICT"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "prefer_liturgical_witness"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_569.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_569.7",
-      "quote_spans": [
-        [
-          529,
-          563
-        ]
-      ],
+      "source_provider": "unavailable",
       "apparatus_tier": "makor",
-      "source_text_available": true
+      "source_text_available": false,
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Yalkut Shimoni on Nach 569:7",
+          "display_he": "ילקוט שמעוני על נ\"ך תקס״ט:ז׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-a32cd40590"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s14-06",
@@ -8849,7 +8857,7 @@
       "dibur_hamatchil_he": "אדם גדול כזה יבוא לתכלית הקלקול",
       "target_work": {
         "sefer_he": "ערבי נחל",
-        "author_he": "רבותינו גדולי החסידות בגליציה ופולין",
+        "author_he": "רבי דוד שלמה אייבשיץ",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "galicia_hungary",
@@ -8979,7 +8987,7 @@
       "dibur_hamatchil_he": "אתה וציבא תחלקו את השדה",
       "target_work": {
         "sefer_he": "זוהר וקבלה",
-        "author_he": "חז\"ל / מקובלים",
+        "author_he": "רבי אליהו די וידאש",
         "intellectual_stream": "kabbalah_rishonim",
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"

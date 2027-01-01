@@ -44,7 +44,7 @@
                   "section_title_he": "פרשת וישב",
                   "maamar_header_he": "עצם הקדושה שבקדושה: סוד יסורי יעקב כנגד ארבע המלכיות ובקדושת השבת",
                   "angle_id": "ang-d21a22b6",
-                  "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
+                  "angle_label_he": "הנחלת עצם הקדושה לישראל לעבודה שלא על מנת לקבל פרס"
                 },
                 {
                   "maamar_id": "vayeshev-5676-02",
@@ -62,6 +62,31 @@
               "source_provider": "sefaria",
               "source_license": "See Sefaria Source Edition",
               "source_license_url": "https://www.sefaria.org/Pirkei_Avot_1.3",
+              "source_version_title": "Sefaria Digital Library"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 1:12",
+              "sefaria_url": "https://www.sefaria.org/Pirkei_Avot.1.12",
+              "display_ref_he": "פרקי אבות א׳:י״ב",
+              "sort_key": "0001.0012",
+              "canonical_snippet_he": "הִלֵּל וְשַׁמַּאי קִבְּלוּ מֵהֶם. הִלֵּל אוֹמֵר, הֱוֵי מִתַּלְמִידָיו שֶׁל אַהֲרֹן, אוֹהֵב שָׁלוֹם וְרוֹדֵף שָׁלוֹם, אוֹהֵב אֶת הַבְּרִיּוֹת וּמְקָרְבָן לַתּוֹרָה.",
+              "appearances": [
+                {
+                  "maamar_id": "miketz-5673-01",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-miketz-5673-01-14",
+                  "role_in_maamar": "kushya_target",
+                  "role_label_he": "מוקד הקושיא",
+                  "scite_intent": "targets_with_kushya",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "קטרוג הערלה בבית שני ופגם המוח בחנוכה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/Pirkei_Avot.1.12",
               "source_version_title": "Sefaria Digital Library"
             },
             {
@@ -388,7 +413,9 @@
                   "scite_intent": "quotes_verbatim_corroboration",
                   "year_he": "תרע\"ח",
                   "section_title_he": "פרשת מקץ",
-                  "maamar_header_he": "אש יעקב ולהבת יוסף בהכנעת הרע ובטעם שתי שנות המאסר"
+                  "maamar_header_he": "אש יעקב ולהבת יוסף בהכנעת הרע ובטעם שתי שנות המאסר",
+                  "angle_id": "ang-af831e82",
+                  "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
                 },
                 {
                   "maamar_id": "vayeshev-5673-01",
@@ -426,7 +453,7 @@
                   "section_title_he": "פרשת וישב",
                   "maamar_header_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה",
                   "angle_id": "ang-af831e82",
-                  "angle_label_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון"
+                  "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
                 }
               ],
               "source_provider": "sefaria",
@@ -683,9 +710,41 @@
           ]
         },
         {
+          "book_slug": "mishnah-keritot",
+          "title_he": "משנה ותוספתא כריתות",
+          "canonical_order": 5,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Keritot 3:8",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Keritot.3.8",
+              "display_ref_he": "משנה כריתות ג׳:ח׳",
+              "sort_key": "0003.0008",
+              "canonical_snippet_he": "כָּךְ הָיוּ מֻכֵּי שְׁחִין שֶׁבִּירוּשָׁלִַם עוֹשִׂין, הוֹלֵךְ לוֹ עֶרֶב פֶּסַח אֵצֶל הָרוֹפֵא וְחוֹתְכוֹ עַד שֶׁמַּנִּיחַ בּוֹ כִּשְׂעָרָה וְתוֹחֲבוֹ בְסִירָא וְנִמְשָׁךְ...",
+              "appearances": [
+                {
+                  "maamar_id": "vayeshev-5673-04",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vayeshev-5673-01-s17-03",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "עצה עמוקה בגלות כהגעלה המביאה לליבון"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/Mishnah_Keritot.3.8",
+              "source_version_title": "Sefaria Digital Library"
+            }
+          ]
+        },
+        {
           "book_slug": "mishnah-middot",
           "title_he": "משנה ותוספתא משנה מדות",
-          "canonical_order": 5,
+          "canonical_order": 6,
           "loci": [
             {
               "sefaria_ref": "Mishnah Middot 2:3",
@@ -717,7 +776,7 @@
         {
           "book_slug": "mishnah-peah",
           "title_he": "משנה ותוספתא משנה פאה",
-          "canonical_order": 6,
+          "canonical_order": 7,
           "loci": [
             {
               "sefaria_ref": "Mishnah Peah 1:1",
@@ -764,7 +823,7 @@
         {
           "book_slug": "mishnah-sukkah",
           "title_he": "משנה ותוספתא סוכה",
-          "canonical_order": 7,
+          "canonical_order": 8,
           "loci": [
             {
               "sefaria_ref": "Mishnah Sukkah 3:12",
@@ -798,7 +857,7 @@
         {
           "book_slug": "mishnah-sanhedrin",
           "title_he": "משנה ותוספתא סנהדרין",
-          "canonical_order": 8,
+          "canonical_order": 9,
           "loci": [
             {
               "sefaria_ref": "Mishnah Sanhedrin 4:5",
@@ -879,6 +938,32 @@
                   "year_he": "תרע\"ג",
                   "section_title_he": "חנוכה",
                   "maamar_header_he": "שייכות חנוכה למדת ההוד בהכרת הנס והצרה למפרע"
+                },
+                {
+                  "maamar_id": "shemos-5673-03",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-shemos-5673-03-s01-03",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "targets_with_kushya",
+                  "year_he": "תרע\"ג",
+                  "section_title_he": "פרשת שמות",
+                  "maamar_header_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות הצעקה מעבר לצער הפרטי",
+                  "angle_id": "ang-ec9957ff",
+                  "angle_label_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות התפילה אל צער כביכול"
+                },
+                {
+                  "maamar_id": "shemos-5680-01",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-shemos-5680-01-05",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "transmits_via_intermediary",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "פרשת שמות",
+                  "maamar_header_he": "טעם עיכוב הגאולה ושיתוף כבוד שמים בצערן של ישראל"
                 }
               ],
               "source_provider": "sefaria",
@@ -916,7 +1001,7 @@
         {
           "book_slug": "mishnah-rosh-hashanah",
           "title_he": "משנה ותוספתא ראש השנה",
-          "canonical_order": 9,
+          "canonical_order": 10,
           "loci": [
             {
               "sefaria_ref": "Mishnah Rosh Hashanah 1:2",
@@ -973,9 +1058,41 @@
           ]
         },
         {
+          "book_slug": "mishnah-shabbat",
+          "title_he": "משנה ותוספתא שבת",
+          "canonical_order": 11,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Shabbat 5:1",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Shabbat.5.1",
+              "display_ref_he": "משנה שבת ה׳:א׳",
+              "sort_key": "0005.0001",
+              "canonical_snippet_he": "...אֵינָהּ יוֹצְאָה. יוֹצֵא הַגָּמָל בָּאַפְסָר וְנָאקָה בַּחֲטָם וְלוּבְדְּקִיס בַּפְּרוּמְבִּיָּא וְסוּס בַּשֵּׁיר, וְכָל בַּעֲלֵי הַשֵּׁיר יוֹצְאִין בַּשֵּׁיר וְנִמְשָׁכִין...",
+              "appearances": [
+                {
+                  "maamar_id": "shemos-5672-03",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-shemos-5672-03-12",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "extracts_verbal_diyuk",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת שמות",
+                  "maamar_header_he": "התעלות הטבע אל שורשו ואי הכוח במים כלפי משה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/Mishnah_Shabbat.5.1",
+              "source_version_title": "Sefaria Digital Library"
+            }
+          ]
+        },
+        {
           "book_slug": "mishnah-tamid",
           "title_he": "משנה ותוספתא תמיד",
-          "canonical_order": 10,
+          "canonical_order": 12,
           "loci": [
             {
               "sefaria_ref": "Mishnah Tamid 4:3",
@@ -1025,6 +1142,38 @@
               "source_provider": "sefaria",
               "source_license": "See Sefaria Source Edition",
               "source_license_url": "https://www.sefaria.org/Mishnah_Tamid_7.4",
+              "source_version_title": "Sefaria Digital Library"
+            }
+          ]
+        },
+        {
+          "book_slug": "mishnah-taanit",
+          "title_he": "משנה ותוספתא תענית",
+          "canonical_order": 13,
+          "loci": [
+            {
+              "sefaria_ref": "Mishnah Taanit 4:8",
+              "sefaria_url": "https://www.sefaria.org/Mishnah_Taanit.4.8",
+              "display_ref_he": "משנה תענית ד׳:ח׳",
+              "sort_key": "0004.0008",
+              "canonical_snippet_he": "אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, לֹא הָיוּ יָמִים טוֹבִים לְיִשְׂרָאֵל כַּחֲמִשָּׁה עָשָׂר בְּאָב וּכְיוֹם הַכִּפּוּרִים, שֶׁבָּהֶן בְּנוֹת יְרוּשָׁלַיִם יוֹצְאוֹת...",
+              "appearances": [
+                {
+                  "maamar_id": "vaeschanan-5670-06",
+                  "seg_index": 1,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-vaeschanan-5670-06-01",
+                  "role_in_maamar": "opening_catalyst",
+                  "role_label_he": "מקור הפתיחה",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תר\"ע",
+                  "section_title_he": "פרשת ואתחנן",
+                  "maamar_header_he": "מעלת ט״ו באב ויום הכיפורים והנחת האהבה בחפץ של מצוה"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/Mishnah_Taanit.4.8",
               "source_version_title": "Sefaria Digital Library"
             }
           ]

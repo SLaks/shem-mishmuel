@@ -2312,7 +2312,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7109,
+            "relevance": 0.711,
             "topic_alignment": 0.1808,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2329,8 +2329,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_114.1",
       "apparatus_tier": "remez",
-      "angle_id": "ang-d995abba",
-      "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים"
+      "angle_id": "ang-d995abba"
     },
     {
       "citation_id": "cit-vag-shemos-5672-01-03-002",
@@ -2642,7 +2641,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_28.47",
       "angle_id": "ang-49167e12",
-      "angle_label_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום"
+      "angle_label_he": "מירוק חטא אובדן החיות באמצעות גזירת עבודת מצרים בחשק תמידי"
     },
     {
       "citation_id": "cit-shemos-5672-01-09",
@@ -2678,7 +2677,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8938,
-            "relevance": 0.9469,
+            "relevance": 0.947,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2869,7 +2868,8 @@
       "source_version_url": "https://www.sefaria.org/Exodus_1.12",
       "ellipsis_tail_he": "וַיַּעֲבִ֧דוּ מִצְרַ֛יִם אֶת־בְּנֵ֥י יִשְׂרָאֵ֖ל בְּפָֽרֶךְ׃",
       "apparatus_tier": "remez",
-      "angle_id": "ang-61b42cac"
+      "angle_id": "ang-d1416ddc",
+      "angle_label_he": "הזכרת ישראל ביחיד בגלות מצרים ובגאולה מצד אחדות רגש הנפש"
     },
     {
       "citation_id": "cit-shemos-5672-01-13",
@@ -3046,8 +3046,6 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_5.19",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_5.19",
-      "angle_id": "ang-a1345f30",
-      "angle_label_he": "תשובת השם במתן תורה כמקור קליטה והענקת חיים חדשים לנפש",
       "apparatus_tier": "makor"
     },
     {
@@ -3084,7 +3082,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5113,
-            "relevance": 0.8725,
+            "relevance": 0.8724,
             "topic_alignment": 0.9017,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3154,7 +3152,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2775,
-            "relevance": 0.4576,
+            "relevance": 0.4577,
             "topic_alignment": 0.1808,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3178,7 +3176,6 @@
         }
       ],
       "angle_id": "ang-d995abba",
-      "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים",
       "apparatus_tier": "remez"
     },
     {
@@ -3268,23 +3265,21 @@
         "audit_id": "aud-cit-shemos-5672-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8002,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "review",
+          "composite_score": 0.9198,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7825,
-            "relevance": 0.9228,
-            "topic_alignment": 0.8503,
+            "lexical_fidelity": 0.8842,
+            "relevance": 0.9227,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.65,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "TRUNCATED_QUOTE_EDGE"
-          ],
-          "recommended_action": "snap_or_trim_anchor_span"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -3401,7 +3396,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.858,
-            "relevance": 0.9136,
+            "relevance": 0.9135,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3540,7 +3535,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6494,
-            "relevance": 0.7875,
+            "relevance": 0.7874,
             "topic_alignment": 0.7465,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3628,9 +3623,9 @@
       "citation_id": "cit-cue-shemos-5672-01-s12-029",
       "seg_index": 12,
       "source_anchor": {
-        "char_start": 449,
-        "char_end": 470,
-        "exact_text": "שעל חטא זה תשובתו קשה"
+        "char_start": 410,
+        "char_end": 441,
+        "exact_text": "וממוצא הדברים יש לומר דהא דאיתא"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -3652,13 +3647,13 @@
         "audit_id": "aud-cit-cue-shemos-5672-01-s12-029",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3889,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.4547,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
-            "topic_alignment": 0.0711,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.19,
+            "topic_alignment": 0.0602,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3668,15 +3663,13 @@
           "action_flags": [
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_5.19",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_5.19",
-      "angle_id": "ang-a1345f30",
-      "angle_label_he": "תשובת השם במתן תורה כמקור קליטה והענקת חיים חדשים לנפש",
       "apparatus_tier": "makor"
     },
     {
@@ -3788,8 +3781,8 @@
       "cited_via": [
         {
           "citation_id": "cit-shemos-5672-01-20",
-          "sefaria_ref": "Recanati on the Torah, Ki Tisa 7",
-          "display_he": "רקנאטי על התורה, כי תשא ז׳",
+          "sefaria_ref": "Shabbat 118b:3",
+          "display_he": "שבת קי״ח ע״ב",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -3810,13 +3803,13 @@
         "char_end": 295,
         "exact_text": "כל השומר שבת כהלכתו אפי'"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "רקנאטי על התורה, כי תשא ז׳",
-      "sefaria_ref": "Recanati on the Torah, Ki Tisa 7",
-      "sefaria_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Ki_Tisa_7",
-      "canonical_excerpt_he": "...רבי חייא בר אבא בנוהג שבעולם מלך ומטרוניתא יושבין ומשיחין זה עם זה מי שבא ומכניס עצמו ביניהן אינו חייב מיתה כך השבת הוא בין הקב\"ה ובין ישראל שנאמר ביני ובין בני ישראל לפיכך כל גוי שמכניס עצמו ביניהם עד שלא מל חייב מיתה. וזהו מאמרם עוד גוי ששבת חייב מיתה. והנה השומר שבת כהלכתו מייחד הקב\"ה וכנסת ישראל וגורם ברכה למעלה ולמטה בייחוד ההוא ולזה אמרו רז\"ל כל השומר שבת כהלכתו אפילו עובד עבודה זרה כאנוש מחול לו שנאמר אשרי אנוש יעשה זאת וגו' (ישעיה נו ב). וסוד הענין הוא כי איסור עבודה זרה הוא עקרו כי מפריד בין השכינה אל הבנין והשומר שבת מתקן מעוותו וזו תשובה שלימה:",
+      "display_ref_he": "שבת קי״ח ע״ב",
+      "sefaria_ref": "Shabbat 118b:3",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_118b.3",
+      "canonical_excerpt_he": "אָמַר רַבִּי חִיָּיא בַּר אַבָּא אָמַר רַבִּי יוֹחָנָן: כׇּל הַמְשַׁמֵּר שַׁבָּת כְּהִלְכָתוֹ, אֲפִילּוּ עוֹבֵד עֲבוֹדָה זָרָה [כְּדוֹר] אֱנוֹשׁ — מוֹחֲלִין לוֹ, שֶׁנֶּאֱמַר: ״אַשְׁרֵי אֱנוֹשׁ יַעֲשֶׂה זֹּאת וְגוֹ׳ מֵחַלְּלוֹ״. אַל תִּקְרֵי ״מֵחַלְּלוֹ״ אֶלָּא: ״מָחוּל לוֹ״.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3831,23 +3824,21 @@
         "audit_id": "aud-cit-shemos-5672-01-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6555,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "composite_score": 0.8139,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.7061,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
-          ],
-          "recommended_action": "blind_review_work_authority_match"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -3859,17 +3850,25 @@
           "source_provider": "sefaria"
         }
       ],
-      "quote_spans": [
-        [
-          354,
-          379
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Ki_Tisa_7",
+      "source_license_url": "https://www.sefaria.org/Shabbat_118b.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Recanati_on_the_Torah,_Ki_Tisa_7"
+      "source_version_url": "https://www.sefaria.org/Shabbat_118b.3",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Recanati on the Torah, Ki Tisa 7",
+          "display_he": "רקנאטי על התורה, כי תשא ז׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "quote_spans": [
+        [
+          56,
+          104
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -4164,8 +4163,8 @@
       "target_excerpt_he": "להבין ענין וכוונת יוסף שרצה שמנשה יתברך בתחילה, ויעקב בירך את אפרים מקודם, דהנה זכור ושמור שמור הוא מדת לילה זכור הוא מדת יום כמבואר בספה\"ק, ושמירה הוא בל\"ת להיות נשמר ממלאכה וזכור הוא התוספות קדושה, לכך שמור הוא מדת לילה שתיכף בקבלת שבת אדם מסיר מעצמו כל המחשבות שהי' טרוד בהן כל השבוע מל\"ט מלאכות ומשליך מעליו החומריות והפחיתות כאלו כל מלאכתו עשוי' שלא יהרהר אחר מלאכה, וזכור מדת יום דתכלית קדושה הוא ביום כנודע מכתבי האריז\"ל, ולעומת זה יש לומר שהוא מנשה ואפרים, דמנשה הוא נשני אלקים את כל עמלי וגו' והיינו להשליך מעליו החומריות והפחיתות והוא בדוגמת שמור, ואפרים ע\"ש הפרני אלקים בארץ עניי שהוא תוספות טובה וקדושה וברכה",
       "resolution_method": "shared_source_plus_e5",
       "confidence": 0.85,
-      "target_maamar_id": "vayechi-5671-02",
-      "target_seg_index": 1
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 7
     },
     {
       "self_ref_id": "sref-knal-shemos-5672-01-s13-340",

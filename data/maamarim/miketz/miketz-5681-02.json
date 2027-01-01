@@ -1065,7 +1065,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9266,
-            "relevance": 0.9293,
+            "relevance": 0.9292,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1128,7 +1128,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6144,
-            "relevance": 0.6908,
+            "relevance": 0.691,
             "topic_alignment": 0.7192,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1241,7 +1241,7 @@
       "quote_spans": [
         [
           250,
-          378
+          370
         ]
       ],
       "apparatus_tier": "makor"
@@ -1280,7 +1280,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6526,
+            "relevance": 0.6527,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1880,7 +1880,13 @@
       "sugya_dossier_id": "dos-7ff9d358ae"
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "yosef-hatzadik",
+      "centrality": "core",
+      "distinctive_contribution_he": "שמירת השבת ועליית היין לקדושה תלויות בשלמות הבריאה המתגלה בהתחברות כל שנים עשר השבטים יחד."
+    }
+  ],
   "correspondences": [
     {
       "kind": "halacha_chassidus",

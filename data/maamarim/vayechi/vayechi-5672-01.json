@@ -2199,12 +2199,12 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s02-016",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7698,
+          "composite_score": 0.7699,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.601,
-            "relevance": 0.7999,
+            "relevance": 0.8001,
             "topic_alignment": 0.7088,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2261,7 +2261,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6773,
-            "relevance": 0.958,
+            "relevance": 0.9579,
             "topic_alignment": 0.7683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2629,7 +2629,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.9342,
+            "relevance": 0.9341,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3013,7 +3013,9 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_31.15.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_31.15.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-22998e4f",
+      "angle_label_he": "שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s05-026",
@@ -3026,10 +3028,10 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, חיי שרה י״ט:ר״ו",
-      "sefaria_ref": "Zohar, Chayei Sara 19:206",
-      "sefaria_url": "https://www.sefaria.org/Zohar%2C_Chayei_Sara_19.206",
-      "canonical_excerpt_he": "וּבְהַהוּא זִמְנָא הַהוּא יֵצֶר הָרָע דְּאִיהוּ חִוְיָא בִישָׁא יִסְתַּלַּק מֵעַלְמָא וְיַעֲבַר לֵיהּ קוּדְשָׁא בְּרִיךְ הוּא כְּמָה דְאִתְּמָר (זכריה י״ג:ב׳) וְאֶת רוּחַ הַטֻּמְאָה אַעֲבִיר מִן הָאָרֶץ. וּלְבָתַר דְּאִיהוּ יִתְעֲבַר מֵעַלְמָא, סִיהֲרָא לָא אִתְכַּסְיָא, וְנַהֲרָא דְּנָגִיד וְנָפִיק לָא יִפָּסְקוּן מַבּוּעוֹי, וּכְדֵין כְּתִיב, (ישעיהו ל׳:כ״ו) וְהָיָה אוֹר הַלְּבָנָה כְּאוֹר הַחַמָּה וְאוֹר הַחַמָּה יִהְיֶה שִׁבְעָתַיִם כְּאוֹר שִׁבְעַת הַיָּמִים וְגו'.",
+      "display_ref_he": "זוהר הקדוש, ויחי א׳:א׳",
+      "sefaria_ref": "Zohar, Vayechi 1:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayechi_1.1",
+      "canonical_excerpt_he": "וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם שְׁבַע עֶשְׂרֵה שָׁנָה וגו'. אָמַר רִבִּי יוֹסֵי, לִבָּא חָמָא בִּנְבוּאָה, בְּמִצְרַיִם, דִּיהוֹן בְּנוֹהִי בְּכַמָּה גַּלָּוון, עַד הָכָא ועַד עִדָּנָא דְּקֵץ מְשִׁיחָא.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3043,13 +3045,13 @@
         "audit_id": "aud-cit-cue-vayechi-5672-01-s05-026",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4017,
+          "composite_score": 0.4105,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.2733,
+            "topic_alignment": 0.412,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3057,16 +3059,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF",
-            "PARSHA_POSITION_MISMATCH"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Chayei_Sara_19.206",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_1.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Chayei_Sara_19.206",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_1.1",
       "apparatus_tier": "remez"
     },
     {
@@ -3103,7 +3104,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8848,
+            "relevance": 0.8846,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3337,12 +3338,12 @@
         "audit_id": "aud-cit-vayechi-5672-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8206,
+          "composite_score": 0.8207,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6917,
-            "relevance": 0.851,
+            "relevance": 0.8511,
             "topic_alignment": 0.7795,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3499,13 +3500,13 @@
         "char_end": 400,
         "exact_text": "וכל אשר יהי' שמה הרוח ללכת ילך, והוא שם"
       },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אברבנאל על יחזקאל, הקדמה כ״ג",
-      "sefaria_ref": "Abarbanel on Ezekiel, Introduction 23",
-      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23",
-      "canonical_excerpt_he": "...תנועתם לכבוש מלכיות, ולפי שהכל הוא בגזרת השם יתברך אמר אל אשר יהיה שמה הרוח ללכת ילכו רוצה לומר הרצון האלקי, ואולי רצה ברוח הגאוה והרוח שיהיה באותם המלכיות שילכו ויעשו כפי העולה על רוחם לא לעבודת השם יתברך, ואמר שהיה מראיהן כגחלי אש בוערות כמראה הלפידים להגיד שכל ענינם ומשלתם תהיה על ידי כובד מלחמ' מכת חרב והרג ואבדן דם ואש בכל העולם שבהם יקנו הכבוד ומעלת הממשלה והוא אומרו ונוגה לאש ומן האש יוצא ברק כי היה הכבוד הנמשל בנוגה נמשך אחרי אש הרעות והמלחמות ובהם יהיו מטילים אימה המפחדת כברק על כל הגוים, ולפי שאותם המלכיות יהיו תמיד בתנועה מהירה פעם בהצלח'...",
+      "display_ref_he": "תנא דבי אליהו רבה כ״ו:א׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
+      "canonical_excerpt_he": "...כמשמעו.... ... ...י״ד:כ״ב) ויאמר אברם אל מלך סדום הרימותי ידי אל ה' אל עליון קונה שמים וארץ אם מחוט ועד שרוך נעל ואם אקח מכל אשר לך וגו' בלעדי רק אשר אכלו הנערים וגו'. ד\"א אנכי ה' אלקיך ולא יהיה לך ולא תשא את שם ה' אלקיך לשוא מה ענין זה אצל זה אלא ללמדך שכל הרגיל בשבועות שוא ובשבועות שקר הרי זה כאילו עובד ע\"ז ואינו עושה קורת רוח לפני מי שאמר והיה העולם ואינו מקבל עליו עול מלכות שמים שלימה. וכל מי שאינו רגיל בשבועת שוא ובשבועת שקר הרי זה עושה קורת רוח לפני הקב\"ה ומקבל עליו עול מלכות שמים שלימה.... ......",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3513,40 +3514,45 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayechi-5672-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8001,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.4705,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6704,
-            "relevance": 0.7619,
-            "topic_alignment": 0.7629,
+            "lexical_fidelity": 0.1842,
+            "relevance": 0.1656,
+            "topic_alignment": 0.2953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "quote_spans": [
-        [
-          61,
-          83
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23",
+      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23",
-      "apparatus_tier": "makor"
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Abarbanel on Ezekiel, Introduction 23",
+          "display_he": "אברבנאל על יחזקאל, הקדמה כ״ג",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s09-032",
@@ -3686,12 +3692,12 @@
         "audit_id": "aud-cit-mem-vayechi-5672-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6027,
+          "composite_score": 0.6026,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.3177,
+            "relevance": 0.3175,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3807,7 +3813,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5352,
-            "relevance": 0.8664,
+            "relevance": 0.8665,
             "topic_alignment": 0.6575,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3842,10 +3848,10 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, ויחי ט״ז:קי״ב",
-      "sefaria_ref": "Zohar, Vayechi 16:112",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112",
-      "canonical_excerpt_he": "וְהָכָא אִקְרֵי וַיְחִי. דְּהָא כָּל יוֹמוֹי לָא אִקְרֵי וַיְחִי, בְּגִין דְּכָל יוֹמוֹי בְּצַעֲרָא הֲווּ, בְּצַעֲרָא אִשְׁתַּכְּחָן, עֲלֵיהּ כְּתִיב, (איוב ג׳:כ״ו) לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי וְלא נָחְתִּי וַיָּבֹא רֹגֶז. בָּתַר דְּנָחַת לְמִצְרַיִם, אִקְרֵי וַיְחִי. חָמָא לִבְרֵיהּ מַלְכָּא, חָמָא לְכָל בְּנוֹי",
+      "display_ref_he": "זוהר הקדוש, ויחי א׳:א׳",
+      "sefaria_ref": "Zohar, Vayechi 1:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayechi_1.1",
+      "canonical_excerpt_he": "וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם שְׁבַע עֶשְׂרֵה שָׁנָה וגו'. אָמַר רִבִּי יוֹסֵי, לִבָּא חָמָא בִּנְבוּאָה, בְּמִצְרַיִם, דִּיהוֹן בְּנוֹהִי בְּכַמָּה גַּלָּוון, עַד הָכָא ועַד עִדָּנָא דְּקֵץ מְשִׁיחָא.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3853,19 +3859,19 @@
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayechi-5672-01-s10-034",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4092,
+          "composite_score": 0.4139,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.3922,
+            "topic_alignment": 0.4661,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3879,10 +3885,10 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_1.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112",
-      "apparatus_tier": "makor"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_1.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5672-01-23",
@@ -4094,7 +4100,7 @@
         }
       ],
       "angle_id": "ang-ce153fc7",
-      "angle_label_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים"
+      "angle_label_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s11-01",

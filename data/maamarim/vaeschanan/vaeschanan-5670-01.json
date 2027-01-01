@@ -1289,7 +1289,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3789,
-            "relevance": 0.6915,
+            "relevance": 0.6916,
             "topic_alignment": 0.3644,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1625,7 +1625,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7051,
+            "relevance": 0.705,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1808,60 +1808,6 @@
       },
       "unresolved_source_id": "unres-cit-vaeschanan-5670-01-19",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vaeschanan-5670-01-s07-01",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 367,
-        "char_end": 383,
-        "exact_text": "אברהם יצחק ויעקב"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ויקרא כ״ו:מ״ב",
-      "sefaria_ref": "Leviticus 26:42",
-      "sefaria_url": "https://www.sefaria.org/Leviticus_26.42",
-      "canonical_excerpt_he": "וְזָכַרְתִּ֖י אֶת־בְּרִיתִ֣י יַעֲק֑וֹב וְאַף֩ אֶת־בְּרִיתִ֨י יִצְחָ֜ק וְאַ֨ף אֶת־בְּרִיתִ֧י אַבְרָהָ֛ם אֶזְכֹּ֖ר וְהָאָ֥רֶץ אֶזְכֹּֽר׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5670-01-s07-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5412,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.55,
-            "topic_alignment": 0.1715,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Leviticus_26.42",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Leviticus_26.42",
-      "apparatus_tier": "remez",
-      "source_url": "https://www.sefaria.org/Leviticus_26.42"
     },
     {
       "citation_id": "cit-vaeschanan-5670-01-18",
@@ -2115,7 +2061,7 @@
       "dibur_hamatchil_he": "נמשלה תשובה בים ותפלה במקוה",
       "target_work": {
         "sefer_he": "פסיקתא דרב כהנא",
-        "author_he": "חז\"ל",
+        "author_he": "פסיקתא דרב כהנא",
         "intellectual_stream": "parshanut_aggadah",
         "stream_label_he": "פרשנות המקרא ואגדתא",
         "reliability": "primary"
@@ -2162,7 +2108,7 @@
       "dibur_hamatchil_he": "תמיהת האוצר הגדול של חנם",
       "target_work": {
         "sefer_he": "באר מים חיים",
-        "author_he": "רבי חיים מצ'רנוביץ",
+        "author_he": "רבי חיים טירר מצ'רנוביץ",
         "intellectual_stream": "classic_chassidus",
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "court_id": "besht_maggid",
