@@ -22,7 +22,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping, MutableMapping, Sequence
 from pathlib import Path
-import re
 import sqlite3
 import sys
 from typing import Any, TypedDict
@@ -342,11 +341,10 @@ def heal_occasion_year_label(doc: dict[str, Any]) -> bool:
     return False
 
 
-_PRINTER_COLOPHON_RE = re.compile(r"(?:מסודר\s+בדפוסו\s+של|בדפוסו?\s+של\s+ר['׳\"״]?|פאלמאן.*פיעטרקוב|פיעטרקוב.*בדפוס)")
-
-
-def strip_printer_colophon_segments(doc: dict[str, Any]) -> bool:
+def strip_printer_colophon_segments(doc: dict[str, Any], *, learning_path: Path | None = None) -> bool:
     """Strip trailing Piotrkow printer-imprint colophon lines accidentally segmented as `chasima`."""
+    from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk as _load_col_rx
+
     segs = doc.get("segments")
     if not isinstance(segs, list) or len(segs) < 2:
         return False
@@ -354,7 +352,8 @@ def strip_printer_colophon_segments(doc: dict[str, Any]) -> bool:
     if not isinstance(last_seg, Mapping):
         return False
     raw_last = strip_diacritics(str(last_seg.get("source_raw") or "")).strip()
-    if len(raw_last) > 160 or not _PRINTER_COLOPHON_RE.search(raw_last):
+    col_rx = _load_col_rx("printer_colophon_cues_he", learning_path=learning_path)
+    if len(raw_last) > 160 or not col_rx.search(raw_last):
         return False
     last_si = int(last_seg.get("seg_index") or 0)
     has_links = any(
@@ -903,7 +902,7 @@ def finalize_shard(
             ch_par_hyg = True
     n_ang_san = sanitize_shard_angle_labels(doc, learning_path=learning_path)
     ch_sr_san = (
-        tsr.sanitize_shard_self_refs(doc)
+        tsr.sanitize_shard_self_refs(doc, learning_path=learning_path, feedback_events=feedback_events)
         or ch_occ
         or ch_rt_sf
         or ch_ov_nk
@@ -939,6 +938,8 @@ def finalize_shard(
         ch.annotate_shard_citations(doc, learning_path=learning_path)
     if has_cits and ccb.sync_shard_citation_invariants(doc, audits_by_id):
         ch_down = True
+        if ccb.close_shard_citation_spans(doc):
+            ch_chain = True
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
 
@@ -1231,6 +1232,7 @@ def mine_all_corpus_learning(
     """Unified SSOT adaptive-learning miner shared across assemble_and_merge, enrich_corpus_post_import, and refresh_corpus_audit_fixes."""
     import detect_typos as dt
     from smlib.adaptive_learning import (
+        mine_authority_grounded_nikud_collocations,
         mine_corpus_nikud_and_rt_consensus,
         mine_corpus_span_edge_particles,
     )
@@ -1253,11 +1255,17 @@ def mine_all_corpus_learning(
         run_id=f"{run_id}:qw_morph",
         learning_path=learning_path,
     )
+    nk_col_stats = mine_authority_grounded_nikud_collocations(
+        docs_list,
+        store,
+        run_id=f"{run_id}:nk_colloc",
+    )
     comp = store.compact_store()
     return {
         "edge_particles": n_edge,
         "note88_patterns": n_pat,
         "nikud_consensus": n_nk,
+        "nikud_collocations_promoted": int(nk_col_stats.get("collocation_rules_promoted", 0)),
         "rt_consensus": n_rt,
         "geresh_ocr_swaps": n_ger,
         "ubiquitous_angles": n_ang,
@@ -1301,22 +1309,35 @@ def persist_shard_feedback_events(
         elif kind_fb == "external_resolution" and "=>" in payload_fb:
             disp_fb, rhs_fb = payload_fb.split("=>", 1)
             sref_fb, _, cat_fb = rhs_fb.partition("||")
-            if disp_fb and sref_fb and ccb._has_specific_locus_coord(disp_fb):
-                store.record_external_resolution_feedback(
-                    f"{run_id_prefix}_ext_res:{mid_fb}:{sref_fb}",
-                    [
-                        ExternalResolutionFeedback(
-                            maamar_id=mid_fb,
-                            display_ref_he=disp_fb,
-                            sefaria_ref=sref_fb,
-                            source_provider="sefaria",
-                            category=cat_fb or "rishonim",
-                            accepted=True,
-                            anchor_text=ex_fb,
-                        )
-                    ],
-                )
-                rec_cnt += 1
+            if disp_fb and sref_fb:
+                eff_disp_key = disp_fb if ccb._has_specific_locus_coord(disp_fb) else ""
+                if not eff_disp_key and ex_fb:
+                    sig_ext = store._normalize_phrase_sig(ex_fb)
+                    if sig_ext and len(sig_ext.split()) >= 2:
+                        eff_disp_key = f"{disp_fb} || {sig_ext}"
+                if eff_disp_key:
+                    store.record_external_resolution_feedback(
+                        f"{run_id_prefix}_ext_res:{mid_fb}:{sref_fb}:{eff_disp_key[:40]}",
+                        [
+                            ExternalResolutionFeedback(
+                                maamar_id=mid_fb,
+                                display_ref_he=eff_disp_key,
+                                sefaria_ref=sref_fb,
+                                source_provider="sefaria",
+                                category=cat_fb or "rishonim",
+                                accepted=True,
+                                anchor_text=ex_fb,
+                            )
+                        ],
+                    )
+                    rec_cnt += 1
+                if ex_fb and len(ex_fb.split()) >= 2:
+                    store.record_paraphrase_redirect(
+                        ex_fb,
+                        sref_fb,
+                        source_id=mid_fb,
+                        run_id=f"{run_id_prefix}_ext_redirect_v1",
+                    )
         elif kind_fb == "non_citational_prune" and "||" in payload_fb:
             bad_ref_fb, reason_fb = payload_fb.split("||", 1)
             if ex_fb and reason_fb in (
@@ -1362,4 +1383,30 @@ def persist_shard_feedback_events(
                 example=ex_fb,
             )
             rec_cnt += 1
+        elif kind_fb == "selfref_reject" and "||" in payload_fb:
+            from smlib.adaptive_learning import make_selfref_pair_key
+
+            parts_sr = payload_fb.split("||", 2)
+            if len(parts_sr) == 3 and parts_sr[0].isdigit():
+                si_sr, t_mid_sr, reason_sr = int(parts_sr[0]), parts_sr[1], parts_sr[2]
+                store.record_observation(
+                    "selfref",
+                    "rejected_selfref_pairs",
+                    make_selfref_pair_key(mid_fb, si_sr, t_mid_sr),
+                    outcome="reject",
+                    source_id=mid_fb,
+                    run_id=f"{run_id_prefix}_selfref_hygiene_v1",
+                    example=f"{ex_fb} ({reason_sr})",
+                )
+                if reason_sr == "torah_parsha_mention" and ex_fb:
+                    store.record_observation(
+                        "selfref",
+                        "non_selfref_phrases",
+                        ex_fb,
+                        outcome="reject",
+                        source_id=mid_fb,
+                        run_id=f"{run_id_prefix}_selfref_hygiene_v1",
+                        example=f"{mid_fb}:{si_sr} -> {t_mid_sr}",
+                    )
+                rec_cnt += 1
     return rec_cnt

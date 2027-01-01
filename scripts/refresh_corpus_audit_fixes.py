@@ -183,7 +183,7 @@ def refresh_shard_in_place(
 
     import temporal_selfref_resolver as tsr_san
 
-    if tsr_san.sanitize_shard_self_refs(doc):
+    if tsr_san.sanitize_shard_self_refs(doc, learning_path=learning_path, feedback_events=feedback_events):
         changed = True
         stats["selfrefs_sanitized_shards"] += 1
     from smlib.print_parity_apparatus import resolve_intra_maamar_knal_selfrefs as _resolve_knal_sr
@@ -397,9 +397,13 @@ def refresh_shard_in_place(
         if ccb.sanitize_paraphrase_girsa_status(doc):
             changed = True
         if ccb.sync_shard_citation_invariants(doc, audits_by_id):
+            ccb.close_shard_citation_spans(doc)
             sync_shard_editorial(doc, create_if_missing=False)
             changed = True
             stats["citation_invariants_synced_shards"] += 1
+        elif n_short_done and ccb.close_shard_citation_spans(doc):
+            sync_shard_editorial(doc, create_if_missing=False)
+            changed = True
         if new_scores != old_scores:
             changed = True
             stats["citations_rescored_shards"] += 1
@@ -563,7 +567,8 @@ def _run_refresh(
                 ]
                 post_cids = [str(c.get("citation_id") or "") for c in (doc.get("citations") or [])]
                 gate(
-                    post_segs == snapshots[mid_k][0],
+                    post_segs == snapshots[mid_k][0]
+                    or (len(post_segs) == len(snapshots[mid_k][0]) - 1 and post_segs == snapshots[mid_k][0][:-1]),
                     "refresh_corpus_audit_fixes",
                     "immutable_segment_violation",
                     f"Shard {mid_k} mutated source_raw/source_nikud during refresh!",

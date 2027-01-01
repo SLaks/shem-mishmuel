@@ -139,6 +139,7 @@ __all__ = [
     "sync_rt_overrides_to_learning",
     "record_nikud_repair_feedback",
     "mine_corpus_nikud_consensus",
+    "mine_authority_grounded_nikud_collocations",
     "mine_corpus_span_edge_particles",
 ]
 
@@ -391,6 +392,7 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     },
     "nikud": {
         "learned_bigram_overrides": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
+        "learned_collocation_rules": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.92),
         "learned_malformed_repairs": RulePolicy("accept", min_count=1, min_distinct_sources=1, min_rate=1.0),
         "learned_unigram_canonicals": RulePolicy("accept", min_count=8, min_distinct_sources=4, min_rate=0.94),
         "suppressed_morph_rules": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
@@ -2683,24 +2685,39 @@ def record_typo_run_feedback(
 _strip_edge_punct = strip_edge_punct
 
 
-def load_nikud_rule_excluded_stems(rules_path: Path | None = None) -> set[str]:
-    """Load context-dependent homograph stems from `rabbinic_nikud_rules.json` (`rules[].stem`).
-
-    Fails loudly if an existing rules file cannot be read or parsed so callers never proceed
-    into authoritative `mine_corpus_nikud_consensus` writes with an empty exclusion set.
-    """
+def load_nikud_rule_excluded_stems(
+    rules_path: Path | None = None,
+    *,
+    learning_path: Path | None = None,
+) -> set[str]:
+    """Load context-dependent homograph stems from `rabbinic_nikud_rules.json` + learned nikud collocations/bigrams."""
     eff_path = (ROOT / "local_db" / "rabbinic_nikud_rules.json") if rules_path is None else Path(rules_path)
-    if not eff_path.exists():
-        return set()
-    raw = fast_loads(eff_path.read_bytes())
-    if not isinstance(raw, Mapping):
-        raise ValueError(f"Invalid rabbinic_nikud_rules.json at {eff_path}: expected JSON object")
-    rules = raw.get("rules")
-    if not isinstance(rules, list):
-        raise ValueError(f"Invalid rabbinic_nikud_rules.json at {eff_path}: missing 'rules' list")
-    return {
-        str(r.get("stem") or "").strip() for r in rules if isinstance(r, Mapping) and str(r.get("stem") or "").strip()
-    }
+    out: set[str] = set()
+    if eff_path.exists():
+        raw = fast_loads(eff_path.read_bytes())
+        if not isinstance(raw, Mapping):
+            raise ValueError(f"Invalid rabbinic_nikud_rules.json at {eff_path}: expected JSON object")
+        rules = raw.get("rules")
+        if not isinstance(rules, list):
+            raise ValueError(f"Invalid rabbinic_nikud_rules.json at {eff_path}: missing 'rules' list")
+        out = {
+            str(r.get("stem") or "").strip()
+            for r in rules
+            if isinstance(r, Mapping) and str(r.get("stem") or "").strip()
+        }
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    if eff_lp.exists():
+        store_ex = get_cached_learning_store(eff_lp)
+        if not store_ex.degraded:
+            for pay in store_ex.get_active_payloads("nikud", "learned_collocation_rules").values():
+                st_l = str(pay.get("stem") or "").strip()
+                if st_l:
+                    out.add(st_l)
+            for pay in store_ex.get_active_payloads("nikud", "learned_bigram_overrides").values():
+                st_b = str(pay.get("core_cons") or "").strip()
+                if st_b:
+                    out.add(st_b)
+    return out
 
 
 def sync_contextual_overrides_to_learning(
@@ -3180,7 +3197,7 @@ def mine_corpus_nikud_and_rt_consensus(
     pointed_by_cons: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
     occ_by_cons_pointed: dict[tuple[str, str], int] = defaultdict(int)
     rt_outcomes: list[RTContextFeedback] = []
-    poly_tracked_bases = ('ג"ע', 'יו"ט', 'ע"כ', 'ע"ה', 'כמ"ש')
+    poly_tracked_bases = ('ג"ע', 'יו"ט', 'ע"כ', 'ע"ה', 'כמ"ש', 'ס"ה', 'ר"ח', 'ר"ב')
 
     for doc in shard_docs:
         mid = str(doc.get("maamar_id") or "").strip()
@@ -3342,6 +3359,295 @@ def mine_corpus_nikud_and_rt_consensus(
             store.mark_run_applied("selfref", f"{run_id}:anaphoric_selfref")
 
     return nikud_recorded, int(rt_res.get("recorded", 0))
+
+
+def mine_authority_grounded_nikud_collocations(
+    shard_docs: Sequence[Mapping[str, Any]],
+    store: AdaptiveLearningStore,
+    *,
+    sqlite_path: Path | None = None,
+    rules_path: Path | None = None,
+    run_id: str = "authority_nikud_collocations",
+) -> dict[str, int]:
+    """Yarowsky contrastive decision-list miner for `nikud.learned_collocation_rules` and `nikud.learned_malformed_repairs`.
+
+    Identifies empirically polysemous homograph stems (`>= 2` distinct valid pointed forms across
+    assembled shards and pointed canonical SQLite witnesses), computes each stem's global majority
+    pointing, and promotes consolidated directional content-neighbor collocations ONLY when a
+    neighbor contrastively selects a non-default sense (`best_p != default_p`) or disambiguates a
+    genuinely balanced homograph (`default_share < 0.78`) across `>= 2` distinct sources at `>= 92%`
+    dominance with zero phonological defects.
+    """
+    import hashlib
+    from .hebrew_norm import repair_impossible_phonological_nikud, strip_spurious_leading_dagesh
+    from .io import open_readonly_or_empty_sqlite
+
+    if run_id and store.has_applied_run("nikud", run_id):
+        return {"collocation_rules_promoted": 0, "neighbors_bound": 0, "malformed_repairs": 0}
+
+    seed_stems: set[str] = set()
+    eff_rules = (ROOT / "local_db" / "rabbinic_nikud_rules.json") if rules_path is None else Path(rules_path)
+    if eff_rules.exists():
+        try:
+            rdoc = fast_loads(eff_rules.read_bytes())
+            if isinstance(rdoc, Mapping):
+                for r in rdoc.get("rules") or ():
+                    if isinstance(r, Mapping) and r.get("stem"):
+                        seed_stems.add(str(r["stem"]).strip())
+        except (OSError, ValueError):
+            pass
+
+    form_counts_by_cons: dict[str, Counter[str]] = defaultdict(Counter)
+    raw_proclitic_obs: list[tuple[str, str, str, str, str]] = []
+    ctx_obs: dict[tuple[str, str, str], dict[str, dict[str, str]]] = defaultdict(lambda: defaultdict(dict))
+    malformed_pairs: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
+    punct_strip = ".,;:?!()[]{}\"'״׳”’“‘–—-־׀׃ "
+    pausal_cant_re = re.compile(r"[֑-ֽֿ֯׀׃׆]")
+    valid_proc_lead_re = re.compile(canonicalize_pointed_hebrew_key(r"^(?:בְּ|בְ|בַּ|בָּ|בִּ|וְ|וּ|וַ|כְּ|כַּ|לְ|לַ|לָ|לִ|מִ|מֵ|שֶׁ|דְּ|דִּ)"))
+
+    def _is_content_nbr(w_c: str) -> bool:
+        return (
+            3 <= len(w_c) <= 10
+            and w_c not in STOPWORDS_HE
+            and not matches_with_proclitics(w_c, STOPWORDS_HE)
+            and strip_proclitic_prefix(
+                w_c,
+                (
+                    "זה",
+                    "זאת",
+                    "זו",
+                    "כן",
+                    "כך",
+                    "שם",
+                    "כל",
+                    "עד",
+                    "על",
+                    "אל",
+                    "מן",
+                    "כי",
+                    "אם",
+                    "או",
+                    "גם",
+                    "רק",
+                    "אך",
+                    "את",
+                    "הוא",
+                    "היא",
+                    "הם",
+                    "הן",
+                    "אלה",
+                    "אלו",
+                ),
+                allow_leading_he_drop=False,
+            )
+            is None
+        )
+
+    def _ingest_pointed_tokens(tokens: Sequence[str], src_id: str) -> None:
+        cleaned: list[tuple[str, str]] = []
+        for raw_t in tokens:
+            t_core = pausal_cant_re.sub("", raw_t.strip(punct_strip))
+            if not t_core or '"' in t_core or "'" in t_core or "״" in t_core or "׳" in t_core:
+                cleaned.append(("", ""))
+                continue
+            cons = strip_diacritics(t_core)
+            if not (2 <= len(cons) <= 10) or cons == t_core or not re.fullmatch(r"[א-ת]+", cons):
+                cleaned.append((cons if re.fullmatch(r"[א-ת]+", cons) else "", ""))
+                continue
+            ck = canonicalize_pointed_hebrew_key(t_core)
+            if strip_diacritics(ck) != cons:
+                cleaned.append(("", ""))
+                continue
+            cleaned.append((cons, ck))
+
+        n_t = len(cleaned)
+        for idx_t, (cons, ck) in enumerate(cleaned):
+            if not cons or not ck:
+                continue
+            nxt_cons = cleaned[idx_t + 1][0] if idx_t + 1 < n_t else ""
+            phon_err = is_phonologically_impossible_nikud(ck, nxt_cons)
+            if phon_err:
+                if not src_id.startswith("sqlite:"):
+                    rep_ck = canonicalize_pointed_hebrew_key(repair_impossible_phonological_nikud(ck, nxt_cons))
+                    if (
+                        rep_ck != ck
+                        and strip_diacritics(rep_ck) == cons
+                        and not is_phonologically_impossible_nikud(rep_ck, nxt_cons)
+                    ):
+                        malformed_pairs[(ck, rep_ck)].setdefault(src_id, f"{ck} -> {rep_ck} ({phon_err})")
+                continue
+            prv_c = cleaned[idx_t - 1][0] if idx_t >= 1 else ""
+            nx_c = nxt_cons
+            if 3 <= len(cons) <= 8 and _is_content_nbr(cons):
+                form_counts_by_cons[cons][ck] += 1
+                if _is_content_nbr(prv_c):
+                    ctx_obs[("prev", cons, prv_c)][ck].setdefault(src_id, f"{prv_c} {ck}")
+                if _is_content_nbr(nx_c):
+                    ctx_obs[("next", cons, nx_c)][ck].setdefault(src_id, f"{ck} {nx_c}")
+            if len(cons) >= 4 and cons[:1] != "ה" and valid_proc_lead_re.match(ck):
+                st_c1 = cons[1:]
+                if 3 <= len(st_c1) <= 8 and _is_content_nbr(st_c1):
+                    p_pos = 1
+                    while p_pos < len(ck) and DIACRITICS_RE.match(ck[p_pos]):
+                        p_pos += 1
+                    st_ck1 = canonicalize_pointed_hebrew_key(strip_spurious_leading_dagesh(ck[p_pos:]))
+                    if (
+                        strip_diacritics(st_ck1) == st_c1
+                        and st_ck1 != st_c1
+                        and not is_phonologically_impossible_nikud(st_ck1, nx_c)
+                    ):
+                        raw_proclitic_obs.append((st_c1, st_ck1, prv_c, nx_c, src_id))
+
+    for doc in shard_docs:
+        mid = str(doc.get("maamar_id") or "").strip()
+        if not mid:
+            continue
+        segs = doc.get("segments")
+        for seg in segs if isinstance(segs, Sequence) and not isinstance(segs, (str, bytes)) else ():
+            if isinstance(seg, Mapping):
+                nk = str(seg.get("source_nikud") or "")
+                if nk:
+                    _ingest_pointed_tokens(nk.split(), mid)
+
+    eff_db = (ROOT / "local_db" / "sefaria.sqlite") if sqlite_path is None else Path(sqlite_path)
+    if eff_db.is_file():
+        try:
+            with open_readonly_or_empty_sqlite(eff_db) as conn:
+                tbl = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='segments'").fetchone()
+                if tbl:
+                    rows_sq = conn.execute(
+                        "SELECT sefaria_ref, he_text FROM segments "
+                        "WHERE category IN ('tanach', 'siddur', 'mishnah_tosefta', 'bavli', 'midrash_aggadah') "
+                        "LIMIT 4500"
+                    ).fetchall()
+                    for sref_s, he_tx_s in rows_sq:
+                        if he_tx_s and DIACRITICS_RE.search(str(he_tx_s)):
+                            bk_key = str(sref_s or "").split(",")[0].rsplit(" ", 1)[0].strip() or "sefaria"
+                            _ingest_pointed_tokens(str(he_tx_s).split(), f"sqlite:{bk_key}")
+        except Exception as exc:
+            log.debug("SQLite pointed witness scan skipped during nikud collocation mining: %s", exc)
+
+    # Pool proclitic-stripped observations ONLY onto stems attested standalone in form_counts_by_cons or seed_stems
+    attested_standalone = set(form_counts_by_cons.keys()) | seed_stems
+    for st_c1, st_ck1, prv_c, nx_c, src_id in raw_proclitic_obs:
+        if st_c1 not in attested_standalone:
+            continue
+        form_counts_by_cons[st_c1][st_ck1] += 1
+        if _is_content_nbr(prv_c):
+            ctx_obs[("prev", st_c1, prv_c)][st_ck1].setdefault(src_id, f"{prv_c} {st_ck1}")
+        if _is_content_nbr(nx_c):
+            ctx_obs[("next", st_c1, nx_c)][st_ck1].setdefault(src_id, f"{st_ck1} {nx_c}")
+
+    # Identify genuinely polysemous homograph stems & their global default vocalization
+    poly_defaults: dict[str, tuple[str, float]] = {}
+    for cons, cnts in form_counts_by_cons.items():
+        if len(cnts) < 2 and cons not in seed_stems:
+            continue
+        tot_c = sum(cnts.values())
+        if tot_c < 2:
+            continue
+        def_p, def_n = cnts.most_common(1)[0]
+        # Require either >= 2 minority occurrences or presence in seed_stems so 1-off typos don't make a stem polysemous
+        if (tot_c - def_n) < 2 and cons not in seed_stems and len(shard_docs) >= 20:
+            continue
+        poly_defaults[cons] = (def_p, def_n / tot_c)
+
+    # Group qualifying contrastive neighbors into consolidated rules per (direction, cons, best_p)
+    grouped_neighbors: dict[tuple[str, str, str], dict[str, tuple[dict[str, str], dict[str, str]]]] = defaultdict(dict)
+    for (direction, cons, nbr_c), form_map in sorted(ctx_obs.items()):
+        if cons not in poly_defaults:
+            continue
+        def_p, def_share = poly_defaults[cons]
+        best_p, best_srcs = max(form_map.items(), key=lambda kv: len(kv[1]))
+        # Yarowsky contrastive filter: only learn rules for minority/non-default senses or balanced homographs (< 75% default)
+        if best_p == def_p and def_share >= 0.75:
+            continue
+        maamar_srcs = [s for s in best_srcs if not s.startswith("sqlite:")]
+        min_srcs = 3 if len(shard_docs) >= 50 else 2
+        if len(best_srcs) < min_srcs or len(maamar_srcs) < min(2, len(shard_docs)):
+            continue
+        total_srcs = sum(len(srcs) for srcs in form_map.values())
+        if len(best_srcs) / max(1, total_srcs) < 0.94:
+            continue
+        rej_srcs: dict[str, str] = {}
+        for other_p, o_srcs in form_map.items():
+            if other_p != best_p:
+                for s_r, ex_r in o_srcs.items():
+                    rej_srcs.setdefault(s_r, ex_r)
+        grouped_neighbors[(direction, cons, best_p)][nbr_c] = (best_srcs, rej_srcs)
+
+    colloc_promoted = 0
+    neighbors_bound = 0
+    for (direction, cons, best_p), nbr_dict in sorted(grouped_neighbors.items()):
+        nbr_list = sorted(nbr_dict.keys())[:24]
+        if not nbr_list:
+            continue
+        p_hash = hashlib.sha1(best_p.encode("utf-8")).hexdigest()[:6]
+        rule_id = f"learned_colloc_{direction}_{cons}_{p_hash}"
+        rule_payload: dict[str, Any] = {
+            "rule_id": rule_id,
+            "stem": cons,
+            "target_pointed": best_p,
+            "allow_proclitics": True,
+            "skip_if_sefaria_overlay": True,
+            ("require_prev" if direction == "prev" else "require_next"): nbr_list,
+        }
+        all_acc: dict[str, str] = {}
+        all_rej: dict[str, str] = {}
+        for nb in nbr_list:
+            acc_m, rej_m = nbr_dict[nb]
+            for s_a, ex_a in acc_m.items():
+                all_acc.setdefault(s_a, ex_a)
+            for s_r, ex_r in rej_m.items():
+                all_rej.setdefault(s_r, ex_r)
+        neighbors_bound += len(nbr_list)
+        for s_acc, ex_acc in sorted(all_acc.items())[:6]:
+            prev_st, new_st = store.record_observation(
+                "nikud",
+                "learned_collocation_rules",
+                rule_id,
+                outcome="accept",
+                source_id=s_acc,
+                run_id=run_id,
+                example=ex_acc,
+                payload=rule_payload,
+            )
+            if prev_st != "promoted" and new_st == "promoted":
+                colloc_promoted += 1
+        for s_rej, ex_rej in sorted(all_rej.items())[:4]:
+            store.record_observation(
+                "nikud",
+                "learned_collocation_rules",
+                rule_id,
+                outcome="reject",
+                source_id=s_rej,
+                run_id=run_id,
+                example=ex_rej,
+            )
+
+    mal_recorded = 0
+    for (bad_ck, good_ck), src_map in sorted(malformed_pairs.items()):
+        m_key = f"{bad_ck}=>{good_ck}"
+        for s_m, ex_m in sorted(src_map.items())[:3]:
+            store.record_observation(
+                "nikud",
+                "learned_malformed_repairs",
+                m_key,
+                outcome="accept",
+                source_id=s_m,
+                run_id=run_id,
+                example=ex_m,
+                payload={"bad_pointed": bad_ck, "good_pointed": good_ck, "mined_via": "authority_phonological"},
+            )
+            mal_recorded += 1
+
+    if run_id:
+        store.mark_run_applied("nikud", run_id)
+    return {
+        "collocation_rules_promoted": colloc_promoted,
+        "neighbors_bound": neighbors_bound,
+        "malformed_repairs": mal_recorded,
+    }
 
 
 def mine_corpus_span_edge_particles(

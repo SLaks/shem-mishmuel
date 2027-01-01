@@ -273,7 +273,9 @@ def repair_contextual_morph_nikud_token(
                 has_bkm_proc = bool(m_hit.group("proc")) or w_novav.startswith(
                     ("בהת", "כהת", "מהת", "בהשת", "בהסת", "בהזד", "בהצט")
                 )
-                after_prep = bool(not prev_ended_clause and prev_cons in gov_preps)
+                after_prep = bool(
+                    not prev_ended_clause and prev_cons in gov_preps and not w_novav.startswith(("ש", "ד"))
+                )
                 if has_bkm_proc or after_prep:
                     fixed_hit = f"{lead}{cur_clean_key[:-2]}וֹ{trail}"
                     if strip_diacritics(fixed_hit) == raw_cons_full:
@@ -347,7 +349,15 @@ def repair_contextual_morph_nikud_token(
                 hit_ns is not None
                 and not cur_ended_clause
                 and (
-                    (hit_ns[1] in ("אלקי", "אלהי") and next_cons in _ELOKEI_GENITIVE_COMPLEMENTS_HE)
+                    (
+                        hit_ns[1] in ("אלקי", "אלהי")
+                        and matches_with_proclitics(
+                            next_cons,
+                            load_effective_pattern_set_from_disk(
+                                "nikud_elokei_genitive_complements_he", learning_path=learning_path
+                            ),
+                        )
+                    )
                     or (hit_ns[1] == "יחידי" and next_cons in ("סגולה", "סגלה"))
                 )
             )
@@ -414,15 +424,26 @@ def repair_contextual_morph_nikud_token(
                         f"Quadriliteral Pi'el participle pointed with Hif'il patach מַ- instead of מְ-: {raw_tok}",
                     )
 
-    # Law N3b: Construct divine title `אֱלֹקֵי`/`אֱלֹהֵי` mispointed as nisba `אֱלֹקִי` before genitive complement (`אֱלֹקִי יִשְׂרָאֵל -> אֱלֹקֵי יִשְׂרָאֵל`)
+    # Law N3b: Construct divine title `אֱלֹקֵי`/`אֱלֹהֵי` mispointed as nisba `אֱלֹקִי` before genitive complement (`אֱלֹקִי יִשְׂרָאֵל -> אֱלֹקֵי יִשְׂרָאֵל`),
+    # excluding definite-article nisba (`הָאֱלֹקִי`) and prepositional complements (`בָּעוֹלָם`).
+    _el_gen_set = (
+        load_effective_pattern_set_from_disk("nikud_elokei_genitive_complements_he", learning_path=learning_path)
+        if not cur_ended_clause and cur_clean_key.endswith(_CHIRIK_YOD_SUFFIX)
+        else frozenset()
+    )
     if (
         not cur_ended_clause
         and cur_clean_key.endswith(_CHIRIK_YOD_SUFFIX)
-        and next_cons in _ELOKEI_GENITIVE_COMPLEMENTS_HE
+        and (next_cons in _el_gen_set or (next_cons.startswith("ה") and next_cons[1:] in _el_gen_set))
     ):
         hit_el = strip_proclitic_prefix(cur_cons, ("אלקי", "אלהי"), allow_leading_he_drop=False)
         tag_n3b = "colloc_elokei_construct_tsere"
-        if hit_el is not None and is_valid_proclitic_prefix(hit_el[0]) and f"{tag_n3b}:{cur_cons}" not in suppressed:
+        if (
+            hit_el is not None
+            and is_valid_proclitic_prefix(hit_el[0])
+            and not hit_el[0].endswith("ה")
+            and f"{tag_n3b}:{cur_cons}" not in suppressed
+        ):
             fixed_el = f"{lead}{cur_clean_key[:-2]}ֵי{trail}"
             if strip_diacritics(fixed_el) == raw_cons_full:
                 return (
@@ -509,7 +530,12 @@ def repair_contextual_morph_nikud_token(
             and (
                 prev_ended_clause
                 or not prev_cons
-                or not matches_with_proclitics(prev_cons, _ACHER_SINGULAR_NOUN_HEADS_HE)
+                or not matches_with_proclitics(
+                    prev_cons,
+                    load_effective_pattern_set_from_disk(
+                        "nikud_acher_singular_noun_heads_he", learning_path=learning_path
+                    ),
+                )
             )
             and (
                 next_cons.startswith(("ש", "ה"))
@@ -564,26 +590,14 @@ def repair_contextual_morph_nikud_token(
                 next_cons.endswith("יות")
                 and not matches_with_proclitics(
                     next_cons,
-                    ("עריות", "בריות", "זכויות", "זכיות", "אחיות"),
+                    load_effective_pattern_set_from_disk(
+                        "nikud_plural_ut_genitive_nouns_he", learning_path=learning_path
+                    ),
                 )
             )
             or matches_with_proclitics(
                 next_cons,
-                (
-                    "תלויות",
-                    "נוהגות",
-                    "אמורות",
-                    "כתובות",
-                    "מפורשות",
-                    "קלות",
-                    "חמורות",
-                    "גדולות",
-                    "אלו",
-                    "אלה",
-                    "הללו",
-                    "רבות",
-                    "הרבה",
-                ),
+                load_effective_pattern_set_from_disk("nikud_plural_ut_modifiers_he", learning_path=learning_path),
             )
         )
         and f"colloc_mitzvot_plural_before_plural_mod:{cur_cons}" not in suppressed
@@ -597,7 +611,12 @@ def repair_contextual_morph_nikud_token(
             )
 
     # Law N9: Negative jussive particle `(וְ)אַל` mispointed as directional preposition `(וְ)אֶל` before jussive verb
-    if not cur_ended_clause and cur_clean_key in _EL_SEGOL_KEYS and next_cons in _NEGATIVE_JUSSIVE_FOLLOWERS_HE:
+    if (
+        not cur_ended_clause
+        and cur_clean_key in _EL_SEGOL_KEYS
+        and next_cons
+        in load_effective_pattern_set_from_disk("nikud_negative_jussive_followers_he", learning_path=learning_path)
+    ):
         tag_n9 = "colloc_al_negative_jussive_over_el"
         if f"{tag_n9}:{cur_cons}" not in suppressed:
             fixed_al = f"{lead}{_EL_SEGOL_KEYS[cur_clean_key]}{trail}"

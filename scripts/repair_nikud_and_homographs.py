@@ -1477,21 +1477,21 @@ def _cached_rabbinic_rules(resolved_path: str) -> tuple[JsonObject, ...]:
 
 _LEARNED_NIKUD_CACHE: dict[
     tuple[str, int, int],
-    tuple[list[JsonObject], set[str], dict[str, JsonObject], dict[str, str]],
+    tuple[list[JsonObject], set[str], dict[str, JsonObject], dict[str, str], list[JsonObject]],
 ] = {}
 
 
 def _load_learned_nikud_full(
     learning_path: Path | None = None,
-) -> tuple[list[JsonObject], set[str], dict[str, JsonObject], dict[str, str]]:
+) -> tuple[list[JsonObject], set[str], dict[str, JsonObject], dict[str, str], list[JsonObject]]:
     lp = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
     if not lp.exists():
-        return [], set(), {}, {}
+        return [], set(), {}, {}, []
     try:
         st = lp.stat()
         ck = (str(lp.resolve()), int(st.st_mtime_ns), int(st.st_size))
     except OSError:
-        return [], set(), {}, {}
+        return [], set(), {}, {}, []
     cached = _LEARNED_NIKUD_CACHE.get(ck)
     if cached is not None:
         return cached
@@ -1499,7 +1499,7 @@ def _load_learned_nikud_full(
         store = AdaptiveLearningStore.load(lp)
     except (OSError, ValueError) as exc:
         log.warning("Could not load nikud adaptive learning state from %s: %s", lp, exc)
-        return [], set(), {}, {}
+        return [], set(), {}, {}, []
     bigrams: list[JsonObject] = []
     for pay in store.get_active_payloads("nikud", "learned_bigram_overrides").values():
         if pay.get("core_cons") and pay.get("target_pointed"):
@@ -1534,15 +1534,62 @@ def _load_learned_nikud_full(
         if cons and tgt and strip_diacritics(tgt) == cons:
             canonicals[cons] = tgt
     suppressed = store.get_active_set("nikud", "suppressed_morph_rules")
-    res = (bigrams, suppressed, malformed, canonicals)
+    colloc_rules: list[JsonObject] = []
+    for pay in store.get_active_payloads("nikud", "learned_collocation_rules").values():
+        rid_l = str(pay.get("rule_id") or "").strip()
+        st_l = str(pay.get("stem") or "").strip()
+        tp_l = canonicalize_pointed_hebrew_key(str(pay.get("target_pointed") or "").strip())
+        if (
+            rid_l
+            and st_l
+            and tp_l
+            and strip_diacritics(tp_l) == strip_diacritics(st_l)
+            and not is_phonologically_impossible_nikud(tp_l)
+            and rid_l not in suppressed
+            and f"{rid_l}:{st_l}" not in suppressed
+        ):
+            colloc_rules.append({**pay, "target_pointed": tp_l})
+    res = (bigrams, suppressed, malformed, canonicals, colloc_rules)
     _LEARNED_NIKUD_CACHE[ck] = res
     return res
+
+
+def load_effective_rabbinic_nikud_rules(
+    path: Path | None = None,
+    *,
+    learning_path: Path | None = None,
+) -> list[JsonObject]:
+    """Merge seed `rabbinic_nikud_rules.json` rules with active `nikud.learned_collocation_rules` (honoring suppressions)."""
+    target = Path(path) if path is not None else RABBINIC_RULES_PATH
+    base_rules = list(_cached_rabbinic_rules(str(target)))
+    _bg, suppressed, _mal, _can, learned_rules = _load_learned_nikud_full(learning_path)
+    filtered_base = [
+        r
+        for r in base_rules
+        if str(r.get("rule_id") or "") not in suppressed and f"{r.get('rule_id')}:{r.get('stem')}" not in suppressed
+    ]
+    if not learned_rules:
+        return filtered_base
+    forb_keys = {
+        canonicalize_pointed_hebrew_key(str(fp).strip())
+        for r in filtered_base
+        for fp in (r.get("forbidden_pointed") or ())
+        if str(fp).strip()
+    }
+    seen_ids = {str(r.get("rule_id") or "") for r in filtered_base}
+    for lr in learned_rules:
+        l_id = str(lr.get("rule_id") or "")
+        l_tp = canonicalize_pointed_hebrew_key(str(lr.get("target_pointed") or ""))
+        if l_id not in seen_ids and l_tp not in forb_keys:
+            filtered_base.append(lr)
+            seen_ids.add(l_id)
+    return filtered_base
 
 
 def _load_learned_nikud_state(
     learning_path: Path | None = None,
 ) -> tuple[list[JsonObject], set[str]]:
-    bigrams, suppressed, _malformed, _canonicals = _load_learned_nikud_full(learning_path)
+    bigrams, suppressed, _malformed, _canonicals, _collocs = _load_learned_nikud_full(learning_path)
     return bigrams, suppressed
 
 
@@ -1734,9 +1781,13 @@ def apply_collocation_guardrails(
     stripped = [na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in raw_words]
     core_tokens = [norm_quotes(strip_outer_punct(na.strip_nikud(w))[1]) for w in raw_words]
     n = len(raw_words)
-    active_rules = list(rules) if rules is not None else list(_cached_rabbinic_rules(str(RABBINIC_RULES_PATH)))
+    active_rules = (
+        list(rules)
+        if rules is not None
+        else load_effective_rabbinic_nikud_rules(RABBINIC_RULES_PATH, learning_path=learning_path)
+    )
     if learned_bigrams is None or learned_malformed is None or learned_canonicals is None:
-        l_bg, _l_sup, l_mal, l_can = _load_learned_nikud_full(learning_path)
+        l_bg, _l_sup, l_mal, l_can, _l_col = _load_learned_nikud_full(learning_path)
         if learned_bigrams is None:
             learned_bigrams = l_bg
         if learned_malformed is None:
@@ -2307,7 +2358,7 @@ def apply_collocation_guardrails(
                     layer_tags[i] = "valency_piotrkow_3fs_geresh_lifneha"
                     continue
 
-        # Adaptive learned malformed repairs (exact garbled/impossible pointed -> canonical pointed)
+        # Adaptive learned malformed repairs (exact or proclitic-prefixed garbled/impossible pointed -> canonical pointed)
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and learned_malformed:
             _cl, ch_core, _ct = strip_outer_punct(choices[i])
             ch_key = canonicalize_pointed_hebrew_key(ch_core)
@@ -2541,9 +2592,17 @@ def apply_collocation_guardrails(
                         layer_tags[i] = f"colloc_phonological_{phon_defect}"
                         continue
 
-        # Adaptive learned bigram overrides (nikud pipeline in AdaptiveLearningStore)
-        if layer_tags[i] != "sefaria_overlay" and w in bigrams_by_cons:
-            for bg in bigrams_by_cons[w]:
+        # Adaptive learned bigram overrides (exact + proclitic-projected from AdaptiveLearningStore)
+        if layer_tags[i] != "sefaria_overlay" and bigrams_by_cons:
+            bg_cands: list[tuple[str, JsonObject]] = []
+            if w in bigrams_by_cons:
+                bg_cands.extend(("", bg_it) for bg_it in bigrams_by_cons[w])
+            else:
+                bg_hit = strip_proclitic_prefix(w, bigrams_by_cons, allow_leading_he_drop=False)
+                if bg_hit is not None and len(bg_hit[1]) >= 3:
+                    bg_cands.extend((bg_hit[0], bg_it) for bg_it in bigrams_by_cons[bg_hit[1]])
+            applied_bg = False
+            for pf_bg, bg in bg_cands:
                 direction = bg.get("direction")
                 nbr_c = str(bg.get("neighbor_cons") or bg.get("neighbor_stem") or "")
                 tgt_p = str(bg.get("target_pointed") or "")
@@ -2563,11 +2622,70 @@ def apply_collocation_guardrails(
                 else:
                     hit_nbr = False
                 if hit_nbr:
-                    proj = na.project_nikud_onto_raw(rtok, tgt_p)
-                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                    eff_tgt_p = point_proclitic_prefix(pf_bg, tgt_p) if pf_bg else tgt_p
+                    proj = na.project_nikud_onto_raw(rtok, eff_tgt_p)
+                    if (
+                        proj
+                        and na.has_vowel(proj)
+                        and na.strip_nikud(proj) == na.strip_nikud(rtok)
+                        and na.matches_printer_vowels(rtok, proj)
+                        and not is_phonologically_impossible_nikud(
+                            strip_outer_punct(proj)[1], stripped[i + 1] if i + 1 < n else ""
+                        )
+                    ):
                         choices[i] = proj
                         layer_tags[i] = "colloc_learned_bigram"
+                        applied_bg = True
                         break
+            if applied_bg:
+                continue
+
+        # Adaptive learned non-homograph unigram canonicals (100% / >=94% corpus consensus on >=5-letter non-homographs)
+        if (
+            learned_canonicals
+            and len(w) >= 5
+            and layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and not layer_tags[i].startswith(("colloc_", "valency_"))
+            and w not in rule_stems
+            and w not in bigrams_by_cons
+        ):
+            can_tgt = learned_canonicals.get(w)
+            if can_tgt is None:
+                can_hit = strip_proclitic_prefix(w, learned_canonicals, allow_leading_he_drop=False)
+                if (
+                    can_hit is not None
+                    and len(can_hit[1]) >= 5
+                    and can_hit[1] not in rule_stems
+                    and can_hit[1] not in bigrams_by_cons
+                ):
+                    can_tgt = point_proclitic_prefix(can_hit[0], learned_canonicals[can_hit[1]])
+            if can_tgt:
+                proj_can = na.project_nikud_onto_raw(rtok, can_tgt)
+                if (
+                    proj_can
+                    and proj_can != choices[i]
+                    and na.has_vowel(proj_can)
+                    and na.strip_nikud(proj_can) == na.strip_nikud(rtok)
+                    and na.matches_printer_vowels(rtok, proj_can)
+                    and not is_phonologically_impossible_nikud(
+                        strip_outer_punct(proj_can)[1], stripped[i + 1] if i + 1 < n else ""
+                    )
+                ):
+                    choices[i] = proj_can
+                    layer_tags[i] = "colloc_learned_unigram_canonical"
+
+        # Final morph-valency invariant check after declarative/learned rules so statistical rules never introduce Law N1-N9 traps
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and layer_tags[i].startswith("colloc_learned"):
+            _post_mf = _repair_ctx_morph(
+                choices[i],
+                rtok,
+                raw_words[i - 1] if i >= 1 else "",
+                raw_words[i + 1] if i + 1 < n else "",
+                learning_path=learning_path,
+            )
+            if _post_mf is not None and na.strip_nikud(_post_mf[0]) == na.strip_nikud(rtok):
+                choices[i] = _post_mf[0]
+                layer_tags[i] = _post_mf[1]
 
 
 # ----------------- 9-Rule Morphological Clash Sieve (Layer 4) -----------------
@@ -4052,6 +4170,37 @@ def cmd_overlay_only(*, max_workers: int | None = None) -> int:
                     updated += 1
     if provenance_out:
         atomic_write_json(PROVENANCE_PATH, {"schema_version": "1.0.0", "entries": provenance_out}, indent=None)
+    if DEFAULT_LEARNING_PATH.exists():
+        from smlib.adaptive_learning import (
+            clear_learning_store_cache,
+            mine_authority_grounded_nikud_collocations,
+            sync_contextual_overrides_to_learning,
+        )
+
+        all_docs_ov = [json.loads(sp.read_text(encoding="utf-8")) for sp in shards]
+        epoch_ov = 0
+        if SQLITE_PATH.is_file():
+            with open_sqlite(SQLITE_PATH, readonly=True) as _c_ep:
+                epoch_ov = get_sqlite_corpus_epoch(_c_ep)
+        run_tag_ov = f"overlay_nikud_learning_ep{epoch_ov}_u{updated}"
+
+        def _upd_nk_store(st_nk: AdaptiveLearningStore) -> dict[str, Any]:
+            s_res = sync_contextual_overrides_to_learning(
+                CONTEXTUAL_OVERRIDES_PATH, SHARDS_DIR, st_nk, run_id=f"{run_tag_ov}:ctx_sync"
+            )
+            m_res = mine_authority_grounded_nikud_collocations(
+                all_docs_ov,
+                st_nk,
+                sqlite_path=SQLITE_PATH,
+                rules_path=RABBINIC_RULES_PATH,
+                run_id=f"{run_tag_ov}:colloc",
+            )
+            return {"ctx_sync": s_res, "mined": m_res}
+
+        lrn_stats = AdaptiveLearningStore.locked_update(DEFAULT_LEARNING_PATH, _upd_nk_store)
+        _LEARNED_NIKUD_CACHE.clear()
+        clear_learning_store_cache()
+        print(f"Nikud adaptive learning synced: {lrn_stats}")
     print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")
     return 0
 

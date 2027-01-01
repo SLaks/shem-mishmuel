@@ -1571,9 +1571,24 @@ def resolve_gershayim_token(
     if not norm_tok.endswith('שס"ה'):
         sh_hit = strip_proclitic_prefix(norm_tok, ('ס"ה',), allow_leading_he_drop=False)
         if sh_hit is not None:
+            from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _load_rt_ap
+
             pf_sh = sh_hit[0]
+            lrn_sh = _get_rt_learning_store(learning_path)
+            if lrn_sh is not None:
+                left_toks_sh = re.findall(r"\S+", raw[:start])
+                right_toks_sh = re.findall(r"\S+", raw[end:])
+                learned_sh = lrn_sh.lookup_rt_context_prior(
+                    norm_tok,
+                    prev_tok=left_toks_sh[-1] if left_toks_sh else "",
+                    next_tok=right_toks_sh[0] if right_toks_sh else "",
+                )
+                if learned_sh:
+                    return learned_sh, None, "adaptive_rt_context_prior"
             win_sh = norm_quotes(raw[max(0, start - 36) : min(len(raw), end + 36)])
-            if re.search(r'(?:גמטריא|גימטריא|מספר|מספרו|במספר|היכל|אדנות|א"ד|מנין)', win_sh):
+            gem_cues = _load_rt_ap("rt_gematria_number_context_cues_he", learning_path=learning_path)
+            win_toks_sh = [t.strip(".,;:?!()[] ") for t in win_sh.split()]
+            if any(t in gem_cues or matches_with_proclitics(t, gem_cues) for t in win_toks_sh if t):
                 return f'{pf_sh}ששים וחמשה (ס"ה)', None, "deterministic_context"
             return f"{pf_sh}סך הכל", None, "deterministic_context"
 

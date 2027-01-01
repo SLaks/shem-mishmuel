@@ -3044,6 +3044,11 @@ def rebuild_and_commit_corpus_indexes(
     manifest_doc.setdefault("provenance", {})["source_licenses"] = wave_a_res["licenses"]
     vs = manifest_doc.setdefault("verification_summary", {})
     vs.pop("total_citations", None)
+    vs["total_sections"] = len(
+        {str(_d_vs.get("section_id") or "") for _d_vs in shard_docs.values() if _d_vs.get("section_id")}
+    )
+    vs["total_maamarim"] = len(shard_docs)
+    vs["total_segments"] = sum(len(_d_vs.get("segments") or ()) for _d_vs in shard_docs.values())
     vs["citations_verified_deterministic"] = det_total
     vs["citations_verified_blind_agent"] = blind_total
     vs["citations_unconfirmed_marked"] = unconf_total

@@ -1128,19 +1128,20 @@ def find_quoted_spans(
         _cand_plain_hon = " ".join(
             strip_diacritics(excerpt[max(0, cand_s) : max(0, cand_e)]).strip(" ,.;:?!()[]\"'״׳–—-").split()
         )
+        _hon_spans = load_effective_pattern_set_from_disk(
+            "citation_highlight_honorific_only_spans_he",
+            learning_path=learning_path,
+        )
+        _is_struct_hon_only = False
         if (
-            cand_s < 0
-            or cand_e <= cand_s
-            or _cand_plain_hon
-            in (
-                "הקדוש ברוך הוא",
-                "משה רבינו",
-                "משה רבינו עליו השלום",
-                "אמר הקדוש ברוך הוא",
-                "אמר לו הקדוש ברוך הוא",
-                "דוד המלך עליו השלום",
-            )
+            _cand_plain_hon
+            and len(_cand_plain_hon.split()) <= 4
+            and any(h_sub in _cand_plain_hon for h_sub in ("ברוך הוא", "רבינו", "עליו השלום", "המלך"))
         ):
+            from smlib.corpus_quote_memory import count_predicative_quote_memory_stems as _cpqm_ch
+
+            _is_struct_hon_only = _cpqm_ch(_cand_plain_hon, learning_path=learning_path) == 0
+        if cand_s < 0 or cand_e <= cand_s or _cand_plain_hon in _hon_spans or _is_struct_hon_only:
             for k in range(hit["ex_first"], hit["ex_last"] + 1):
                 used_ex[k] = True
             polarity_retries += 1

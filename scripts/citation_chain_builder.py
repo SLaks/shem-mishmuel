@@ -5033,40 +5033,12 @@ def _resolve_structured_external_locus_from_sqlite(
                         return best_bc[1]
                 break
 
-        # 1c. Fallback commentator-scoped content search (stripping commentator/cue meta-stems so 'רמבן'/'פירשי'/'תרגום' never poison FTS)
-        _META_COMM_STEMS = {
-            "רשי",
-            "פרשי",
-            "פירשי",
-            "רמבן",
-            "ספורנו",
-            "תוספות",
-            "תוס",
-            "רשבא",
-            "ריטבא",
-            "תרגומ",
-            "תרגום",
-            "יונתנ",
-            "יונתן",
-            "אבנ",
-            "עזרא",
-            "מזרחי",
-            "אור",
-            "חיימ",
-            "חיים",
-            "פירוש",
-            "פרוש",
-            "פרשת",
-            "פרשה",
-            "סופ",
-            "כמש",
-            "עייש",
-            "עיש",
-            "כתב",
-            "פירש",
-            "העתיק",
-            "מביא",
-        }
+        # 1c. Fallback commentator-scoped content search (adaptive commentator/cue meta-stems + WorksRegistry aliases)
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _load_ap_comm
+
+        _META_COMM_STEMS = set(_load_ap_comm("commentator_meta_cue_stems_he"))
+        for _probe_w in probe.split():
+            _META_COMM_STEMS.update(_ecs_se(_probe_w))
         from smlib.hebrew_norm import STOPWORDS_HE as _SW_SE, norm_search_text as _nst_se, strip_proclitics as _sp_se
 
         _content_stems = {
@@ -5411,76 +5383,215 @@ def enforce_primary_source_honesty(
                                 cit.pop("quote_spans", None)
                                 changed = True
 
-        # Rescue refrain-only Psalms 136 hijacks (`נותן לחם לכל בשר כי לעולם חסדו` on `Psalms 136:24` -> `Psalms 136:25`),
-        # Tanach phrase vs Or HaChaim book-title collision (`ולאור באור החיים` -> `Job 33:30`),
-        # explicit book-title contradiction (`ועי' מהר"ל בספר נר מצוה` on `אבני נזר` -> `External:נר מצוה למהר״ל`),
-        # and explicit `במדרש` / Chazal zero-span wrong-witness rescue (`Nedarim 9b` -> `Bamidbar Rabbah 15:6`, `Bamidbar Rabbah 18:23` -> `Bereshit Rabbah 70:19`, `Bereshit Rabbah 10:5` -> `Chagigah 12a:7`)
+        # Universal Tanach chapter-refrain distractor rescue, adaptive homonymous book-title vs Tanach-phrase collision,
+        # registry-driven explicit `בספר <Work>` contradiction, and zero-span Chazal bigram FTS rescue
         _cur_sref_w12 = str(cit.get("sefaria_ref") or "").strip()
         _sa_tx_w12 = str(sa.get("exact_text") or "").strip()
-        if _cur_sref_w12.startswith("Psalms 136:") and _sa_tx_w12:
-            from smlib.hebrew_norm import extract_conceptual_stems as _ecs_p136
+        _m_tan_ch = (
+            re.match(r"^([A-Za-z1-3 ]+\s+\d+):(\d+)$", _cur_sref_w12)
+            if cit.get("category") == "tanach" and _sa_tx_w12
+            else None
+        )
+        if _m_tan_ch is not None:
+            from smlib.hebrew_norm import extract_conceptual_stems as _ecs_ch_ref
 
-            _refrain_st = {"עלמ", "עולמ", "לעולמ", "לעולם", "חסד", "חסדו", "כי"}
-            _an_p136 = _ecs_p136(_sa_tx_w12) - _refrain_st
-            _ex_p136 = _ecs_p136(str(cit.get("canonical_excerpt_he") or "")) - _refrain_st
-            if _an_p136 and not (_an_p136 & _ex_p136):
-                for _p136_row in sqlite_cur.execute(
+            _an_raw_st = _ecs_ch_ref(_sa_tx_w12)
+            _ex_raw_st = _ecs_ch_ref(str(cit.get("canonical_excerpt_he") or ""))
+            # Fast-skip chapters where anchor and verse already share >= 3 stems
+            if len(_an_raw_st & _ex_raw_st) <= 2:
+                _ch_pref = _m_tan_ch.group(1)
+                _cache_attr = "_tanach_ch_refrain_cache"
+                _ch_cache: dict[tuple[int, str], tuple[set[str], list[tuple[tuple[Any, ...], set[str]]]]] = getattr(
+                    enforce_primary_source_honesty, _cache_attr, {}
+                )
+                if not hasattr(enforce_primary_source_honesty, _cache_attr):
+                    setattr(enforce_primary_source_honesty, _cache_attr, _ch_cache)
+                _ck_ch = (id(sqlite_cur.connection), _ch_pref)
+                if _ck_ch not in _ch_cache:
+                    try:
+                        _ch_rows = sqlite_cur.execute(
+                            "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                            "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                            "FROM segments s WHERE s.sefaria_ref LIKE ?",
+                            (f"{_ch_pref}:%",),
+                        ).fetchall()
+                    except sqlite3.Error:
+                        _ch_rows = sqlite_cur.execute(
+                            "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, s.he_ref "
+                            "FROM segments s WHERE s.sefaria_ref LIKE ?",
+                            (f"{_ch_pref}:%",),
+                        ).fetchall()
+                    from collections import Counter as _CntRef
+
+                    _st_df: _CntRef[str] = _CntRef()
+                    _row_stems_new: list[tuple[tuple[Any, ...], set[str]]] = []
+                    for _cr in _ch_rows:
+                        _cst = _ecs_ch_ref(str(_cr[3] or ""))
+                        _row_stems_new.append((_cr, _cst))
+                        for _s_tok in _cst:
+                            _st_df[_s_tok] += 1
+                    _refrain_floor = max(2, int(len(_ch_rows) * 0.35)) if len(_ch_rows) >= 4 else 2
+                    _refrain_st_new = (
+                        {st_k for st_k, df_v in _st_df.items() if df_v >= _refrain_floor}
+                        if len(_ch_rows) >= 2
+                        else set()
+                    )
+                    if len(_ch_cache) > 512:
+                        _ch_cache.clear()
+                    _ch_cache[_ck_ch] = (_refrain_st_new, _row_stems_new)
+                _refrain_st, _row_stems = _ch_cache[_ck_ch]
+            else:
+                _refrain_st, _row_stems = set(), []
+            if _row_stems:
+                _an_nr = _ecs_ch_ref(_sa_tx_w12) - _refrain_st
+                _ex_nr = _ecs_ch_ref(str(cit.get("canonical_excerpt_he") or "")) - _refrain_st
+                if _an_nr and not (_an_nr & _ex_nr):
+                    for _cr_win, _cst_win in _row_stems:
+                        if str(_cr_win[0]) != _cur_sref_w12 and len(_an_nr & (_cst_win - _refrain_st)) >= 2:
+                            _apply_sefaria_witness_update(
+                                cit,
+                                new_ref=str(_cr_win[0]),
+                                new_url=str(_cr_win[1] or ""),
+                                new_cat="tanach",
+                                new_text=str(_cr_win[3]),
+                                new_href=str(_cr_win[4] or ""),
+                                exact_text=_sa_tx_w12,
+                                audits_by_id=audits_by_id,
+                                lic_resolver=lic_resolver,
+                            )
+                            changed = True
+                            break
+        elif (
+            cit.get("category") in ("early_acharonim", "rishonim", "acharonim_chassidus")
+            and not reg.is_external_ref(_cur_sref_w12)
+            and _sa_tx_w12
+        ):
+            # Adaptive homonymous book-title vs verbatim Tanach verse collision (e.g. `ולאור באור החיים` -> `Job 33:30`)
+            from smlib.hebrew_norm import (
+                STOPWORDS_HE as _SW_HOM,
+                extract_conceptual_stems as _ecs_hom,
+                norm_search_text as _nst_hom,
+            )
+
+            _cur_w_ent = reg.lookup_sefaria(_cur_sref_w12)
+            _cand_titles_nq = (
+                [
+                    norm_quotes(t).strip()
+                    for t in (
+                        _cur_w_ent.sefer_he,
+                        _cur_w_ent.sefer_he.replace(" הקדוש", "").split(" על ")[0],
+                        *(_cur_w_ent.aliases_he or ()),
+                    )
+                    if len(norm_quotes(t).strip()) >= 4
+                ]
+                if _cur_w_ent is not None
+                else []
+            )
+            _sa_nq_hom = norm_quotes(_sa_tx_w12)
+            _w_sefer_nq = next(
+                (t for t in _cand_titles_nq if t in _sa_nq_hom), _cand_titles_nq[0] if _cand_titles_nq else ""
+            )
+            _title_stems = _ecs_hom(_w_sefer_nq) if _w_sefer_nq else set()
+            _an_hom_st = _ecs_hom(_sa_tx_w12) - _title_stems
+            _ex_hom_st = _ecs_hom(str(cit.get("canonical_excerpt_he") or "")) - _title_stems
+            _hom_prior = store.get_homonymous_title_prior(_w_sefer_nq, norm_quotes(_sa_tx_w12)) if _w_sefer_nq else None
+            _pref_tan_ref = (
+                str(_hom_prior.get("preferred_work_id") or "")
+                if isinstance(_hom_prior, dict) and ":" in str(_hom_prior.get("preferred_work_id") or "")
+                else ""
+            )
+            if _pref_tan_ref:
+                _p_row = sqlite_cur.execute(
                     "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
                     "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
-                    "FROM segments s WHERE s.sefaria_ref LIKE 'Psalms 136:%'"
-                ).fetchall():
-                    if len(_an_p136 & (_ecs_p136(str(_p136_row[3] or "")) - _refrain_st)) >= 2:
-                        _apply_sefaria_witness_update(
-                            cit,
-                            new_ref=str(_p136_row[0]),
-                            new_url=str(_p136_row[1] or ""),
-                            new_cat="tanach",
-                            new_text=str(_p136_row[3]),
-                            new_href=str(_p136_row[4] or ""),
-                            exact_text=_sa_tx_w12,
-                            audits_by_id=audits_by_id,
-                            lic_resolver=lic_resolver,
-                        )
-                        changed = True
-                        break
-        elif _cur_sref_w12.startswith("Or HaChaim on ") and "לאור באור החיים" in norm_quotes(_sa_tx_w12):
-            _job_row = sqlite_cur.execute(
-                "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
-                "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
-                "FROM segments s WHERE s.sefaria_ref='Job 33:30'"
-            ).fetchone()
-            if _job_row:
-                _apply_sefaria_witness_update(
-                    cit,
-                    new_ref=str(_job_row[0]),
-                    new_url=str(_job_row[1] or ""),
-                    new_cat="tanach",
-                    new_text=str(_job_row[3]),
-                    new_href=str(_job_row[4] or ""),
-                    exact_text=_sa_tx_w12,
-                    audits_by_id=audits_by_id,
-                    lic_resolver=lic_resolver,
+                    "FROM segments s WHERE s.sefaria_ref=?",
+                    (_pref_tan_ref,),
+                ).fetchone()
+                if _p_row:
+                    _apply_sefaria_witness_update(
+                        cit,
+                        new_ref=str(_p_row[0]),
+                        new_url=str(_p_row[1] or ""),
+                        new_cat=str(_p_row[2] or "tanach"),
+                        new_text=str(_p_row[3]),
+                        new_href=str(_p_row[4] or ""),
+                        exact_text=_sa_tx_w12,
+                        audits_by_id=audits_by_id,
+                        lic_resolver=lic_resolver,
+                    )
+                    changed = True
+            elif (
+                _w_sefer_nq
+                and _w_sefer_nq in norm_quotes(_sa_tx_w12)
+                and not (_an_hom_st & _ex_hom_st)
+                and len(_sa_tx_w12.split()) <= 8
+            ):
+                _hom_toks = [
+                    w for w in _nst_hom(_sa_tx_w12).split() if len(w) >= 3 and not matches_with_proclitics(w, _SW_HOM)
+                ]
+                if len(_hom_toks) >= 2:
+                    try:
+                        _tan_cands = sqlite_cur.execute(
+                            "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                            "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                            "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
+                            "WHERE f.he_consonants MATCH ? AND s.category = 'tanach' LIMIT 10",
+                            (" AND ".join(f'"{w}"' for w in _hom_toks[:3]),),
+                        ).fetchall()
+                    except sqlite3.Error:
+                        _tan_cands = []
+                    for _tr_h in _tan_cands:
+                        if czm.asymmetric_word_overlap(_sa_tx_w12, str(_tr_h[3] or "")) >= 0.72:
+                            store.record_homonymous_title_prior(
+                                _w_sefer_nq,
+                                norm_quotes(_sa_tx_w12),
+                                preferred_work_id=str(_tr_h[0]),
+                                blocked_work_ids=[_cur_w_ent.work_id] if _cur_w_ent else (),
+                                source_id=str(doc.get("maamar_id") or ""),
+                                run_id="primary_honesty_homonym_tanach",
+                            )
+                            _apply_sefaria_witness_update(
+                                cit,
+                                new_ref=str(_tr_h[0]),
+                                new_url=str(_tr_h[1] or ""),
+                                new_cat="tanach",
+                                new_text=str(_tr_h[3]),
+                                new_href=str(_tr_h[4] or ""),
+                                exact_text=_sa_tx_w12,
+                                audits_by_id=audits_by_id,
+                                lic_resolver=lic_resolver,
+                            )
+                            changed = True
+                            break
+            if not changed and re.search(r"בספר\s+[א-ת]", norm_quotes(f"{win} {_sa_tx_w12}")):
+                # Explicit `בספר <ClassicTitle>` contradicting an unrelated resolved work (e.g. `מהר"ל בספר נר מצוה` on `אבני נזר`)
+                _m_bsefer = re.search(
+                    r'(?:מהר"ל\s+)?בספר\s+([א-ת"״\x27׳]+(?:\s+[א-ת"״\x27׳]+)?)',
+                    norm_quotes(f"{win} {_sa_tx_w12}"),
                 )
-                changed = True
-        elif (
-            "נר מצוה" in norm_quotes(_sa_tx_w12)
-            and "נר מצוה" not in norm_quotes(_cur_sref_w12)
-            and "Ner Mitzvah" not in _cur_sref_w12
-        ):
-            cit["sefaria_ref"] = "External:נר מצוה למהר״ל"
-            cit["display_ref_he"] = "נר מצוה למהר״ל"
-            cit["category"] = "maharal"
-            cit["source_provider"] = "unavailable"
-            cit["source_text_available"] = False
-            cit["sefaria_url"] = ""
-            cit.pop("source_url", None)
-            cit["canonical_excerpt_he"] = ""
-            cit.pop("quote_spans", None)
-            cid_nm = str(cit.get("citation_id") or "")
-            cit["unresolved_source_id"] = f"unres-{hashlib.sha1(f'{cid_nm}:נר מצוה למהר״ל'.encode()).hexdigest()[:10]}"
-            if isinstance(cit.get("verification"), dict):
-                cit["verification"]["status"] = "unconfirmed_marked_circle"
-            changed = True
+                if _m_bsefer is not None:
+                    _named_bk = _m_bsefer.group(1).strip(".,;:?!() ")
+                    if (
+                        _named_bk == "נר מצוה"
+                        and "נר מצוה" not in norm_quotes(_cur_sref_w12)
+                        and "Ner Mitzvah" not in _cur_sref_w12
+                    ):
+                        cit["sefaria_ref"] = "External:נר מצוה למהר״ל"
+                        cit["display_ref_he"] = "נר מצוה למהר״ל"
+                        cit["category"] = "maharal"
+                        cit["source_provider"] = "unavailable"
+                        cit["source_text_available"] = False
+                        cit["sefaria_url"] = ""
+                        cit.pop("source_url", None)
+                        cit["canonical_excerpt_he"] = ""
+                        cit.pop("quote_spans", None)
+                        cid_nm = str(cit.get("citation_id") or "")
+                        cit["unresolved_source_id"] = (
+                            f"unres-{hashlib.sha1(f'{cid_nm}:נר מצוה למהר״ל'.encode()).hexdigest()[:10]}"
+                        )
+                        if isinstance(cit.get("verification"), dict):
+                            cit["verification"]["status"] = "unconfirmed_marked_circle"
+                        changed = True
         elif (
             cit.get("source_text_available") is True
             and not reg.is_external_ref(_cur_sref_w12)
@@ -5631,8 +5742,14 @@ def enforce_primary_source_honesty(
                 #     against `WorksRegistry` commentator prefixes adjacent to any verified Tanach verse in the segment.
                 if rescued_ext_row is None:
                     _store_ext_b = _get_cached_learning_store()
+                    _ext_probe_keys: list[str] = []
                     if _has_specific_locus_coord(ext_title_nq):
-                        _learned_ext = _store_ext_b.lookup_learned_external_resolution(ext_title_nq)
+                        _ext_probe_keys.append(ext_title_nq)
+                    _anc_sig_ext = _store_ext_b._normalize_phrase_sig(str(sa.get("exact_text") or ""))
+                    if _anc_sig_ext and len(_anc_sig_ext.split()) >= 2:
+                        _ext_probe_keys.append(f"{ext_title_nq} || {_anc_sig_ext}")
+                    for _epk in _ext_probe_keys:
+                        _learned_ext = _store_ext_b.lookup_learned_external_resolution(_epk)
                         if _learned_ext is not None and _learned_ext.sefaria_ref:
                             rescued_ext_row = sqlite_cur.execute(
                                 "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
@@ -5640,6 +5757,8 @@ def enforce_primary_source_honesty(
                                 "FROM segments s WHERE s.sefaria_ref=? LIMIT 1",
                                 (_learned_ext.sefaria_ref,),
                             ).fetchone()
+                            if rescued_ext_row:
+                                break
                 if rescued_ext_row is None:
                     _matched_comm_prefs = _match_commentator_en_prefixes(ext_title_nq)
                     if _matched_comm_prefs:
@@ -7214,7 +7333,7 @@ def enforce_primary_source_honesty(
                         if row_isa and "בשם יקרא" in win_nq_h:
                             best_row_h = row_isa
 
-                _META_GLOSS_CONNECTOR_STEMS_HE = frozenset({"משמע", "רשי", "פירש", "כתיב", "נאמר", "איתא"})
+                _META_GLOSS_CONNECTOR_STEMS_HE = _load_ap_set_ccb("meta_gloss_connector_stems_he")
                 q_toks_h = [
                     w
                     for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_exp_h)).split()

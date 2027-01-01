@@ -2142,7 +2142,12 @@ def backfill_assembled_selfref_targets(shard_docs: dict[str, JsonObject]) -> Jso
     }
 
 
-def sanitize_shard_self_refs(doc: JsonObject) -> bool:
+def sanitize_shard_self_refs(
+    doc: JsonObject,
+    *,
+    learning_path: Path | None = None,
+    feedback_events: list[tuple[str, str, str, str]] | None = None,
+) -> bool:
     """Drop mid-word false self-refs & self-pointing segment loops, and snap proclitic-sliced anchors to whole words."""
     srefs = doc.get("self_refs")
     if not isinstance(srefs, list) or not srefs:
@@ -2203,14 +2208,27 @@ def sanitize_shard_self_refs(doc: JsonObject) -> bool:
                 changed = True
                 continue
         ex_now = norm_quotes(str(anc.get("exact_text") or "")).strip()
-        # Reject chronologically impossible forward self_refs (e.g. 5675 maamar pointing forward to 5678)
-        _m_sy = re.search(r"-(56[78][0-9])-", str(doc.get("maamar_id") or ""))
-        _m_ty = re.search(r"-(56[78][0-9])-", str(t_mid or ""))
-        if _m_sy and _m_ty and int(_m_ty.group(1)) > int(_m_sy.group(1)):
+        _mid_sr = str(doc.get("maamar_id") or "")
+        # Consult AdaptiveLearningStore non_selfref_phrases & rejected_selfref_pairs
+        _lrn_sr = get_cached_learning_store(learning_path)
+        if not _lrn_sr.degraded and (
+            ex_now in _lrn_sr.get_active_set("selfref", "non_selfref_phrases")
+            or f"{_mid_sr}:{si}|{t_mid}" in _lrn_sr.get_active_set("selfref", "rejected_selfref_pairs")
+        ):
             changed = True
             continue
-        # Reject bare `בפ' <Parsha>` / `בפרשת <Parsha>` Torah-portion mentions unless an authorial discourse verb is in the same clause
+        # Reject chronologically impossible forward self_refs (e.g. 5675 maamar pointing forward to 5678)
+        _m_sy = re.search(r"-(56[78][0-9])-", _mid_sr)
+        _m_ty = re.search(r"-(56[78][0-9])-", str(t_mid or ""))
+        if _m_sy and _m_ty and int(_m_ty.group(1)) > int(_m_sy.group(1)):
+            if feedback_events is not None and _mid_sr and t_mid:
+                feedback_events.append(("selfref_reject", _mid_sr, f"{si}||{t_mid}||forward_year", ex_now))
+            changed = True
+            continue
+        # Reject bare `בפ' <Parsha>` / `בפרשת <Parsha>` Torah-portion mentions unless an adaptive authorial discourse cue is in the same clause
         if re.match(r"^ו?ב?(?:פ'|פרשת)\s+[א-ת]+(?:\s+[א-ת]+)?$", ex_now):
+            from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk as _load_sr_rx
+
             _cs_par = int(anc.get("char_start") or 0)
             _ce_par = int(anc.get("char_end") or 0)
             _par_left = re.split(r"[.,:;]", norm_quotes(raw[max(0, _cs_par - 36) : _cs_par]))[-1]
@@ -2219,10 +2237,10 @@ def sanitize_shard_self_refs(doc: JsonObject) -> bool:
                 norm_quotes(raw[_ce_par : min(len(raw), _ce_par + 24)]),
             )[0]
             _par_ctx = f"{_par_left} {_par_right}"
-            if not re.search(
-                r"(?:אמרנו|בארנו|ביארנו|דברנו|דיברנו|הגדנו|פרשנו|פירשנו|כתבנו|הבאנו|הזכרנו|נתבאר|לעיל|אשתקד)",
-                _par_ctx,
-            ):
+            _disc_rx = _load_sr_rx("selfref_authorial_discourse_cues_he", learning_path=learning_path)
+            if not _disc_rx.search(_par_ctx):
+                if feedback_events is not None and _mid_sr and t_mid:
+                    feedback_events.append(("selfref_reject", _mid_sr, f"{si}||{t_mid}||torah_parsha_mention", ex_now))
                 changed = True
                 continue
         if ex_now in ("ביום הראשון", "וביום הראשון"):
