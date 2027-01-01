@@ -4949,7 +4949,16 @@ def _resolve_structured_external_locus_from_sqlite(
         for bk_en, (bk_he, _bk_ord) in hrr.TANACH_BOOKS_HE.items():
             if bk_en[0].isdigit():
                 continue
-            for bk_cand in dict.fromkeys([bk_he, bk_he.replace("י ", " "), bk_he.split()[0]]):
+            for bk_cand in dict.fromkeys(
+                [
+                    bk_he,
+                    bk_he.rstrip("׳'"),
+                    bk_he.replace("י ", " "),
+                    bk_he.split()[0]
+                    if " " not in bk_he.rstrip("׳'") or not bk_he.rstrip("׳'").endswith((" א", " ב"))
+                    else bk_he.rstrip("׳'"),
+                ]
+            ):
                 bk_c = norm_quotes(strip_diacritics(bk_cand)).strip()
                 if len(bk_c) >= 3 and re.search(rf"(?:^|[\s:])ב?{re.escape(bk_c)}(?=$|[\s:,])", probe):
                     if len(bk_c) > best_bk_len:
@@ -4962,7 +4971,7 @@ def _resolve_structured_external_locus_from_sqlite(
             ch_num = _parse_heb_num(m_pv.group(1))
             v_num = _parse_heb_num(m_pv.group(2))
         else:
-            m_cv = re.search(r"([א-ת\"״'׳]{1,4}):([א-ת\"״'׳]{1,4})\s*$", probe)
+            m_cv = re.search(r"([א-ת\"״'׳]{1,4})(?::|\s+)([א-ת\"״'׳]{1,4})\s*$", probe)
             if m_cv:
                 ch_num = _parse_heb_num(m_cv.group(1))
                 v_num = _parse_heb_num(m_cv.group(2))
@@ -5040,6 +5049,25 @@ def _resolve_structured_external_locus_from_sqlite(
                     ).fetchone()
                     if r_row:
                         return r_row
+            # Chapter-only Midrash Rabbah (`המדרש שמות ט"ו` -> `Shemot Rabbah 15:*`)
+            m_rch = re.search(r'(?:שמות|בראשית|ויקרא|במדבר|דברים|פרשה|פ[\'׳])\s+([א-ת"״\'׳]{1,4})\b', coord_blob)
+            if m_rch and len(anc_stems) >= 2:
+                p_only = _parse_heb_num(m_rch.group(1))
+                if p_only:
+                    r_cands = sqlite_cur.execute(
+                        "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                        "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                        "FROM segments s WHERE s.sefaria_ref LIKE ? LIMIT 40",
+                        (f"{rab_en} {p_only}:%",),
+                    ).fetchall()
+                    best_rc: tuple[tuple[int, float], tuple[Any, ...]] | None = None
+                    for rc in r_cands:
+                        sh_rc = len(anc_stems & _ecs_se(str(rc[3] or "")))
+                        ov_rc = czm.asymmetric_word_overlap(exact_text, str(rc[3] or ""))
+                        if (sh_rc >= 2 or ov_rc >= 0.35) and (best_rc is None or (sh_rc, ov_rc) > best_rc[0]):
+                            best_rc = ((sh_rc, ov_rc), rc)
+                    if best_rc is not None:
+                        return best_rc[1]
 
     # 3. External:מדרש תנחומא [פרשת <Parsha>] FTS lookup
     if "תנחומא" in probe and len(anc_stems) >= 3:
@@ -6075,6 +6103,30 @@ def enforce_primary_source_honesty(
                             changed = True
                             continue
 
+                # (D0) `במ"ר שם` / `במדרש שם` contradicting wrong-book `Bereshit Rabbah` on non-Genesis sections (`vaeschanan-5670-01` -> `Devarim Rabbah 2:1`)
+                if (
+                    not contradicted_hint_he
+                    and sref_cur.startswith("Bereshit Rabbah ")
+                    and old_ov_h < 0.35
+                    and re.search(r'(?:במ"ר|במד"ר|במדרש)\s+שם\b', pre_cue_nq)
+                ):
+                    _sec_d0 = str(doc.get("section_id") or "")
+                    for _sid0, _vid0, _st0, _ord0, _th0, _als0 in NODE_CATALOG.values():
+                        if _sid0 == _sec_d0 and _vid0 in (
+                            "shemos",
+                            "vayikra",
+                            "bamidbar",
+                            "devarim",
+                        ):
+                            _VOL_RAB0 = {
+                                "shemos": ("Shemot Rabbah ", "שמות רבה"),
+                                "vayikra": ("Vayikra Rabbah ", "ויקרא רבה"),
+                                "bamidbar": ("Bamidbar Rabbah ", "במדבר רבה"),
+                                "devarim": ("Devarim Rabbah ", "דברים רבה"),
+                            }[_vid0]
+                            contradicted_en_prefix, contradicted_hint_he = _VOL_RAB0
+                            contradicted_cat = "midrash_aggadah"
+                            break
                 # (D) Explicit Midrash Rabbah book (`ובמ"ר ויקרא (פרשה ל' סי' ב')` contradicting `Devarim Rabbah`)
                 if not contradicted_hint_he:
                     _CHUMASH_TO_RABBAH = (
@@ -6814,10 +6866,13 @@ def enforce_primary_source_honesty(
                         if row_isa and "בשם יקרא" in win_nq_h:
                             best_row_h = row_isa
 
+                _META_GLOSS_CONNECTOR_STEMS_HE = frozenset({"משמע", "רשי", "פירש", "כתיב", "נאמר", "איתא"})
                 q_toks_h = [
                     w
                     for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_exp_h)).split()
-                    if len(w) >= 3 and w not in czm.STOPWORDS_HE
+                    if len(w) >= 3
+                    and w not in czm.STOPWORDS_HE
+                    and not matches_with_proclitics(w, _META_GLOSS_CONNECTOR_STEMS_HE)
                 ]
                 # Intersection-guided token selection: strip swallowed author framing words by intersecting with current witness excerpt
                 cur_ex_cons_set = set(czm.norm_cons(cur_ex_h).split()) if cur_ex_h else set()
@@ -6837,7 +6892,12 @@ def enforce_primary_source_honesty(
                             fts_clauses.append(f'"{pt}"')
                     fts_expr = (
                         " AND ".join(fts_clauses[:2])
-                        if (is_explicit_mismatch or is_recycled_bmka or bool(contradicted_hint_he))
+                        if (
+                            is_explicit_mismatch
+                            or is_recycled_bmka
+                            or is_rashi_non_chumash
+                            or bool(contradicted_hint_he)
+                        )
                         and len(fts_clauses) >= 2
                         else " AND ".join(fts_clauses[:3])
                     )
@@ -6884,13 +6944,23 @@ def enforce_primary_source_honesty(
                         if has_zohar_cue and (is_explicit_mismatch or is_recycled_bmka) and "Zohar" not in c_ref:
                             continue
                         if is_rashi_non_chumash:
-                            if not (vol_book_en and c_ref.startswith(f"Rashi on {vol_book_en} ")):
+                            _CHUMASH_RASHI_PREFS = (
+                                "Rashi on Genesis ",
+                                "Rashi on Exodus ",
+                                "Rashi on Leviticus ",
+                                "Rashi on Numbers ",
+                                "Rashi on Deuteronomy ",
+                            )
+                            if not c_ref.startswith(_CHUMASH_RASHI_PREFS):
                                 continue
                             ov_r = czm.asymmetric_word_overlap(exact_exp_h, c_txt)
+                            _home_bonus = (
+                                0.03 if (vol_book_en and c_ref.startswith(f"Rashi on {vol_book_en} ")) else 0.0
+                            )
                             if ov_r >= max(0.56, old_ov_h - 0.04):
-                                cand_key = (-ov_r, 0)
+                                cand_key = (-(ov_r + _home_bonus), 0)
                                 if best_cand is None or cand_key < (best_cand[0], best_cand[1]):
-                                    best_cand = (-ov_r, 0, crow)
+                                    best_cand = (-(ov_r + _home_bonus), 0, crow)
                             continue
                         ct_num, _ = classify_witness_chronology(c_ref, c_cat)
                         is_lit_cand = _is_liturgy_ref(c_ref)

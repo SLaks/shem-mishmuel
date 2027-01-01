@@ -2220,33 +2220,12 @@ def upgrade_and_rebuild_global_indexes(
                 occasion_buckets[otag].append(mid)
 
         if eff_lp_upg is not None and am_feedback_events:
-            from smlib.adaptive_learning import make_parallel_pair_key as _mk_pp_key
+            from shard_finalizer import persist_shard_feedback_events as _persist_am_sfe
 
-            def _record_am_fb(st_fb: AdaptiveLearningStore) -> int:
-                cnt_fb = 0
-                for kind_f, mid_f, pay_f, ex_f in am_feedback_events:
-                    if kind_f == "witness_upgrade" and "=>" in pay_f:
-                        o_r, n_r = pay_f.split("=>", 1)
-                        st_fb.record_witness_upgrade(
-                            o_r, n_r, anchor_text=ex_f, source_id=mid_f, run_id="assemble_and_merge_v1"
-                        )
-                        if ex_f:
-                            st_fb.record_paraphrase_redirect(ex_f, n_r, source_id=mid_f, run_id="assemble_and_merge_v1")
-                        cnt_fb += 1
-                    elif kind_f == "parallel_reject" and pay_f:
-                        st_fb.record_observation(
-                            "parallel",
-                            "rejected_pairs",
-                            _mk_pp_key(mid_f, pay_f),
-                            outcome="reject",
-                            source_id=mid_f,
-                            run_id="assemble_and_merge_v1",
-                            example=ex_f,
-                        )
-                        cnt_fb += 1
-                return cnt_fb
-
-            AdaptiveLearningStore.locked_update(eff_lp_upg, _record_am_fb)
+            AdaptiveLearningStore.locked_update(
+                eff_lp_upg,
+                lambda st_fb: _persist_am_sfe(st_fb, am_feedback_events, run_id_prefix="assemble_and_merge"),
+            )
         if graph_db_path.is_file() and DB_PATH.is_file() and len(all_shards) >= 2:
             import citation_expounder_pipeline as _cep_am
 

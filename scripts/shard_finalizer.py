@@ -33,6 +33,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_chain_builder as ccb
 import citation_expounder_pipeline as cep
 import citation_highlighter as ch
+from smlib.adaptive_learning import AdaptiveLearningStore
 from smlib.catalog import is_moed_section
 from smlib.citation_scorer import (
     SCORER_VERSION,
@@ -498,11 +499,32 @@ def refresh_shard_parallels_hygiene(
         old_disp = str(par.get("display_ref_he") or "").strip()
         old_ex = str(par.get("target_excerpt_he") or "")
 
-        # Sync canonical WorksRegistry `author_he` on non-SM parallels (fixing Be'er Mayim Chaim author attribution drift)
+        # Sync canonical WorksRegistry `author_he` on non-SM parallels & repair Maharsha-vs-Maharal prose drift
         if sref and not sref.startswith("Shem MiShmuel"):
             is_ext_w = reg_ph.is_external_ref(sref) or str(par.get("source_provider") or "") not in ("", "sefaria")
             w_ent_p = reg_ph.lookup_any("external_segments" if is_ext_w else "segments", sref)
             tw_obj = par.get("target_work")
+            if sref.startswith("Chidushei Agadot on "):
+                for _pfield in ("footnote_he", "guiding_question_he", "one_line_note_he"):
+                    _pval = par.get(_pfield)
+                    if isinstance(_pval, str) and ('מהר"ל' in _pval or "מהר״ל" in _pval):
+                        _pnew = (
+                            _pval.replace('המהר"ל מפראג', 'המהרש"א')
+                            .replace("המהר״ל מפראג", "המהרש״א")
+                            .replace('מהר"ל מפראג', 'מהרש"א')
+                            .replace("מהר״ל מפראג", "מהרש״א")
+                            .replace('המהר"ל', 'המהרש"א')
+                            .replace("המהר״ל", "המהרש״א")
+                            .replace('מהר"ל', 'מהרש"א')
+                            .replace("מהר״ל", "מהרש״א")
+                        )
+                        if _pnew != _pval:
+                            par[_pfield] = _pnew
+                            changed = True
+                            if stats is not None:
+                                stats["parallel_author_prose_repaired"] = (
+                                    stats.get("parallel_author_prose_repaired", 0) + 1
+                                )
             if w_ent_p is not None and w_ent_p.author_he and isinstance(tw_obj, dict):
                 cur_tw_auth = str(tw_obj.get("author_he") or "").strip()
                 if (
@@ -1208,3 +1230,100 @@ def mine_all_corpus_learning(
         "non_citational_stems_mined": n_nc_stems,
         "compacted_pruned": int(comp.get("pruned_entries", 0)),
     }
+
+
+def persist_shard_feedback_events(
+    store: AdaptiveLearningStore,
+    feedback_events: Sequence[tuple[str, str, str, str]],
+    *,
+    run_id_prefix: str = "shard_finalizer",
+) -> int:
+    """SSOT 4-channel feedback persistence shared by `assemble_and_merge.py` and `refresh_corpus_audit_fixes.py`."""
+    from smlib.adaptive_learning import make_parallel_pair_key
+    from smlib.schemas import ExternalResolutionFeedback, HardNegativeCanaryRecord
+    from smlib.works_registry import get_works_registry as _gwr_pfb
+
+    rec_cnt = 0
+    for kind_fb, mid_fb, payload_fb, ex_fb in feedback_events:
+        if kind_fb == "witness_upgrade" and "=>" in payload_fb:
+            o_r, n_r = payload_fb.split("=>", 1)
+            store.record_witness_upgrade(
+                o_r,
+                n_r,
+                anchor_text=ex_fb,
+                source_id=mid_fb,
+                run_id=f"{run_id_prefix}_primary_honesty_v1",
+            )
+            if ex_fb:
+                store.record_paraphrase_redirect(
+                    ex_fb,
+                    n_r,
+                    source_id=mid_fb,
+                    run_id=f"{run_id_prefix}_primary_honesty_v1",
+                )
+            rec_cnt += 1
+        elif kind_fb == "external_resolution" and "=>" in payload_fb:
+            disp_fb, rhs_fb = payload_fb.split("=>", 1)
+            sref_fb, _, cat_fb = rhs_fb.partition("||")
+            if disp_fb and sref_fb and ccb._has_specific_locus_coord(disp_fb):
+                store.record_external_resolution_feedback(
+                    f"{run_id_prefix}_ext_res:{mid_fb}:{sref_fb}",
+                    [
+                        ExternalResolutionFeedback(
+                            maamar_id=mid_fb,
+                            display_ref_he=disp_fb,
+                            sefaria_ref=sref_fb,
+                            source_provider="sefaria",
+                            category=cat_fb or "rishonim",
+                            accepted=True,
+                            anchor_text=ex_fb,
+                        )
+                    ],
+                )
+                rec_cnt += 1
+        elif kind_fb == "non_citational_prune" and "||" in payload_fb:
+            bad_ref_fb, reason_fb = payload_fb.split("||", 1)
+            if ex_fb and reason_fb in (
+                "entity_or_quantifier_only_allusion",
+                "adaptive_non_citational_phrase",
+            ):
+                store.revoke_non_citational_phrase(
+                    ex_fb,
+                    source_id=mid_fb,
+                    run_id=f"{run_id_prefix}_quote_worthiness_v1",
+                    example=f"{bad_ref_fb} ({reason_fb})",
+                )
+            if bad_ref_fb:
+                w_ent_fb = _gwr_pfb().lookup_sefaria(bad_ref_fb)
+                w_key_fb = w_ent_fb.work_id if w_ent_fb is not None else bad_ref_fb.split(",", 1)[0].strip()
+                store.record_work_unattributed_outcome(
+                    w_key_fb,
+                    accepted=False,
+                    source_id=mid_fb,
+                    run_id=f"{run_id_prefix}_quote_worthiness_v1",
+                    example=ex_fb[:80],
+                )
+                if ex_fb:
+                    store.record_hard_negative_canary(
+                        HardNegativeCanaryRecord(
+                            anchor_text=ex_fb[:120],
+                            bad_sefaria_ref=bad_ref_fb,
+                            maamar_id=mid_fb,
+                            defect_class=reason_fb,
+                            example_context_he=ex_fb[:120],
+                        ),
+                        run_id=f"{run_id_prefix}_quote_worthiness_v1",
+                    )
+            rec_cnt += 1
+        elif kind_fb == "parallel_reject" and payload_fb:
+            store.record_observation(
+                "parallel",
+                "rejected_pairs",
+                make_parallel_pair_key(mid_fb, payload_fb),
+                outcome="reject",
+                source_id=mid_fb,
+                run_id=f"{run_id_prefix}_parallel_subsumption_v1",
+                example=ex_fb,
+            )
+            rec_cnt += 1
+    return rec_cnt

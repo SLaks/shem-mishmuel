@@ -894,6 +894,15 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                     f"Parallel target_work.author_he {_cur_p_auth!r} != WorksRegistry {_p_ent.author_he!r} ({psref})",
                 )
 
+        if psref.startswith("Chidushei Agadot on ") and ('מהר"ל' in p_fn or "מהר״ל" in p_fn):
+            add(
+                psi,
+                pid,
+                "P1",
+                "parallel_author_prose_mismatch",
+                f"Maharsha Chidushei Agadot parallel prose misattributes Maharal: {psref}",
+            )
+
         if _OTZARIA_CHUNK_RE.search(pdisp):
             add(psi, pid, "P0", "raw_otzaria_chunk_ref", f"Raw Otzaria chunk ID in parallel display_ref_he: {pdisp!r}")
 

@@ -1,6 +1,6 @@
 ---
 name: shem-mishmuel-citation-review
-description: Unified frontier-model audit of imported Shem MiShmuel shards for nikud (`source_nikud`) vocalization and grammatical fidelity, citation relevance, primary-source authority precedence, highlighted-span alignment, cross-compartment link non-duplication, parallels/expounders insightfulness, self-refs, rashei tevos, typos, kushyos, bundled-maamar splits, theme memberships, and Yom Tov generalizability using a standardized 0-4 scoring scale and 32-point checklist. Activate whenever reviewing imported works for text, nikud, citation, span, link, theme, or parallel quality.
+description: Unified frontier-model audit of imported Shem MiShmuel shards for nikud (`source_nikud`) vocalization and grammatical fidelity, citation relevance, primary-source authority precedence, highlighted-span alignment, cross-compartment link non-duplication, parallels/expounders insightfulness, self-refs, rashei tevos, typos, kushyos, bundled-maamar splits, theme memberships, and Yom Tov generalizability using a standardized 0-4 scoring scale and 35-point checklist (`A1–D35`). Activate whenever reviewing imported works for text, nikud, citation, span, link, theme, or parallel quality.
 ---
 
 # Shem MiShmuel Unified Text, Nikud, Citation, Link & Parallel Review
@@ -102,7 +102,7 @@ Every reviewer scores each maamar on **Scale A (Citations & Spans)**, **Scale B 
 
 ---
 
-## Step 3 — Complete 32-Point Unified Audit Checklist (`A1–D32`)
+## Step 3 — Complete 35-Point Unified Audit Checklist (`A1–D35`)
 
 ### A. Citation Relevance, Primary-Source Authority & Excerpts (`A1–A9`)
 - **`A1` Irrelevant / Off-Topic Citation**: Source does not actually discuss the claimed topic or argument.
@@ -140,7 +140,7 @@ Every reviewer scores each maamar on **Scale A (Citations & Spans)**, **Scale B 
 - **`C21` Miscalibrated Tier (`iyun` vs `ayen_od`)**: Marginal supplementary note promoted to Tier 1 `iyun`, or deep structural parallel buried in Tier 2 `ayen_od`.
 - **`C22` Citation & Apparatus Clutter vs. Helpfulness Balance**: Excessive low-value linking around trivial phrases versus clean, high-signal scholarly apparatus.
 
-### D. Nikud (`source_nikud`), Bundled Splits, Themes, Textual Apparatus & Cross-Link Integrity (`D23–D32`)
+### D. Nikud (`source_nikud`), Bundled Splits, Themes, Textual Apparatus & Cross-Link Integrity (`D23–D35`)
 - **`D23` Homograph & Part-of-Speech Nikud Error**: Vocalizing a consonantal string as the wrong word or POS in context (`בַּחֲזָקָה` legal presumption vs. adverbial `בְּחָזְקָה` "forcefully"; `כִּי בְּרֹעָה הוּא` vs. `בְּרָעָה הוּא`; `וְהָרַע לַעֲשׂוֹת` "and the evil" vs. *hifil* verb `וְהֵרַע לַעֲשׂוֹת`; `אַחֵר שֶׁ-`/`אַחֵר הַ-` "another" vs. preposition `אַחַר`; `בּוֹ קְדוֹשָׁה` fem. adj. vs. noun `קְדוּשָּׁה`; `בִּיוֵן` vs. `בְּיָוָן`; `מִתְאַוֶּה זוֹ` vs. `מִתַּאֲוָה זוֹ`; `שְׁמָהּ` vs. `שָׁמָּה`; `עֲבֵרָה` vs. `עֶבְרָה`; `פֵּירוֹת` vs. `פָּרוֹת`; `פְּרִי הֶחָג` vs. `פָּרֵי הֶחָג`; `הַמָּן` vs. `הָמָן`; `שֶׁעָשׂוּ` vs. `שֶׁעֵשָׂו`; `הָעֵדֶר` vs. `הֶעְדֵּר`; `לְגַלּוֹת` vs. `לְגָלוּת`).
 - **`D24` Binyan, Voice, Valency, Quadriliteral/*Hufal* & Abstract `-וּת`/`-וֹת`/`-ֻיּוֹת` Nikud Error**:
   - Passive *nifal* governing transitive `אֶת` + direct object instead of active *qal*/*piel*/*hifil* (`בע"כ יִסָּתְמוּ אֶת פִּיהֶם` -> `יִסְתְּמוּ אֶת`; `בָּזֶה יִגָּמֵר אֶת תְּעוּדָתוֹ` -> `יִגְמֹר אֶת`; `לְהִדָּחוֹת` -> `לְהַדְחוֹת`; `יִחְיֶ' אוֹתוֹ` -> `יְחַיֶּ' אוֹתוֹ`).
@@ -158,11 +158,11 @@ Every reviewer scores each maamar on **Scale A (Citations & Spans)**, **Scale B 
 - **`D28` Consonant-Lock Integrity vs. Print-Variant `צ״ל` Routing (`ם`/`ס`, `ד`/`ר`, `ו`/`י`, `ב`/`כ`, `ה`/`ח`)**: `strip_diacritics(source_nikud)` must equal `strip_diacritics(source_raw)` 100% of the time; genuine Piotrków consonantal print slips (such as final-mem vs. samech `וּבְסִים` -> `צ״ל וּבָסִיס`, `להכנים` -> `צ״ל להכניס`, `המפורשים` -> `צ״ל המפרשים`, `אפו'` -> `צ״ל אפי'`) must keep original consonants in `source_nikud` and be annotated diplomatically in `segments[].typos[]` (`⟦T1:...⟧` `צ״ל`), while false-positive `typos[]` flagging valid Rabbinic/Aramaic/Piotrków orthography must be rejected.
 - **`D29` `self_refs` Target Accuracy & Chronological Plausibility**: `self_refs` pointing back to their own segment (self-loop), targeting a non-existent segment/maamar, resolving `אשתקד`/`לעיל`/`במק״א` to a chronologically impossible *later* year or unrelated topic, or duplicating a `citations[]`/`parallels[]` entry.
 - **`D30` `rashei_tevos` Offset & Contextual Expansion Accuracy**: Offset-shifted `rashei_tevos`, implausible initials/gematria (`is_plausible_rt_expansion`), or wrong contextual expansion among ambiguous acronyms (`ב״ד`, `יו״ט`, `ר״ה`, `ג״ע`, `מ״מ`, `שמ״ע`, `רמ״א`, `ע״ז`, `אר״י`).
-- **`D31` Bundled Separate-Maamar Splits, `theme_memberships`, `mavo`, `kushyos` & `occasion`**:
-  - **Bundled / Unsplit Separate Maamar (`P0`)**: A mid-shard segment (`seg_index >= 2`, not a short concluding `chasima`) that actually begins an independent new *maamar* (e.g., opening with `עוד יש לומר בענין...`, `עוד י״ל בענין...`, `מאמר ב'`, a fresh independent pasuk/Midrash *kushya* after a completed *chasima*, or later segments referring back to earlier segments of the same shard as `"כנ״ל במאמר הקדום"`).
-  - **`theme_memberships` Accuracy & Recurring Theme Discovery (`P1`/`P2`)**: Verify that every listed entry in `- **Themes**:` genuinely matches the maamar's *yesod* (`P1` if off-topic/mismatched), and flag (`P2`) when a maamar develops a major recurring *Shem MiShmuel* theme constellation (e.g., *Chillul Hashem & Tza'ar HaShechinah*, *Kabalat Ol Malchut Shamayim*, *Teshuvah MeAhavah*, *Shabbat & Moed*, *Achdut Yisrael*, *Bitachon vs. Hishtadlut*) that is missing from `theme_memberships`.
-  - `mavo.opening_anchor` wrong or mis-vocalized, `mavo.kushyos[].resolved_in_segs` out of sync with `segments[].resolves_kushya_ids`, inaccurate `occasion` tags, or misleading `correspondences` / `composite_threads`.
+- **`D31` `mavo`, `kushyos`, `occasion` & Apparatus Thread Alignment**: `mavo.opening_anchor` wrong or mis-vocalized, `mavo.kushyos[].resolved_in_segs` out of sync with `segments[].resolves_kushya_ids`, inaccurate `occasion` tags, or misleading `correspondences` / `composite_threads`.
 - **`D32` Source URL, Provider & Availability Parity**: `source_provider` contradicting `source_url` domain, malformed Sefaria URLs, or `source_text_available=true` with empty/placeholder `canonical_excerpt_he`.
+- **`D33` Bundled / Unsplit Separate Maamar (`P0`)**: A mid-shard segment (`seg_index >= 2`, not a short concluding `chasima`) that begins an independent new *maamar* (opening with `עוד יש לומר בענין...`, `עוד י״ל בענין...`, `מאמר ב'`, a fresh independent pasuk/Midrash *kushya* after a completed *chasima*, or later segments referring back to earlier segments of the same shard as `"כנ״ל במאמר הקדום"`).
+- **`D34` `theme_memberships` Accuracy & Recurring Theme Discovery (`P1`/`P2`)**: Verify that every listed entry in `- **Themes**:` genuinely matches the maamar's *yesod* (`P1` if off-topic/mismatched), and flag (`P2`) when a maamar develops a major recurring *Shem MiShmuel* theme constellation missing from `theme_memberships`.
+- **`D35` Undischarged Explicit Verse/Source Cues & Parallel Author-Prose Parity (`P1`)**: Explicit verse/source cues (`המד״א`, `הד״א`, `כמ״ש`, `בש״ע`, `ברמב״ן`, including 1-letter memory variants or *geresh*-truncated quotes) left unlinked, or parallel `footnote_he` / `guiding_question_he` prose misattributing a homonymous work's author (e.g., crediting Maharal on a Maharsha *Chidushei Agadot* parallel).
 
 ---
 
@@ -192,14 +192,14 @@ Packet markup legend (projected onto consonant-locked `source_nikud`):
 - `«...»` = `quote_spans` highlighted inside `canonical_excerpt_he`
 - `⟪...⟫` = `diyuk_span` highlighted inside `canonical_excerpt_he`
 
-Score EVERY maamar in your packet(s) on a 0-4 scale across all 8 dimensions (`A1..A4`, `B1..B2` or `N/A`, `D1..D2`), assign Health Band (`3.6-4.0` Publication-Grade | `3.0-3.5` Solid | `2.3-2.9` Targeted Remediation | `<2.3` Systemic Defect) and Severity (`P0` | `P1` | `P2` | `P3`), applying the complete 32-point checklist (`A1-D32`).
+Score EVERY maamar in your packet(s) on a 0-4 scale across all 8 dimensions (`A1..A4`, `B1..B2` or `N/A`, `D1..D2`), assign Health Band (`3.6-4.0` Publication-Grade | `3.0-3.5` Solid | `2.3-2.9` Targeted Remediation | `<2.3` Systemic Defect) and Severity (`P0` | `P1` | `P2` | `P3`), applying the complete 35-point checklist (`A1-D35`).
 
 Ignore non-defects: consonant-locked Piotrkow plene/defective spellings (never ask `source_nikud` to add/remove letters; route genuine print typos like `ובסים` to `D28` `typos[]` `צ"ל`), standard acronyms (`ע"י`, `בחי'`, `הי'`), parenthetical daf locators (`(יח:)`), and purely stylistic kamatz-katan (`חָכְמָה`/`חׇכְמָה`) or optional ktiv-malei dagesh variants.
 
 Return strictly these 5 concise Markdown sections:
 1. **Per-Maamar Scorecard**: `maamar_id | A1 | A2 | A3 | A4 | B1 | B2 | D1 | D2 | Avg | Band | P0/P1/P2/P3`
 2. **Verified Nikud & Print-Typo Defects (`D23-D28`)**: `maamar_id | seg | sev | checklist | current_pointed_with_context | corrected_pointed_or_tzal | defect_and_generalizable_rule`
-3. **Verified Structure, Theme, Citation, Span, Link & Apparatus Defects (`A1-B16`, `D29-D32`)**: `maamar_id | seg | target_id | sev | checklist | exact_text_or_span | defect | suggested_fix`
+3. **Verified Structure, Theme, Citation, Span, Link & Apparatus Defects (`A1-B16`, `D29-D35`)**: `maamar_id | seg | target_id | sev | checklist | exact_text_or_span | defect | suggested_fix`
 4. **Parallels & Expounders Audit (`C17-C22`)**: `maamar_id | id | kind (parallel/expounder) | tier | B1 | B2 | verdict (Keep/Demote/Rewrite/Replace/Remove) | new_angle_or_flaw`
 5. **Top Systemic & Generalizable Pipeline Patterns**: 3-5 crisp bullets explaining how to fix the root causes generically across all 68 sections (including all Yomim Tovim) using SSOT rules and `AdaptiveLearningStore` without one-off shard hacks.
 ```

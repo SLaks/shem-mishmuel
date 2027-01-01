@@ -116,6 +116,14 @@ def count_predicative_quote_memory_stems(
     preloaded_non_cit_stems: frozenset[str] | None = None,
 ) -> int:
     """Count distinct non-entity, non-quantifier predicative content stems in `text`."""
+    # Strip leading authorial lomdic/attribution introducers (`לי, ונראה דהנה אמרו ז"ל ש...`)
+    norm_t = text.replace("״", '"').replace("׳", "'")
+    m_intro = re.search(r'(?:אמרו\s+ז"ל|ארז"ל|אמרז"ל|אחז"ל)\s+', norm_t)
+    if m_intro is not None and m_intro.start() <= 32:
+        tail_t = norm_t[m_intro.end() :].lstrip()
+        if len(tail_t) >= 3 and tail_t[0] in ("ש", "ד"):
+            tail_t = tail_t[1:]
+        text = tail_t
     hon = _load_honorific_abbr_set(learning_path)
     non_cit = (
         _load_non_citational_quote_memory_stems(learning_path)

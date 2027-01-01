@@ -554,6 +554,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         trigger_stems_he=("גאולה", "נפש", "גלות", "מצרים", "פרט", "כלל"),
         min_stem_matches=4,
         preferred_sections=("vayechi", "vayigash", "chanukah", "miketz"),
+        required_any_tokens=("קרבה אל נפשי", "נפשי גאלה", "גאולת הנפש"),
         also_in_anthology=("דגל מחנה אפרים פרשת ויחי", "בעל שם טוב על התורה ויחי"),
     ),
     # Avnei Nezer / Eglei Tal Halachic-Aggadic Father-to-Son Bridges (fixing the 0.6% stream bottleneck!)
@@ -720,6 +721,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         one_line_note_he="ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
         trigger_stems_he=("עיגול", "יושר", "מחול", "צדיקים", "אמצעי", "היקף"),
         min_stem_matches=2,
+        required_any_tokens=("עיגול", "עיגולים", "מחול לצדיקים"),
     ),
 )
 

@@ -345,9 +345,11 @@ def repair_contextual_morph_nikud_token(
             hit_ns = strip_proclitic_prefix(cur_cons, nisba_stems, allow_leading_he_drop=False)
             is_elokei_construct = (
                 hit_ns is not None
-                and hit_ns[1] in ("אלקי", "אלהי")
                 and not cur_ended_clause
-                and next_cons in _ELOKEI_GENITIVE_COMPLEMENTS_HE
+                and (
+                    (hit_ns[1] in ("אלקי", "אלהי") and next_cons in _ELOKEI_GENITIVE_COMPLEMENTS_HE)
+                    or (hit_ns[1] == "יחידי" and next_cons in ("סגולה", "סגלה"))
+                )
             )
             if (
                 hit_ns is not None
@@ -427,6 +429,41 @@ def repair_contextual_morph_nikud_token(
                     fixed_el,
                     tag_n3b,
                     f"Construct divine title pointed with chirik -ִי instead of tsere -ֵי before {next_cons}: {raw_tok}",
+                )
+
+    # Law N3c: Construct-plural `בְּנֵי אָדָם` / `יְחִידֵי סְגוּלָּה` mispointed with singular chirik `-ִי`
+    if not cur_ended_clause and cur_clean_key.endswith(_CHIRIK_YOD_SUFFIX):
+        hit_cpl = strip_proclitic_prefix(cur_cons, ("בני", "יחידי"), allow_leading_he_drop=False)
+        tag_n3c = "colloc_construct_plural_tsere_over_chirik"
+        if (
+            hit_cpl is not None
+            and is_valid_proclitic_prefix(hit_cpl[0])
+            and f"{tag_n3c}:{cur_cons}" not in suppressed
+            and (
+                (
+                    hit_cpl[1] == "בני"
+                    and next_cons in ("אדם", "ישראל", "יעקב", "מעלה", "עליה", "עלייה", "מלכים", "נביאים", "תורה")
+                )
+                or (hit_cpl[1] == "יחידי" and next_cons in ("סגולה", "סגלה"))
+            )
+        ):
+            if hit_cpl[1] == "בני":
+                m_bni = re.search(r"ב[֑-ׇ]*נ[֑-ׇ]*י$", body)
+                if m_bni is not None:
+                    pref_pt = body[: m_bni.start()]
+                    has_bet_dagesh = "ּ" in body[m_bni.start() : m_bni.start() + 3] or not hit_cpl[0]
+                    bet_pt = "בְּ" if has_bet_dagesh else "בְ"
+                    body_cpl = f"{pref_pt}{bet_pt}נֵי"
+                else:
+                    body_cpl = f"{body[:-2]}ֵי"
+            else:
+                body_cpl = f"{body[:-2]}ֵי"
+            fixed_cpl = f"{lead}{body_cpl}{trail}"
+            if strip_diacritics(fixed_cpl) == raw_cons_full:
+                return (
+                    fixed_cpl,
+                    tag_n3c,
+                    f"Construct plural pointed with singular chirik -ִי instead of tsere -ֵי before {next_cons}: {raw_tok}",
                 )
 
     # Law N5: Strong-root Huf'al participle mispointed with cholem `מוֹCְCֶה` instead of `מוּCְCֶה` (`וּמוֹבְנֶה -> וּמוּבְנֶה`)

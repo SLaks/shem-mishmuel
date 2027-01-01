@@ -1374,13 +1374,21 @@ def generalize_and_reslug_themes_corpus(
             or (was_generalized and ex_share >= demote_ex_scope_floor)
         )
 
-        if AUTO_THEME_SLUG_RE.match(old_tid) or _has_skeletal_translit_token(old_tid):
-            new_tid = generate_semantic_theme_slug(
-                title_he,
-                syn_he,
-                used_slugs=used_slugs,
-                corpus_stem_idf=corpus_idf,
-            )
+        if (
+            AUTO_THEME_SLUG_RE.match(old_tid)
+            or _has_skeletal_translit_token(old_tid)
+            or old_tid.endswith("-tanna-debei")
+        ):
+            if old_tid.endswith("-tanna-debei") and old_tid[: -len("-tanna-debei")] not in used_slugs:
+                new_tid = old_tid[: -len("-tanna-debei")]
+                used_slugs.add(new_tid)
+            else:
+                new_tid = generate_semantic_theme_slug(
+                    title_he,
+                    syn_he,
+                    used_slugs=used_slugs,
+                    corpus_stem_idf=corpus_idf,
+                )
             slug_map[old_tid] = new_tid
             for k_prev, v_prev in list(slug_map.items()):
                 if v_prev == old_tid:

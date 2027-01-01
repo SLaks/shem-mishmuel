@@ -156,7 +156,10 @@ def make_witness_upgrade_key(old_ref: str, new_ref: str) -> str:
 
 def make_parallel_pair_key(maamar_id: str, sefaria_ref: str) -> str:
     """Canonical key for `parallel.rejected_pairs` (`<full_maamar_id>|<sefaria_ref>`)."""
-    return f"{str(maamar_id or '').strip()}|{str(sefaria_ref or '').strip()}"
+    ref_clean = str(sefaria_ref or "").strip()
+    if "||" in ref_clean:
+        ref_clean = ref_clean.split("||", 1)[1].strip()
+    return f"{str(maamar_id or '').strip()}|{ref_clean}"
 
 
 def make_vague_cue_target_key(cue: str, sefaria_ref: str) -> str:
@@ -1234,6 +1237,22 @@ class AdaptiveLearningStore:
         trimmed_examples = 0
         prot_map = protected_keys_by_bucket or {}
         preserve_observing_pipelines = {"detector_recall", "citation_actions", "obligation_ledger"}
+        # Normalize legacy `<mid>|<seg>||<sref>` keys in `parallel.rejected_pairs` to `<mid>|<sref>`
+        par_rej = (self.doc.get("pipelines") or {}).get("parallel", {}).get("rejected_pairs")
+        if isinstance(par_rej, dict):
+            for raw_k in list(par_rej.keys()):
+                if "||" in raw_k and "|" in raw_k:
+                    mid_part, rhs_part = raw_k.split("|", 1)
+                    norm_k = make_parallel_pair_key(mid_part, rhs_part)
+                    old_ent = par_rej.pop(raw_k)
+                    if norm_k != raw_k and isinstance(old_ent, dict):
+                        if norm_k in par_rej and isinstance(par_rej[norm_k], dict):
+                            dst = par_rej[norm_k]
+                            dst["accepts"] = int(dst.get("accepts", 0) or 0) + int(old_ent.get("accepts", 0) or 0)
+                            dst["rejects"] = int(dst.get("rejects", 0) or 0) + int(old_ent.get("rejects", 0) or 0)
+                            dst["sources"] = sorted(set(dst.get("sources") or []) | set(old_ent.get("sources") or []))
+                        else:
+                            par_rej[norm_k] = old_ent
         for pname, lists in PIPELINE_POLICIES.items():
             pnode = self.doc.get("pipelines", {}).get(pname, {})
             if not isinstance(pnode, dict):

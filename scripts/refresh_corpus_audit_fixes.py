@@ -514,7 +514,6 @@ def _run_refresh(
             for sr_mid in sr_changed_mids:
                 _sync_sr_ed(loaded_by_mid[sr_mid], create_if_missing=False)
         import source_license_resolver as _slr_init
-        from smlib.adaptive_learning import make_parallel_pair_key
         from smlib.print_parity_apparatus import load_merged_curated_musagim_entries
 
         import rashei_tevos_resolver as _rtr_shared
@@ -575,99 +574,12 @@ def _run_refresh(
     # Persist verified rescue & subsumption feedback into AdaptiveLearningStore when not dry_run
     if not dry_run:
         if refresh_fb_events:
+            from shard_finalizer import persist_shard_feedback_events as _persist_sfe
 
-            def _record_refresh_fb(store_fb: AdaptiveLearningStore) -> int:
-                rec_cnt = 0
-                for kind_fb, mid_fb, payload_fb, ex_fb in refresh_fb_events:
-                    if kind_fb == "witness_upgrade" and "=>" in payload_fb:
-                        o_r, n_r = payload_fb.split("=>", 1)
-                        store_fb.record_witness_upgrade(
-                            o_r,
-                            n_r,
-                            anchor_text=ex_fb,
-                            source_id=mid_fb,
-                            run_id="refresh_primary_honesty_v1",
-                        )
-                        if ex_fb:
-                            store_fb.record_paraphrase_redirect(
-                                ex_fb,
-                                n_r,
-                                source_id=mid_fb,
-                                run_id="refresh_primary_honesty_v1",
-                            )
-                        rec_cnt += 1
-                    elif kind_fb == "external_resolution" and "=>" in payload_fb:
-                        from smlib.schemas import ExternalResolutionFeedback
-
-                        disp_fb, rhs_fb = payload_fb.split("=>", 1)
-                        sref_fb, _, cat_fb = rhs_fb.partition("||")
-                        if disp_fb and sref_fb and ccb._has_specific_locus_coord(disp_fb):
-                            store_fb.record_external_resolution_feedback(
-                                f"refresh_ext_res:{mid_fb}:{sref_fb}",
-                                [
-                                    ExternalResolutionFeedback(
-                                        maamar_id=mid_fb,
-                                        display_ref_he=disp_fb,
-                                        sefaria_ref=sref_fb,
-                                        source_provider="sefaria",
-                                        category=cat_fb or "rishonim",
-                                        accepted=True,
-                                        anchor_text=ex_fb,
-                                    )
-                                ],
-                            )
-                            rec_cnt += 1
-                    elif kind_fb == "non_citational_prune" and "||" in payload_fb:
-                        from smlib.schemas import HardNegativeCanaryRecord
-                        from smlib.works_registry import get_works_registry as _gwr_fb
-
-                        bad_ref_fb, reason_fb = payload_fb.split("||", 1)
-                        if ex_fb and reason_fb in (
-                            "entity_or_quantifier_only_allusion",
-                            "adaptive_non_citational_phrase",
-                        ):
-                            store_fb.revoke_non_citational_phrase(
-                                ex_fb,
-                                source_id=mid_fb,
-                                run_id="refresh_quote_worthiness_v1",
-                                example=f"{bad_ref_fb} ({reason_fb})",
-                            )
-                        if bad_ref_fb:
-                            w_ent_fb = _gwr_fb().lookup_sefaria(bad_ref_fb)
-                            w_key_fb = w_ent_fb.work_id if w_ent_fb is not None else bad_ref_fb.split(",", 1)[0].strip()
-                            store_fb.record_work_unattributed_outcome(
-                                w_key_fb,
-                                accepted=False,
-                                source_id=mid_fb,
-                                run_id="refresh_quote_worthiness_v1",
-                                example=ex_fb[:80],
-                            )
-                            if ex_fb:
-                                store_fb.record_hard_negative_canary(
-                                    HardNegativeCanaryRecord(
-                                        anchor_text=ex_fb[:120],
-                                        bad_sefaria_ref=bad_ref_fb,
-                                        maamar_id=mid_fb,
-                                        defect_class=reason_fb,
-                                        example_context_he=ex_fb[:120],
-                                    ),
-                                    run_id="refresh_quote_worthiness_v1",
-                                )
-                        rec_cnt += 1
-                    elif kind_fb == "parallel_reject" and payload_fb:
-                        store_fb.record_observation(
-                            "parallel",
-                            "rejected_pairs",
-                            make_parallel_pair_key(mid_fb, payload_fb),
-                            outcome="reject",
-                            source_id=mid_fb,
-                            run_id="refresh_parallel_subsumption_v1",
-                            example=ex_fb,
-                        )
-                        rec_cnt += 1
-                return rec_cnt
-
-            AdaptiveLearningStore.locked_update(learning_path, _record_refresh_fb)
+            AdaptiveLearningStore.locked_update(
+                learning_path,
+                lambda st_fb: _persist_sfe(st_fb, refresh_fb_events, run_id_prefix="refresh"),
+            )
         all_shard_docs: dict[str, dict[str, Any]] = {str(d.get("maamar_id") or sp.stem): d for sp, d in loaded}
         for sp in sorted(MAAMARIM_DIR.glob("*/*.json")):
             if sp.stem not in all_shard_docs:
