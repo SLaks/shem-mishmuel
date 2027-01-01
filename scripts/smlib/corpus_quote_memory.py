@@ -15,6 +15,7 @@ import argparse
 from collections import defaultdict
 from collections.abc import Mapping
 from datetime import datetime, timezone
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -37,6 +38,7 @@ if __package__ in (None, ""):
         matches_with_proclitics,
         norm_search_text,
         skeleton_word_clean,
+        strip_proclitic_prefix,
         strip_proclitics,
     )
     from smlib.hebrew_text import trim_word_boundary
@@ -56,6 +58,7 @@ else:
         matches_with_proclitics,
         norm_search_text,
         skeleton_word_clean,
+        strip_proclitic_prefix,
         strip_proclitics,
     )
     from .hebrew_text import trim_word_boundary
@@ -109,6 +112,23 @@ def _load_non_citational_quote_memory_stems(learning_path: Path | None = None) -
     return frozenset(stems)
 
 
+@lru_cache(maxsize=8)
+def _cached_raw_non_citational_stems(resolved_lp: str, mtime_ns: int) -> frozenset[str]:
+    del mtime_ns
+    if __package__ in (None, ""):
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
+    lp_arg = Path(resolved_lp) if resolved_lp else None
+    return frozenset(_lep_cqm("quote_memory_non_citational_stems_he", learning_path=lp_arg))
+
+
+def _load_raw_non_citational_quote_memory_stems(learning_path: Path | None = None) -> frozenset[str]:
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    mtime_ns = int(eff_lp.stat().st_mtime_ns) if eff_lp.exists() else 0
+    return _cached_raw_non_citational_stems(str(eff_lp) if learning_path is not None else "", mtime_ns)
+
+
 def count_predicative_quote_memory_stems(
     text: str,
     *,
@@ -130,17 +150,24 @@ def count_predicative_quote_memory_stems(
         if preloaded_non_cit_stems is None
         else preloaded_non_cit_stems
     )
-    if __package__ in (None, ""):
-        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
-    else:
-        from .adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
-    raw_non_cit = _lep_cqm("quote_memory_non_citational_stems_he", learning_path=learning_path)
+    raw_non_cit = _load_raw_non_citational_quote_memory_stems(learning_path)
     pred_stems: set[str] = set()
     for _cs, _ce, raw_w, st in _tokenize_with_spans(text, honorific_set=hon):
         if not st or st in non_cit:
             continue
         w_norm_cqm = norm_search_text(raw_w)
-        if w_norm_cqm and (w_norm_cqm in raw_non_cit or matches_with_proclitics(w_norm_cqm, raw_non_cit)):
+        if w_norm_cqm and (
+            w_norm_cqm in raw_non_cit
+            or w_norm_cqm in STOPWORDS_HE
+            or matches_with_proclitics(w_norm_cqm, raw_non_cit)
+            or matches_with_proclitics(w_norm_cqm, STOPWORDS_HE)
+            or strip_proclitic_prefix(
+                w_norm_cqm,
+                ("זה", "זאת", "זו", "כן", "כך", "שם", "כל", "עד", "על", "אל", "מן", "כי", "אם", "או", "גם", "רק", "אך"),
+                allow_leading_he_drop=False,
+            )
+            is not None
+        ):
             continue
         core_s = _core_stem_for_tok(raw_w, hon)
         if core_s and core_s in non_cit:

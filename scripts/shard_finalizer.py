@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, MutableMapping, Sequence
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from typing import Any, TypedDict
@@ -42,7 +43,7 @@ from smlib.citation_scorer import (
     score_maamar_citations,
 )
 from smlib.editorial_sync import sync_shard_editorial
-from smlib.hebrew_text import strip_raw_chunk_suffix
+from smlib.hebrew_text import strip_diacritics, strip_raw_chunk_suffix
 from smlib.hybrid_witness import slice_quote_affine_smith_waterman
 from smlib.io import serialize_json_bytes
 from smlib.paths import LOCAL_DB_DIR
@@ -339,6 +340,36 @@ def heal_occasion_year_label(doc: dict[str, Any]) -> bool:
                 occ["label_he"] = _re_occ.sub(_re_occ.escape(cand_bad), rep_yr, lbl)
                 return True
     return False
+
+
+_PRINTER_COLOPHON_RE = re.compile(r"(?:מסודר\s+בדפוסו\s+של|בדפוסו?\s+של\s+ר['׳\"״]?|פאלמאן.*פיעטרקוב|פיעטרקוב.*בדפוס)")
+
+
+def strip_printer_colophon_segments(doc: dict[str, Any]) -> bool:
+    """Strip trailing Piotrkow printer-imprint colophon lines accidentally segmented as `chasima`."""
+    segs = doc.get("segments")
+    if not isinstance(segs, list) or len(segs) < 2:
+        return False
+    last_seg = segs[-1]
+    if not isinstance(last_seg, Mapping):
+        return False
+    raw_last = strip_diacritics(str(last_seg.get("source_raw") or "")).strip()
+    if len(raw_last) > 160 or not _PRINTER_COLOPHON_RE.search(raw_last):
+        return False
+    last_si = int(last_seg.get("seg_index") or 0)
+    has_links = any(
+        int(item.get("seg_index") or 0) == last_si
+        for coll in ("citations", "parallels", "self_refs")
+        for item in (doc.get(coll) or ())
+        if isinstance(item, Mapping)
+    )
+    if has_links:
+        return False
+    segs.pop()
+    for mk in (doc.get("mavo") or {}).get("kushyos") or ():
+        if isinstance(mk, dict) and isinstance(mk.get("resolved_in_segs"), list):
+            mk["resolved_in_segs"] = [s for s in mk["resolved_in_segs"] if int(s) != last_si]
+    return True
 
 
 def complete_short_canonical_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> int:
@@ -769,8 +800,8 @@ def finalize_shard(
         ):
             ch_ov_nk = True
 
-    # 1. Complete short canonical excerpts BEFORE chain processing / primary-source honesty so word-overlap sees full witness text
-    n_short_ex_pre = complete_short_canonical_excerpts(doc, sqlite_cur)
+    ch_colophon = strip_printer_colophon_segments(doc)
+    n_short_ex_pre = 0
     pre_refs_by_cid = {
         str(c.get("citation_id") or ""): (
             str(c.get("sefaria_ref") or ""),
@@ -877,6 +908,7 @@ def finalize_shard(
         or ch_rt_sf
         or ch_ov_nk
         or ch_par_hyg
+        or ch_colophon
         or bool(n_short_ex_pre or n_short_ex_post or n_ang_san)
     )
     ch_cw = scrub_collective_witness_chunks(doc)
@@ -905,6 +937,10 @@ def finalize_shard(
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
         ch.annotate_shard_citations(doc, learning_path=learning_path)
+    if has_cits and ccb.sync_shard_citation_invariants(doc, audits_by_id):
+        ch_down = True
+        if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
+            ch_ed = True
 
     is_moed_sec = is_moed_section(str(doc.get("section_id") or ""))
     ch_bp = annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec)

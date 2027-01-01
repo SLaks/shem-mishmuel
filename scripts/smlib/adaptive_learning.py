@@ -262,6 +262,34 @@ def check_channel_precision_red_flags(
                         f"channel_precision_collapse:{pipe_name}/{chan_name} "
                         f"({acc}/{tot} = {prec:.1%} < {min_precision:.0%})"
                     )
+    pipes = store.doc.get("pipelines") or {}
+    if isinstance(pipes, dict):
+        for pipe_name, lists in sorted(pipes.items()):
+            if not isinstance(lists, dict):
+                continue
+            for list_name, bucket in sorted(lists.items()):
+                if not isinstance(bucket, dict):
+                    continue
+                active_acc = 0
+                active_tot = 0
+                eff_num = 0.0
+                for ent in bucket.values():
+                    if not isinstance(ent, dict) or ent.get("status") not in ("promoted", "pinned"):
+                        continue
+                    e_tot = int(ent.get("accepts", 0) or 0) + int(ent.get("rejects", 0) or 0)
+                    if e_tot <= 0:
+                        continue
+                    rate = entry_effective_rate(pipe_name, list_name, ent)
+                    eff_num += rate * e_tot
+                    active_acc += int(round(rate * e_tot))
+                    active_tot += e_tot
+                if active_tot >= min_total:
+                    eff_prec = eff_num / active_tot
+                    if eff_prec < min_precision:
+                        alerts.append(
+                            f"bucket_precision_collapse:{pipe_name}/{list_name} "
+                            f"({active_acc}/{active_tot} = {eff_prec:.1%} < {min_precision:.0%})"
+                        )
     return alerts
 
 
@@ -1336,10 +1364,16 @@ class AdaptiveLearningStore:
             list_stats: dict[str, Any] = {}
             for lname in lists:
                 bucket = self.doc["pipelines"][pname][lname]
-                counts = {"promoted": 0, "pinned": 0, "revoked": 0, "observing": 0}
+                counts: dict[str, Any] = {"promoted": 0, "pinned": 0, "revoked": 0, "observing": 0}
+                eff_rates: list[float] = []
                 for ent in bucket.values():
                     st = ent.get("status", "observing") if isinstance(ent, dict) else "observing"
-                    counts[st] = counts.get(st, 0) + 1
+                    counts[st] = int(counts.get(st, 0)) + 1
+                    if isinstance(ent, dict) and st in ("promoted", "pinned"):
+                        if (int(ent.get("accepts", 0) or 0) + int(ent.get("rejects", 0) or 0)) > 0:
+                            eff_rates.append(entry_effective_rate(pname, lname, ent))
+                if eff_rates:
+                    counts["mean_effective_rate"] = round(sum(eff_rates) / len(eff_rates), 4)
                 list_stats[lname] = counts
             pipelines_summary[pname] = {
                 "applied_runs": list(self.doc.get("applied_runs", {}).get(pname, [])),

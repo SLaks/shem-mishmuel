@@ -37,6 +37,7 @@ from smlib.hebrew_norm import (
     expand_proclitic_stem_map,
     expand_search_abbreviations,
     matches_with_proclitics,
+    norm_quotes,
     parse_canonical_hebrew_gematria,
     strip_proclitic_prefix,
 )
@@ -1566,6 +1567,15 @@ def resolve_gershayim_token(
         right_ctx = raw[end : min(len(raw), end + 24)].lstrip()
         if "תיקן" in left_ctx or re.match(r"^(?:נצוצין|ניצוצין|בר(?:\s|$|[,.]))", right_ctx):
             return "מאתיים ושניים", None, "deterministic_context"
+
+    if not norm_tok.endswith('שס"ה'):
+        sh_hit = strip_proclitic_prefix(norm_tok, ('ס"ה',), allow_leading_he_drop=False)
+        if sh_hit is not None:
+            pf_sh = sh_hit[0]
+            win_sh = norm_quotes(raw[max(0, start - 36) : min(len(raw), end + 36)])
+            if re.search(r'(?:גמטריא|גימטריא|מספר|מספרו|במספר|היכל|אדנות|א"ד|מנין)', win_sh):
+                return f'{pf_sh}ששים וחמשה (ס"ה)', None, "deterministic_context"
+            return f"{pf_sh}סך הכל", None, "deterministic_context"
 
     if norm_tok in ('ר"ח', 'ור"ח'):
         conj_rch = "ו" if norm_tok.startswith("ו") else ""

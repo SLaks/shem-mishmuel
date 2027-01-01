@@ -1125,7 +1125,22 @@ def find_quoted_spans(
             anchor_char_start=anchor_start,
             left_edge_particles=left_edge_particles,
         )
-        if cand_s < 0 or cand_e <= cand_s:
+        _cand_plain_hon = " ".join(
+            strip_diacritics(excerpt[max(0, cand_s) : max(0, cand_e)]).strip(" ,.;:?!()[]\"'״׳–—-").split()
+        )
+        if (
+            cand_s < 0
+            or cand_e <= cand_s
+            or _cand_plain_hon
+            in (
+                "הקדוש ברוך הוא",
+                "משה רבינו",
+                "משה רבינו עליו השלום",
+                "אמר הקדוש ברוך הוא",
+                "אמר לו הקדוש ברוך הוא",
+                "דוד המלך עליו השלום",
+            )
+        ):
             for k in range(hit["ex_first"], hit["ex_last"] + 1):
                 used_ex[k] = True
             polarity_retries += 1
@@ -1138,6 +1153,51 @@ def find_quoted_spans(
         rem_an = sum(1 for k, tok in enumerate(an_toks) if not used_an[k] and not tok.is_stop)
         if rem_an < 2:
             break
+
+    if not raw_spans and is_direct:
+        # 2-lemma compressed direct quote (`האספו הטהרו` -> two non-adjacent Midrashic lemmas in same excerpt)
+        non_stop_an_idx = [i_a for i_a, t_a in enumerate(an_toks) if not t_a.is_stop and len(t_a.letters) >= 4]
+        if 2 <= len(an_toks) <= 3 and len(non_stop_an_idx) >= 2:
+            paired_hits: list[dict[str, Any]] = []
+            min_ex_idx = 0
+            for i_a in non_stop_an_idx[:2]:
+                best_j = -1
+                best_sim = 2.0
+                for j_e in range(min_ex_idx, len(ex_toks)):
+                    if used_ex[j_e] or ex_toks[j_e].in_paren or ex_toks[j_e].is_stop:
+                        continue
+                    sim_val, is_strong_m = sim_matrix[i_a][j_e]
+                    if is_strong_m and sim_val > best_sim:
+                        cs_l, ce_l = _extend_span_for_leading_edge_particle(
+                            excerpt,
+                            ex_toks[j_e].start,
+                            ex_toks[j_e].end,
+                            anchor_text,
+                            seg_raw=seg_raw,
+                            anchor_char_start=anchor_start,
+                            left_edge_particles=left_edge_particles,
+                        )
+                        if cs_l >= 0 and ce_l > cs_l:
+                            best_sim = sim_val
+                            best_j = j_e
+                            break
+                if best_j >= 0:
+                    paired_hits.append(
+                        {
+                            "an_first": i_a,
+                            "an_last": i_a,
+                            "ex_first": best_j,
+                            "ex_last": best_j,
+                            "matched_words": 1,
+                            "strong_matches": 1,
+                            "span_words": 1,
+                            "score": best_sim,
+                            "density": 1.0,
+                        }
+                    )
+                    min_ex_idx = best_j + 1
+            if len(paired_hits) >= 2:
+                raw_spans.extend(paired_hits)
 
     if not raw_spans:
         return []

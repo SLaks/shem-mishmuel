@@ -560,7 +560,13 @@ def repair_contextual_morph_nikud_token(
         and matches_with_proclitics(cur_cons, ("מצות",))
         and canonicalize_pointed_hebrew_key("מִצְוַת") in cur_clean_key
         and (
-            next_cons.endswith("יות")
+            (
+                next_cons.endswith("יות")
+                and not matches_with_proclitics(
+                    next_cons,
+                    ("עריות", "בריות", "זכויות", "זכיות", "אחיות"),
+                )
+            )
             or matches_with_proclitics(
                 next_cons,
                 (

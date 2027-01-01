@@ -1780,18 +1780,25 @@ def apply_collocation_guardrails(
                 layer_tags[i] = "colloc_hifil_iy"
             continue
 
-        # Structural 3: Definite `האדם` (`הָאֱדֹם` -> `הָאָדָם`; Edom never takes the definite article)
-        if layer_tags[i] != "sefaria_overlay" and strip_proclitics(w, max_strip=1, min_stem_len=4) == "האדם":
-            if "\u05d0\u05b1\u05d3" in choices[i] or "\u05d0\u05b1\u05d3\u05bc" in choices[i]:
-                fixed_adam = re.sub(
-                    r"\u05d0\u05b1\u05d3\u05bc?[\u05b9\u05bb\u05b8\u05b7]?\u05dd",
-                    "\u05d0\u05b8\u05d3\u05b8\u05dd",
-                    choices[i],
-                )
-                if na.strip_nikud(fixed_adam) == na.strip_nikud(rtok) and fixed_adam != choices[i]:
-                    choices[i] = fixed_adam
-                    layer_tags[i] = "colloc_haadam_not_edom"
-                    continue
+        # Structural 3: Definite `האדם` (`הָאֱדֹם` / `דִּכְשֶׁהֻאֲדַם` -> `הָאָדָם`; Edom/Hufal never takes definite `האדם`)
+        if layer_tags[i] != "sefaria_overlay":
+            _haadam_hit = strip_proclitic_prefix(w, ("האדם",), allow_leading_he_drop=False)
+            if _haadam_hit is not None and is_valid_proclitic_prefix(_haadam_hit[0]):
+                if (
+                    "\u05d0\u05b1\u05d3" in choices[i]
+                    or "\u05d0\u05b1\u05d3\u05bc" in choices[i]
+                    or "\u05bb\u05d0\u05b2\u05d3" in choices[i]
+                ):
+                    _p_adam = point_proclitic_prefix(_haadam_hit[0], "הָאָדָם") if _haadam_hit[0] else "הָאָדָם"
+                    fixed_adam = f"{lead}{_p_adam}{trail}"
+                    if (
+                        na.strip_nikud(fixed_adam) == na.strip_nikud(rtok)
+                        and fixed_adam != choices[i]
+                        and na.matches_printer_vowels(rtok, fixed_adam)
+                    ):
+                        choices[i] = fixed_adam
+                        layer_tags[i] = "colloc_haadam_not_edom"
+                        continue
 
         # Structural 3b: Piotrkow trailing-geresh future `יהי'`/`תהי'` -> `יִהְיֶ'`/`תִּהְיֶ'` (jussive `יְהִי` never carries trailing geresh)
         if layer_tags[i] != "sefaria_overlay" and _core.endswith(("'", "׳")):

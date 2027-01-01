@@ -573,11 +573,21 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             is_full_verbatim_quote = cmode in ("direct_quote", "composite_quote") and (
                 wc <= 26 or anc_wc >= int(wc * 0.82)
             )
-            is_conceptual_paraphrase = cmode == "paraphrase" and (
-                not exact
-                or anc_wc < 3
-                or len(set(strip_diacritics(exact).split()) & set(strip_diacritics(ex).split())) < 3
-            )
+            is_conceptual_paraphrase = False
+            if cmode == "paraphrase":
+                from smlib.hebrew_norm import STOPWORDS_HE as _SW_PCRP, norm_search_text as _nst_pcrp
+
+                _an_ns = [
+                    w
+                    for w in _nst_pcrp(exact_expanded_for_wc).split()
+                    if len(w) >= 3 and not matches_with_proclitics(w, _SW_PCRP)
+                ]
+                _ex_ns = [w for w in _nst_pcrp(ex).split() if len(w) >= 3 and not matches_with_proclitics(w, _SW_PCRP)]
+                _ex_bi = {(_ex_ns[k], _ex_ns[k + 1]) for k in range(len(_ex_ns) - 1)}
+                _has_contig_bi = any((_an_ns[k], _an_ns[k + 1]) in _ex_bi for k in range(len(_an_ns) - 1))
+                is_conceptual_paraphrase = (
+                    not exact or anc_wc < 3 or len(set(_an_ns) & set(_ex_ns)) < 3 or not _has_contig_bi
+                )
             if (
                 wc >= 18
                 and not qspans

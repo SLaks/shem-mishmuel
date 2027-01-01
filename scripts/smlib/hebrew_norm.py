@@ -1270,6 +1270,14 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             cls[idx_dup] = (b_dup, "".join(dict.fromkeys(m_dup)))
             changed = True
 
+    # Strip impossible word-final dagesh in shin/sin (`*שֶׁיֵּשּׁ` -> `שֶׁיֵּשׁ`)
+    if heb_indices:
+        i_last = heb_indices[-1]
+        b_last, m_last = cls[i_last]
+        if b_last == "ש" and "\u05bc" in m_last and (i_last == len(cls) - 1 or cls[i_last + 1][0] not in ("'", "׳")):
+            cls[i_last] = (b_last, m_last.replace("\u05bc", ""))
+            changed = True
+
     # Repair garbled patach before unpointed medial vav (`תְּפִלַּות` -> `תְּפִלּוֹת`, `דְּמִפַּורְסַם` -> `דְּמִפּוּרְסַם`)
     for pos_v in range(1, len(heb_indices) - 1):
         ip_c = heb_indices[pos_v - 1]
@@ -1575,6 +1583,12 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "initial_shva_bgdkft_dagesh"
     if _QUIESCENT_YOD_DAGESH_RE.search(core):
         return "dagesh_after_quiescent_yod"
+    if (
+        len(cons_core) >= 2
+        and not core.endswith(("'", "׳"))
+        and re.search(r"ש[\u05b0-\u05bd\u05c1\u05c2]*\u05bc[\u05c1\u05c2]*$", core)
+    ):
+        return "word_final_shin_dagesh"
     if len(cons_core) >= 5 and cons_core.endswith("ייתא") and re.search(r"י[ְ-ׇ]*ת[ְ-ׇֻׁׂ]*ּ[ְ-ׇ]*א$", core):
         return "aramaic_diphthong_tav_dagesh"
     m_har = re.match(

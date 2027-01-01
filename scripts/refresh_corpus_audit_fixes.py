@@ -225,7 +225,11 @@ def refresh_shard_in_place(
         changed = True
         stats["false_positive_typos_pruned"] += n_pruned_fp
 
-    from shard_finalizer import heal_occasion_year_label
+    from shard_finalizer import heal_occasion_year_label, strip_printer_colophon_segments
+
+    if strip_printer_colophon_segments(doc):
+        changed = True
+        stats["printer_colophons_stripped_shards"] += 1
 
     if heal_occasion_year_label(doc):
         changed = True
@@ -392,6 +396,10 @@ def refresh_shard_in_place(
             changed = True
         if ccb.sanitize_paraphrase_girsa_status(doc):
             changed = True
+        if ccb.sync_shard_citation_invariants(doc, audits_by_id):
+            sync_shard_editorial(doc, create_if_missing=False)
+            changed = True
+            stats["citation_invariants_synced_shards"] += 1
         if new_scores != old_scores:
             changed = True
             stats["citations_rescored_shards"] += 1
