@@ -435,7 +435,6 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-mem-shemos-5683-02-s02-01",
             "cit-cue-shemos-5683-02-s02-199"
           ],
           "linked_self_ref_ids": [
@@ -835,63 +834,6 @@
       "angle_id": "ang-44979b33",
       "angle_label_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-shemos-5683-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 261,
-        "char_end": 280,
-        "exact_text": "בששת ימי המעשה ושבת"
-      },
-      "category": "liturgy",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור רש\"י תע״ז:א׳",
-      "sefaria_ref": "Siddur Rashi 477:1",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5683-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.884,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7858,
-            "relevance": 1.0,
-            "topic_alignment": 0.8529,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "quote_spans": [
-        [
-          153,
-          167
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-shemos-5683-02-s02-199",

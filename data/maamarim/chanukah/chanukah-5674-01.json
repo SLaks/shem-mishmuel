@@ -994,8 +994,7 @@
             "cit-chanukah-5674-01-s05-02"
           ],
           "linked_self_ref_ids": [
-            "sref-chanukah-5674-01-s05-043",
-            "sref-chanukah-5674-01-s05-det03"
+            "sref-chanukah-5674-01-s05-043"
           ]
         }
       ],
@@ -1098,9 +1097,6 @@
           "linked_citation_ids": [
             "cit-chanukah-5674-01-s06-01",
             "cit-chanukah-5674-01-s06-03"
-          ],
-          "linked_self_ref_ids": [
-            "sref-chanukah-5674-01-s06-det04"
           ]
         }
       ]
@@ -1515,7 +1511,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4916,
-            "relevance": 0.7586,
+            "relevance": 0.759,
             "topic_alignment": 0.6234,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2278,12 +2274,12 @@
         "audit_id": "aud-cit-chanukah-5674-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7125,
+          "composite_score": 0.7126,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7007,
-            "relevance": 0.9113,
+            "relevance": 0.9116,
             "topic_alignment": 0.7865,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2835,42 +2831,6 @@
       "resolution_method": "blind_verified",
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5674-01",
-      "target_seg_index": 4
-    },
-    {
-      "self_ref_id": "sref-chanukah-5674-01-s05-det03",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 554,
-        "char_end": 561,
-        "exact_text": "כדאתמול"
-      },
-      "cue_kind": "prior_maamar",
-      "target_unit_ref": "Shem MiShmuel, Chanukah 6:2",
-      "display_ref_he": "שם משמואל, חנוכה תרע\"ב",
-      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.6",
-      "target_excerpt_he": "בִּפְלוּגְתָּא דב\"ש וב\"ה דבש\"א פּוֹחֵת וְהוֹלֵךְ ובה\"א מוֹסִיף וְהוֹלֵךְ דְּטַעְמָא דב\"ש כְּנֶגֶד פָּרֵי הַחַג, וְטַעְמָא דב\"ה מִשּׁוּם דְּמַעֲלִין בַּקּוֹדֶשׁ וְאֵין מוֹרִידִין, יֵשׁ לְהָבִין הַדִּמְיוֹן מִפְּרִי הַחַג שֶׁשָּׁם מַקְרִיבִין שִׁבְעִים כְּנֶגֶד שִׁבְעִים אוּמּוֹת שֶׁלֹא יֵצָדֶה הָעוֹלָם מֵהֶם שַׁיָּיךְ לוֹמַר פּוֹחֵת וְהוֹלֵךְ, אֲבָל אֵיךְ יִתָּכֵן זֶה בַּנֵּרוֹת חֲנוּכָּה שֶׁאֵין אָנוּ מַדְלִיקִין עֲבוּר הָאוּמּוֹת כְּלָל, וְנִרְאֶה דְּהִנֵּה כֹּחַ הַיְּוָונִים הוּא חָכְמָה כמ\"ש המהר\"ל, וְהַחׇכְמָה בְּעֶצֶם הִיא טוֹבָה, וַאֲפִי' חׇכְמוֹת חִיצוֹנִיּוֹת יֵשׁ בָּהֶן צוֹרֶךְ לָעוֹלָם, וַאֲפִי'",
-      "resolution_method": "shared_source_plus_e5",
-      "confidence": 0.892,
-      "target_maamar_id": "chanukah-5672-05",
-      "target_seg_index": 2
-    },
-    {
-      "self_ref_id": "sref-chanukah-5674-01-s06-det04",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 246,
-        "char_end": 252,
-        "exact_text": "מאתמול"
-      },
-      "cue_kind": "prior_maamar",
-      "target_unit_ref": "Shem MiShmuel, Chanukah 1:4",
-      "display_ref_he": "שם משמואל, חנוכה תרע\"א",
-      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.1.1-4",
-      "target_excerpt_he": "וְהִנֵּה בְּכִתְבֵי האר\"י ז\"ל עֵת אֲשֶׁר שָׁלַט הָאָדָם בְּאָדָם לְרַע לוֹ הַיְינוּ דְּזֶה שֶׁהָאָדָם בְּלִיַּעַל שׁוֹלֵט עַל הָאָדָם דִּקְדוּשָּׁה הוּא לְרַע לוֹ לִיקַּח וּלְהוֹצִיא מִמֶּנּוּ חֶלְקֵי הַטּוֹב לְהִתְוַסֵּף עַל אָדָם דִּקְדוּשָּׁה, וְהַיְּוָונִים שֶׁשָּׁלְטוּ אָז עַל יִשְׂרָאֵל בְּכֹחַ הַחׇכְמָה שֶׁבָּהֶם שֶׁהָיָ' בּוֹ מְעַט מִנְּצוּצֵי קְדוּשָּׁה כנ\"ל הָיָ' לְרַע לָהֶם וְהוֹצִיאוּ הֲיִשְׂרָאֵל מֵהֶם הַחֶלְקִי קְדוּשָּׁה לְגַמְרֵי, וְעַל כֵּן אִיתָא בַּסְּפָרִים שֶׁמֵּאָז וָהָלְאָה לֹא הֶעֱמִידוּ הַיְּוָונִים פִּלְסוֹפִים בָּעוֹלָם וּלְעוּמַּת זֶה נִתְרַבָּה הַשֶּׁפַע חָכְמָה אֵצֶל יִשְׂרָאֵל עַד",
-      "resolution_method": "shared_source_plus_e5",
-      "confidence": 0.85,
-      "target_maamar_id": "chanukah-5671-01",
       "target_seg_index": 4
     },
     {

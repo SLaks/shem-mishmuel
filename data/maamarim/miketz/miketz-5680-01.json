@@ -2158,12 +2158,12 @@
         "audit_id": "aud-cit-iv-miketz-5680-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8458,
+          "composite_score": 0.8459,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7759,
+            "relevance": 0.776,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3034,12 +3034,12 @@
         "audit_id": "aud-cit-cue-miketz-5680-01-s05-253",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8592,
+          "composite_score": 0.8593,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7531,
-            "relevance": 0.9233,
+            "relevance": 0.9235,
             "topic_alignment": 0.8274,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3816,9 +3816,9 @@
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש השנה כ״ה ע״א",
-      "sefaria_ref": "Rosh Hashanah 25a:9",
-      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
-      "canonical_excerpt_he": "רַבִּי חִיָּיא חַזְיֵיא לְסֵיהֲרָא דַּהֲוָה קָאֵי בְּצַפְרָא דְּעֶשְׂרִים וְתִשְׁעָה. שְׁקַל קָלָא פְּתַק בֵּיהּ, אֲמַר: לְאוּרְתָּא בָּעֵינַן לְקַדּוֹשֵׁי בָּךְ, וְאַתְּ קָיְימַתְּ הָכָא?! זִיל אִיכַּסִּי. אֲמַר לֵיהּ רַבִּי לְרַבִּי חִיָּיא: זִיל לְעֵין טָב וְקַדְּשֵׁיהּ לְיַרְחָא, וּשְׁלַח לִי סִימָנָא: ״דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּם״.",
+      "sefaria_ref": "Rosh Hashanah 25a",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_25a",
+      "canonical_excerpt_he": "....לְרַבִּי חִיָּיא: זִיל לְעֵין טָב וְקַדְּשֵׁיהּ לְיַרְחָא, וּשְׁלַח לִי סִימָנָא: ״דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּם״. תָּנוּ רַבָּנַן: פַּעַם אַחַת נִתְקַשְּׁרוּ שָׁמַיִם בְּעָבִים, וְנִרְאֵית דְּמוּת לְבָנָה בְּעֶשְׂרִים וְתִשְׁעָה לַחֹדֶשׁ. כִּסְבוּרִים הָעָם לוֹמַר רֹאשׁ חֹדֶשׁ, וּבִקְּשׁוּ בֵּית דִּין לְקַדְּשׁוֹ. אָמַר לָהֶם רַבָּן גַּמְלִיאֵל: כָּךְ מְקוּבְּלַנִי מִבֵּית אֲבִי אַבָּא — אֵין חִדּוּשָׁהּ שֶׁל לְבָנָה פְּחוּתָה מֵעֶשְׂרִים וְתִשְׁעָה יוֹם וּמֶחֱצָה וּשְׁנֵי שְׁלִישֵׁי שָׁעָה וְשִׁבְעִים וּשְׁלֹשָׁה חֲלָקִים. וְאוֹתוֹ הַיּוֹם......",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3833,34 +3833,32 @@
         "audit_id": "aud-cit-mem-miketz-5680-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7496,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.9348,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9175,
+            "lexical_fidelity": 0.95,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_25a",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
+      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_25a",
       "angle_id": "ang-6944d8ce",
       "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
-          "sefaria_ref": "Rosh Hashanah 25a",
+          "sefaria_ref": "Rosh Hashanah 25a:9",
           "display_he": "ראש השנה כ״ה ע״א",
           "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
           "source_text_available": true
@@ -3868,11 +3866,10 @@
       ],
       "quote_spans": [
         [
-          285,
-          347
+          63,
+          125
         ]
-      ],
-      "angle_label_he": "השגת החכמה העליונה בשמן והקבלת חודש מילה ושבת לשלשת חלקי האדם"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s09-02",

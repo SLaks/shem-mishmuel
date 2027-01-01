@@ -1316,7 +1316,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8381,
-            "relevance": 0.8573,
+            "relevance": 0.8572,
             "topic_alignment": 0.8819,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1735,63 +1735,6 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-mem-vayeshev-5675-03-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 215,
-        "char_end": 228,
-        "exact_text": "ששת ימי המעשה"
-      },
-      "category": "liturgy",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור רש\"י תע״ז:א׳",
-      "sefaria_ref": "Siddur Rashi 477:1",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5675-03-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "quote_spans": [
-        [
-          153,
-          167
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayeshev-5675-01-s12-03",
       "seg_index": 2,
       "source_anchor": {
@@ -1963,63 +1906,6 @@
       ],
       "apparatus_tier": "makor",
       "source_text_available": true
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5675-03-s04-02",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 36,
-        "char_end": 49,
-        "exact_text": "ששת ימי המעשה"
-      },
-      "category": "liturgy",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור רש\"י תע״ז:א׳",
-      "sefaria_ref": "Siddur Rashi 477:1",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5675-03-s04-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "quote_spans": [
-        [
-          153,
-          167
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-01",
@@ -2281,7 +2167,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5837,
-            "relevance": 0.8227,
+            "relevance": 0.8226,
             "topic_alignment": 0.6953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2334,12 +2220,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s14-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6572,
+          "composite_score": 0.6573,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.6968,
+            "relevance": 0.6969,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,

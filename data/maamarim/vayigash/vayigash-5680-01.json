@@ -759,16 +759,6 @@
             "raw_pos": 915,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 1078,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 1118,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -1115,7 +1105,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6143,
-            "relevance": 0.7679,
+            "relevance": 0.7678,
             "topic_alignment": 0.7192,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1338,13 +1328,13 @@
         "audit_id": "aud-cit-cue-vayigash-5680-01-s02-531",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5397,
+          "composite_score": 0.5398,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.333,
             "relevance": 0.4772,
-            "topic_alignment": 0.2113,
+            "topic_alignment": 0.2114,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1999,12 +1989,12 @@
         "audit_id": "aud-cit-cue-vayigash-5680-01-s04-535",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4464,
+          "composite_score": 0.4775,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.2949,
+            "relevance": 0.5749,
             "topic_alignment": 0.0361,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2012,9 +2002,7 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -2106,45 +2094,42 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד:א׳",
-      "sefaria_ref": "Rashi on Genesis 49:24:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
-      "canonical_excerpt_he": "ותשב באיתן קשתו. נִתְיַשְּׁבָה בְּחֹזֶק:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד",
+      "sefaria_ref": "External:רש\"י על בראשית מ״ט:כ״ד",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5680-01-s04-536",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5699,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 0.45,
-            "topic_alignment": 0.2639,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "GENERIC_CUE_OR_GLUE_ANCHOR"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "angle_id": "ang-001fae21",
       "angle_label_he": "תיקון פגם מכירת יוסף על ידי כיבוד אב במעשה ובכלל",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1"
+      "unresolved_source_id": "unres-ed33604e66"
     },
     {
       "citation_id": "cit-cue-vayigash-5680-01-s04-537",
@@ -2456,7 +2441,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.7281,
+            "relevance": 0.7282,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2493,10 +2478,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ג:ח׳",
-      "sefaria_ref": "Bereshit Rabbah 93:8",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
-      "canonical_excerpt_he": "...א): וְלֹא יָכֹל יוֹסֵף לְהִתְאַפֵּק, כֵּיוָן שֶׁרָאָה יוֹסֵף שֶׁהִסְכִּימָה דַּעְתָּם לְהַחֲרִיב אֶת מִצְרַיִם אָמַר יוֹסֵף בְּלִבּוֹ מוּטָב שֶׁאֶתְוַדַּע לָהֶם וְאַל יַחֲרִיבוּ אֶת מִצְרַיִם, אָמַר לָהֶם יוֹסֵף לֹא כָךְ אֲמַרְתֶּם שֶׁאָחִיו שֶׁל זֶה מֵת, אֲנִי אֶקְרָאֶנּוּ וְיָבוֹא אֶצְלְכֶם, וְהָיָה קוֹרֵא יוֹסֵף בֶּן יַעֲקֹב בּוֹא אֶצְלִי, יוֹסֵף בֶּן יַעֲקֹב בּוֹא אֶצְלִי, וְהָיוּ מִסְתַּכְּלִין בְּאַרְבַּע פִּנּוֹת הַבַּיִת, אָמַר לָהֶם מָה אַתֶּם רוֹאִים (בראשית מה, ד):... ... ...מִמָּךְ....",
+      "display_ref_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קע״ו:א׳",
+      "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
+      "canonical_excerpt_he": ".....פי, אני אבלע אותך. א\"ל: אם תפתח פיך, אני סותמו באבן. א\"ל יהודה ליוסף: מה נאמר לאבא, א\"ל: הלך החבל אחר הדלי. א\"ל יהודה: דין שקר את דן אותנו, א\"ל יוסף: אדון לך דין אמת כמכירת יוסף אחיכם. א\"ל יהודה: נורא דשכם דליק בלבי, א\"ל יוסף: נורא דתמר כלתך אני מטפי. א\"ל יהודה: אני צובע כל שוקים שבמצרים בדם, א\"ל יוסף: צבעים הייתם מימיכם, שצבעתם כתונת יוסף אחיכם בדם ואמרתם טרוף טורף יוסף (שם, ל\"ז, ל\"ג). כיון שראה יוסף שהסכימה דעתם להחריב את מצרים, באותה שעה אמר: מוטב שאתודע להם ואל יחריבו מצרים. א\"ר שמעון לסכנה גדולה ירד יוסף, שאם הרגוהו אחיו אין בריה בעולם שתצילהו....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2529,22 +2514,22 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
+      "source_license_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
+      "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
       "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
-          "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
-          "display_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קע״ו:א׳",
+          "sefaria_ref": "Bereshit Rabbah 93:8",
+          "display_he": "בראשית רבה צ״ג:ח׳",
           "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
           "source_text_available": true
         }
       ],
       "quote_spans": [
         [
-          40,
-          113
+          395,
+          438
         ]
       ]
     }

@@ -1935,65 +1935,6 @@
       "angle_label_he": "הוכחת שתי המידות מעליית גדעון הפתאומית ומהתמדת יהושע באוהל"
     },
     {
-      "citation_id": "cit-mem-vayechi-5676-02-s12-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 89,
-        "char_end": 109,
-        "exact_text": "בששת ימי המעשה מבשבת"
-      },
-      "category": "liturgy",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור רש\"י תע״ז:א׳",
-      "sefaria_ref": "Siddur Rashi 477:1",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5676-02-s12-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7881,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.6501,
-            "topic_alignment": 0.8022,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "quote_spans": [
-        [
-          153,
-          167
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-7f56c3ac",
-      "angle_label_he": "חתימה בשבת בין הכנה בקפיצה ובחינת שמור לדעת שבת"
-    },
-    {
       "citation_id": "cit-vayechi-5676-02-01",
       "seg_index": 4,
       "source_anchor": {
@@ -2080,12 +2021,12 @@
         "audit_id": "aud-cit-cue-vayechi-5676-02-s12-193",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7565,
+          "composite_score": 0.7566,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5691,
-            "relevance": 0.823,
+            "relevance": 0.8236,
             "topic_alignment": 0.6839,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2209,25 +2150,6 @@
       "confidence": 0.85,
       "target_maamar_id": "vayechi-5676-02",
       "target_seg_index": 4
-    },
-    {
-      "self_ref_id": "sref-vayechi-5676-02-s11-det03",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 85,
-        "char_end": 90,
-        "exact_text": "אתמול"
-      },
-      "cue_kind": "prior_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vayechi 5:13",
-      "display_ref_he": "שם משמואל, ויחי תרע\"ה",
-      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.12-17",
-      "target_excerpt_he": "וְנִרְאֶה דְּהִנֵּה בְּגִדְעוֹן מָצִינוּ שֶׁעָשָׂה הקב\"ה נֵס עַל יָדוֹ אע\"פ שֶׁיִּשְׂרָאֵל לֹא הָיוּ אָז זַכָּאִים כמ\"ש בְּרֵישׁ הַפָּרָשָׁה שָׁם וַיַּעֲשׂוּ בְנֵי יִשְׂרָאֵל הָרַע בְּעֵינֵי ה', וְהוּא לָמַד סָנֵגוֹרְיָא עַל יִשְׂרָאֵל כבפירש\"י שָׁם וְאָמַר אֶמֶשׁ הִקְרַנִי אַבָּא אֶת הַהַלֵּל שְׁמַעְתִּיו שֶׁהָיָ' אוֹמֵר בְּצֵאת יִשְׂרָאֵל מִמִּצְרָיִם וְעַתָּה נְטָשָׁנוּ אִם צַדִּיקִים הָיָ' אֲבוֹתֵינוּ עָשָׂה לָנוּ בִּזְכוּתָם, וְאִם רְשָׁעִים הָיָ' כְּשֵׁם שֶׁעָשָׂה לָהֶם נִפְלְאוֹתָיו חִנָּם כֵּן יַעֲשֶׂה לָנוּ, וַיִּפֶן אֵלָיו ה' בְּעַצְמוֹ וַיֹּאמֶר לֵךְ בְּכֹחֲךָ זֶה בְּכֹחַ הַזְּכוּת שֶׁלִּמַּדְתָּ",
-      "resolution_method": "shared_source_plus_e5",
-      "confidence": 0.97,
-      "target_maamar_id": "vayechi-5675-03",
-      "target_seg_index": 2,
-      "target_same_maamar": false
     }
   ]
 }

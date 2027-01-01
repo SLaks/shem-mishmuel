@@ -1290,7 +1290,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9847,
+            "topic_alignment": 0.9843,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2364,7 +2364,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6356,
-            "relevance": 0.7483,
+            "relevance": 0.748,
             "topic_alignment": 0.7358,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2442,63 +2442,6 @@
       "apparatus_tier": "remez",
       "angle_id": "ang-d995abba",
       "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים"
-    },
-    {
-      "citation_id": "cit-mem-shemos-5675-01-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 5,
-        "char_end": 21,
-        "exact_text": "ישראל במצרים היו"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שופטים ו׳:י״ג:ב׳",
-      "sefaria_ref": "Rashi on Judges 6:13:2",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Judges_6.13.2",
-      "canonical_excerpt_he": "אֲשֶׁר סִפְּרוּ לָנוּ אֲבוֹתֵינוּ. פֶּסַח הָיָה, אָמַר לוֹ: אֶמֶשׁ הִקְרַנִי אַבָּא אֶת הַהַלֵּל, וּשְׁמַעְתִּיו שֶׁהָיָה אוֹמֵר (תהלים קיד:א): בְּצֵאת יִשְׂרָאֵל מִמִּצְרַיִם, ׳וְעַתָּה נְטָשָׁנוּ׳, אִם צַדִּיקִים הָיוּ אֲבוֹתֵינוּ, יַעֲשֶׂה לָנוּ בִּזְכוּתָם, וְאִם רְשָׁעִים הָיוּ, כְּשֵׁם שֶׁעָשָׂה לָהֶם נִפְלְאוֹתָיו חִנָּם כֵּן יַעֲשֶׂה לָנוּ, וְאַיֵּה כָל נִפְלְאוֹתָיו:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5675-01-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8164,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Judges_6.13.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Judges_6.13.2",
-      "quote_spans": [
-        [
-          152,
-          175
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-shemos-5675-01-13",
@@ -2703,7 +2646,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9581,
+            "topic_alignment": 0.9578,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2754,7 +2697,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 0.55,
-            "topic_alignment": 0.9847,
+            "topic_alignment": 0.9843,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2859,7 +2802,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5101,
-            "relevance": 0.7647,
+            "relevance": 0.7648,
             "topic_alignment": 0.6379,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2992,7 +2935,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.594,
-            "relevance": 0.8932,
+            "relevance": 0.8934,
             "topic_alignment": 0.7033,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,

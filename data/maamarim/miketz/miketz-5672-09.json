@@ -628,13 +628,13 @@
         "audit_id": "aud-cit-vag-miketz-5672-09-01-042",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6142,
+          "composite_score": 0.6143,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3458,
-            "relevance": 0.5384,
-            "topic_alignment": 0.5168,
+            "relevance": 0.5385,
+            "topic_alignment": 0.5169,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -970,7 +970,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.9343,
+            "relevance": 0.9344,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,

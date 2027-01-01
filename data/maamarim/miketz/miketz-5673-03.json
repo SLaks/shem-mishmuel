@@ -2427,23 +2427,21 @@
         "audit_id": "aud-cit-cue-miketz-5673-03-s03-092",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7042,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.8066,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6525,
             "relevance": 0.9,
             "topic_alignment": 0.749,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2537,7 +2535,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7781,
+            "relevance": 0.778,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2836,12 +2834,12 @@
         "audit_id": "aud-cit-miketz-5673-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8458,
+          "composite_score": 0.8459,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7759,
+            "relevance": 0.776,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3173,65 +3171,6 @@
       "angle_id": "ang-60895f7f",
       "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5673-03-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 370,
-        "char_end": 384,
-        "exact_text": "בששת ימי המעשה"
-      },
-      "category": "liturgy",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור רש\"י תע״ז:א׳",
-      "sefaria_ref": "Siddur Rashi 477:1",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5673-03-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "quote_spans": [
-        [
-          153,
-          167
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-2af8f1b9",
-      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-miketz-5673-03-27",
@@ -3649,73 +3588,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5673-03-s07-03",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 279,
-        "char_end": 308,
-        "exact_text": "חכמה באומות תאמין תורה באומות"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "איכה רבה ב׳:י״ג",
-      "sefaria_ref": "Eichah Rabbah 2:13",
-      "sefaria_url": "https://www.sefaria.org/Eichah_Rabbah.2.13",
-      "canonical_excerpt_he": "אם יאמר לך אדם יש חכמה בגוים תאמין, הדא הוא דכתיב והאבדתי חכמים מאדום ותבונה מהר עשו; יש תורה בגוים אל תאמין, דכתיב מלכה ושריה בגוים אין תורה.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5673-03-s07-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6506,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4875,
-            "relevance": 0.6367,
-            "topic_alignment": 0.6202,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Eichah_Rabbah.2.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eichah_Rabbah.2.13",
-      "apparatus_tier": "remez",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Akeidat Yitzchak 55:1:15",
-          "display_he": "עקידת יצחק נ״ה:א׳:ט״ו",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
-      ],
-      "quote_spans": [
-        [
-          18,
-          34
-        ]
-      ]
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s07-02",

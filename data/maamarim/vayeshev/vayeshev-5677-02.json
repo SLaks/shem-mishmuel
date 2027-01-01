@@ -2285,13 +2285,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8968,
+          "composite_score": 0.8969,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7954,
             "relevance": 1.0,
-            "topic_alignment": 0.9872,
+            "topic_alignment": 0.9874,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3550,12 +3550,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s18-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7045,
+          "composite_score": 0.7046,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8467,
+            "relevance": 0.8472,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3856,7 +3856,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.6697,
+            "relevance": 0.6698,
             "topic_alignment": 0.1426,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4181,7 +4181,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8374,
+            "relevance": 0.8375,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,

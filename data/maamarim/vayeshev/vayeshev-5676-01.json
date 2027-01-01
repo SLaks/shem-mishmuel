@@ -2225,7 +2225,6 @@
             "par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda"
           ],
           "linked_citation_ids": [
-            "cit-mem-vayeshev-5676-01-s08-01",
             "cit-vayeshev-5676-01-s08-01"
           ]
         },
@@ -2850,8 +2849,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.151,
-            "relevance": 0.8938,
-            "topic_alignment": 0.6831,
+            "relevance": 0.8937,
+            "topic_alignment": 0.683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3092,7 +3091,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.7169,
+            "relevance": 0.717,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3259,13 +3258,13 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6329,
+          "composite_score": 0.633,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4438,
-            "relevance": 0.7183,
-            "topic_alignment": 0.3455,
+            "relevance": 0.7184,
+            "topic_alignment": 0.3457,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3380,7 +3379,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5837,
-            "relevance": 0.8429,
+            "relevance": 0.8428,
             "topic_alignment": 0.6953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3770,12 +3769,12 @@
         "audit_id": "aud-cit-vayeshev-5676-01-s06-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7254,
+          "composite_score": 0.7255,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4937,
-            "relevance": 0.881,
+            "relevance": 0.8811,
             "topic_alignment": 0.6251,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4088,65 +4087,6 @@
       ],
       "apparatus_tier": "makor",
       "source_text_available": true
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5676-01-s08-01",
-      "seg_index": 8,
-      "source_anchor": {
-        "char_start": 47,
-        "char_end": 61,
-        "exact_text": "וששת ימי המעשה"
-      },
-      "category": "liturgy",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור רש\"י תע״ז:א׳",
-      "sefaria_ref": "Siddur Rashi 477:1",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5676-01-s08-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
-      "quote_spans": [
-        [
-          153,
-          167
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-2af8f1b9",
-      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-01",
@@ -4825,7 +4765,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.075,
-            "relevance": 0.5428,
+            "relevance": 0.5427,
             "topic_alignment": 0.5594,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

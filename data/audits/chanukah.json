@@ -1064,7 +1064,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 3:2",
-        "candidate_sefaria_ref": "Shabbat 21b:10-11",
+        "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "c28b6daef3ec8335258ff47ab7e244bb363158460e5d3d85d4bbb2b160272299"
       },
       "deterministic_checks": {
@@ -2669,7 +2669,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 7:2",
-        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "candidate_sefaria_ref": "Bereshit Rabbah 68:10-11",
         "input_payload_sha256": "3227753047161c109ca463465af01a73b36c20cc37a481ab804f623d44b48c21"
       },
       "deterministic_checks": {
@@ -7487,7 +7487,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 20:2",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
+        "candidate_sefaria_ref": "Shabbat 21b:10-11",
         "input_payload_sha256": "5f5a1c9167ff0ae57f0211a896fa624affc6ba28355f40ef220492930303413d"
       },
       "deterministic_checks": {
@@ -12138,7 +12138,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 35:2",
-        "candidate_sefaria_ref": "Shabbat 21b:5-6",
+        "candidate_sefaria_ref": "Shabbat 21b:5",
         "input_payload_sha256": "115a831a56c83c157daa186e2a334033d4352bd55e77993daa589ac537711c8b"
       },
       "deterministic_checks": {
@@ -25027,7 +25027,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 62:5",
-        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael",
+        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
         "input_payload_sha256": "f1eeda9f555aa96c6b26c02c7a5f0dedeadee377589a9b76c6d36d8b2db36fbb"
       },
       "deterministic_checks": {
@@ -29020,7 +29020,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 74:2",
-        "candidate_sefaria_ref": "Shabbat 21b:1",
+        "candidate_sefaria_ref": "Shabbat 21a:12",
         "input_payload_sha256": "08c356e056ec9f766de275aa56696b65d78f23c925365e8f1e1e42d66ca24427"
       },
       "deterministic_checks": {
@@ -30489,7 +30489,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 78:5",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
         "input_payload_sha256": "98ea2d746e2f2cb80ffed017a08dfc567df4bbe87ff6441d755375f128eb5a74"
       },
       "deterministic_checks": {
@@ -30741,7 +30741,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 79:2",
-        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
+        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael",
         "input_payload_sha256": "2c515cb08ff15e1f9fc2d0659ecb4881dcb81e1fb1933cb3857ec96a4c9440db"
       },
       "deterministic_checks": {
@@ -36163,7 +36163,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 57:1-3:2",
-        "candidate_sefaria_ref": "Shabbat 21b:10-11",
+        "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "d8f98dc3a5efa718b2997b177a74fab007c8b5f54ae1eac7fec2443482a1d673"
       },
       "deterministic_checks": {
@@ -36209,28 +36209,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 58:1-8:7",
         "candidate_sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
         "input_payload_sha256": "cf84c760c778b87ae84d340ae652f75c91c87e5dd661bdfc447a52bd668c8372"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-chanukah-5680-05-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-chanukah-5680-05-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 58:9-10:1",
-        "candidate_sefaria_ref": "Siddur Rashi 477:1",
-        "input_payload_sha256": "ab4c4ee51099473342fd4ffedfe40688b69e089daa090340b19a3b5771783f51"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -36372,50 +36350,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-chanukah-5681-02-s03-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-chanukah-5681-02-s03-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 64:3",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "b79b1156c2e4bafa49e5421448db4c851b9f3388e1d148e75dadd7a7915c1d93"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-chanukah-5681-02-s05-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-chanukah-5681-02-s05-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 64:5",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "68cc2bbba723b1548729daf659665cd458c4ef5a89064ae20e97dd70b099d501"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-chanukah-5681-03-s06-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-chanukah-5681-03-s06-01",
@@ -36517,28 +36451,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 69:2",
         "candidate_sefaria_ref": "Proverbs 31:30",
         "input_payload_sha256": "9ada2833174124aa15650743bf83b32ce55f7a8d5535a155398588fdc81a1b3a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-chanukah-5681-09-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-chanukah-5681-09-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 70:4-6:1",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "76125bba99f366022f0e914e107d30555d2c8807729d5ef5b46507702bd8baaa"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

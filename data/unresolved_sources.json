@@ -1,33 +1,33 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T01:54:28.888343+00:00",
+  "generated_at": "2027-01-01T04:03:40.400774+00:00",
   "description": "Catalog of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora. Add verified source texts to local_db/external_source_overrides.json and run scripts/apply_external_source_fixes.py.",
   "summary": {
-    "total_unresolved_citations": 534,
-    "unique_sources": 252,
+    "total_unresolved_citations": 536,
+    "unique_sources": 253,
     "by_category": {
       "acharonim_chassidus": 166,
       "bavli": 36,
       "liturgy": 4,
       "maharal": 31,
-      "midrash_aggadah": 104,
+      "midrash_aggadah": 108,
       "midrash_halacha": 10,
-      "rishonim": 85,
+      "rishonim": 87,
       "tanach": 2,
       "yerushalmi": 1,
-      "zohar_kabbalah": 95
+      "zohar_kabbalah": 91
     },
     "by_reason": {
-      "general_unspecified_reference": 116,
-      "locus_not_matched_in_available_text": 261,
+      "general_unspecified_reference": 115,
+      "locus_not_matched_in_available_text": 264,
       "not_in_sefaria_or_open_corpora": 37,
       "oral_or_family_tradition": 120
     },
     "by_resolution_status": {
       "confirmed_oral_tradition": 43,
       "needs_blind_verification": 253,
-      "needs_manual_text": 106,
-      "open": 132
+      "needs_manual_text": 105,
+      "open": 135
     }
   },
   "entries": [
@@ -593,7 +593,7 @@
       "resolution_status": "needs_blind_verification"
     },
     {
-      "unresolved_id": "unres-98e149fda3",
+      "unresolved_id": "unres-cit-chanukah-5672-06-s02-05",
       "citation_id": "cit-chanukah-5672-06-s02-05",
       "maamar_id": "chanukah-5672-06",
       "section_id": "chanukah",
@@ -609,21 +609,23 @@
         "exact_text": "דהנה בזוה\"ק ח\"א פ\"ח. דבשעה שהשיבה אשת עובדי' לאלישע אין לשפחתך כל בבית כי אם אסוך שמן, אמר לה נחמתני וכו' אבל השתא דאית לך שמן דא הוא אתר לאשתכחא בי' ברכאן מנלן דכתיב כשמן הטוב וכו' עד שמן לסטר ימינא ומסטרא דימינא נפקי ברכאן לעלמא עי\"ש כל המאמר"
       },
       "surrounding_context_he": "...שלו יהי' בו ברכת שמן, ונראה עוד דברכת שמן הוא ענין נכבד מאד, דהנה בזוה\"ק ח\"א פ\"ח. דבשעה שהשיבה אשת עובדי' לאלישע אין לשפחתך כל בבית כי אם אסוך שמן, אמר לה נחמתני וכו' אבל השתא דאית לך שמן דא הוא אתר לאשתכחא בי' ברכאן מנלן דכתיב כשמן הטוב וכו' עד שמן לסטר ימינא ומסטרא דימינא נפקי ברכאן לעלמא עי\"ש כל המאמר, ונראה דבחנוכה שהי' הנס בשמן, זה מורה שהגיעו למקור הברכה דמתמן...",
-      "display_ref_he": "זוהר הקדוש",
-      "display_ref_en": "Zohar HaKadosh",
+      "display_ref_he": "בראשית רבה ס״ח:י׳–י״א",
+      "display_ref_en": "Bereshit Rabbah 68:10-11",
       "source_key": "זוהר הקדוש",
       "requested_refs": [
-        "External:זוהר הקדוש"
+        "External:זוהר הקדוש",
+        "Bereshit Rabbah 68:10-11"
       ],
-      "work_title_he": "זוהר הקדוש",
-      "author_or_tradition_he": "רשב\"י (זוהר הקדוש)",
-      "category": "zohar_kabbalah",
-      "citation_mode": "composite_quote",
+      "work_title_he": "בראשית רבה",
+      "locator_he": "ס\"ח:י'–י\"א",
+      "author_or_tradition_he": "חז\"ל",
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "step_summary_he": "ביאור הזוהר שהשמן רומז לסטרא דימינא ומקור כל הברכות בעולם",
-      "unavailability_reason": "general_unspecified_reference",
-      "unavailability_detail_he": "הפניה כללית לספר או לקבוצת ספרים ללא ציון פרק או דף מדויק, ולכן טרם אומתה מול מראה מקום ספציפי.",
-      "unavailability_detail_en": "General or collective reference without a specific chapter/page locator; exact verbatim source locus has not yet been pinpointed.",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
       "checked_providers": [
         {
           "provider": "sefaria",
@@ -638,30 +640,30 @@
           "provider": "sefaria_search",
           "label_he": "חפש בספריא ↗",
           "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%96%D7%95%D7%94%D7%A8+%D7%94%D7%A7%D7%93%D7%95%D7%A9+%D7%93%D7%94%D7%A0%D7%94+%D7%91%D7%96%D7%95%D7%94%D7%A7+%D7%97%D7%90&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+          "url": "https://www.sefaria.org/search?q=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94+%D7%93%D7%94%D7%A0%D7%94+%D7%91%D7%96%D7%95%D7%94%D7%A7+%D7%97%D7%90&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
         },
         {
           "provider": "wikisource_he_search",
           "label_he": "חפש בוויקיטקסט ↗",
           "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%96%D7%95%D7%94%D7%A8+%D7%94%D7%A7%D7%93%D7%95%D7%A9&ns0=1"
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94&ns0=1"
         },
         {
           "provider": "jewishbooks_search",
           "label_he": "חפש באוצר הספרים היהודי ↗",
           "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%96%D7%95%D7%94%D7%A8+%D7%94%D7%A7%D7%93%D7%95%D7%A9"
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94"
         },
         {
           "provider": "hebrewbooks_search",
           "label_he": "חפש בהיברובוקס (גוגל) ↗",
           "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%96%D7%95%D7%94%D7%A8+%D7%94%D7%A7%D7%93%D7%95%D7%A9+%D7%93%D7%94%D7%A0%D7%94+%D7%91%D7%96%D7%95%D7%94%D7%A7+%D7%97%D7%90"
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94+%D7%93%D7%94%D7%A0%D7%94+%D7%91%D7%96%D7%95%D7%94%D7%A7+%D7%97%D7%90"
         }
       ],
       "pipeline_origin": "extraction_pipeline",
       "audit_id": "aud-cit-chanukah-5672-06-s02-05",
-      "resolution_status": "needs_manual_text"
+      "resolution_status": "open"
     },
     {
       "unresolved_id": "unres-cit-chanukah-5672-06-s04-02",
@@ -27707,7 +27709,7 @@
       "resolution_status": "open"
     },
     {
-      "unresolved_id": "unres-5956eef5a8",
+      "unresolved_id": "unres-22618c6dc8",
       "citation_id": "cit-cue-vaeschanan-5680-01-s04-093",
       "maamar_id": "vaeschanan-5680-01",
       "section_id": "vaeschanan",
@@ -27723,16 +27725,17 @@
         "exact_text": "מה' מלכים הל' י\"ד"
       },
       "surrounding_context_he": "...שהכה את ישראל חייב מיתה, ונידון ע\"י ע\"א ובדיין אחד, א\"כ הרי מידן דייני' וקטלי' וקיים בזה מצוות דינים, ואדרבה הרי אנשי שכם נתחייבו מיתה בשביל שלא דנוהו לשכם כמ\"ש הרמב\"ם בפ\"ט מה' מלכים הל' י\"ד, א\"כ בפשיטות לא יתכן לחשוב למרע\"ה חטא במה שהרג את המצרי, ואף שמכח חטאו של קין שהרג את הבל עדיין לא הגיע זמנו להעלותו כמ\"ש האריז\"ל, מ\"מ מחמת חטאו שהכה את ישראל שפיר עביד...",
-      "display_ref_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
-      "display_ref_en": "Chiddushei HaRadal on Midrash Rabbah",
+      "display_ref_he": "בראשית רבה ו׳:ט׳:ד׳",
+      "display_ref_en": "Bereshit Rabbah",
       "source_key": "חידושי הרד\"ל על בראשית רבה ו':ט':ד'",
       "requested_refs": [
-        "External:חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳"
+        "External:חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
+        "External:בראשית רבה ו׳:ט׳:ד׳"
       ],
-      "work_title_he": "חידושי הרד\"ל על מדרש רבה",
-      "locator_he": "על בראשית רבה ו':ט':ד'",
-      "author_or_tradition_he": "רבי דוד לוריא (הרד\"ל)",
-      "category": "zohar_kabbalah",
+      "work_title_he": "בראשית רבה",
+      "locator_he": "ו':ט':ד'",
+      "author_or_tradition_he": "חז\"ל",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "step_summary_he": "דברי האריז״ל בעניין הריגת המצרי והקושיא שהרי כדין הרגו משה",
@@ -27753,25 +27756,25 @@
           "provider": "sefaria_search",
           "label_he": "חפש בספריא ↗",
           "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94+%D7%9E%D7%9C%D7%9B%D7%99%D7%9D+%D7%94%D7%9C+%D7%99%D7%93&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+          "url": "https://www.sefaria.org/search?q=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94+%D7%9E%D7%9C%D7%9B%D7%99%D7%9D+%D7%94%D7%9C+%D7%99%D7%93&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
         },
         {
           "provider": "wikisource_he_search",
           "label_he": "חפש בוויקיטקסט ↗",
           "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94&ns0=1"
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94&ns0=1"
         },
         {
           "provider": "jewishbooks_search",
           "label_he": "חפש באוצר הספרים היהודי ↗",
           "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94"
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94"
         },
         {
           "provider": "hebrewbooks_search",
           "label_he": "חפש בהיברובוקס (גוגל) ↗",
           "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94+%D7%9E%D7%9C%D7%9B%D7%99%D7%9D+%D7%94%D7%9C+%D7%99%D7%93"
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA+%D7%A8%D7%91%D7%94+%D7%9E%D7%9C%D7%9B%D7%99%D7%9D+%D7%94%D7%9C+%D7%99%D7%93"
         }
       ],
       "pipeline_origin": "legacy_migration",
@@ -39591,6 +39594,78 @@
       "resolution_status": "open"
     },
     {
+      "unresolved_id": "unres-cd42024b5e",
+      "citation_id": "cit-cue-vayeshev-5677-03-s01-304",
+      "maamar_id": "vayeshev-5677-03",
+      "section_id": "vayeshev",
+      "section_title_he": "פרשת וישב",
+      "year_he": "תרע\"ז",
+      "maamar_header_he": "השלכת יוסף לבור כמירוק מדת הברית ועליה אל צלם אלקים",
+      "shard_path": "data/maamarim/vayeshev/vayeshev-5677-03.json",
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 9:21",
+      "source_anchor": {
+        "char_start": 1633,
+        "char_end": 1635,
+        "exact_text": "שם"
+      },
+      "surrounding_context_he": "...הי' לחי' לשלוט בו כי ידע מדתו שהוא שומר הברית, וע\"כ חשש אולי ח\"ו קלקל מדתו ופגם זה הי' עיקר צרתו וכאב לבו, וזהו הענין שניצנצה בו רוה\"ק על אשת פוטיפר וכמ\"ש ויפוזו זרועי ידיו וכברש\"י שם, אך במה שנשלך לבור נחשים ועקרבים חם וקר לעומת מדתו שנפגם קצת, בפחדתו מהם נתמרק חטאו ושוב חזר עליו הצלם אלקים והאיר על עבר פניו, ושוב לא הי' ביכולת הנחשים והעקרבים להזיקו ונתקיים בו...",
+      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד",
+      "display_ref_en": "Rashi",
+      "source_key": "רש\"י על בראשית מ\"ט:כ\"ד",
+      "requested_refs": [
+        "External:רש\"י על בראשית מ״ט:כ״ד"
+      ],
+      "work_title_he": "רש\"י",
+      "locator_he": "על בראשית מ\"ט:כ\"ד",
+      "author_or_tradition_he": "רבי שלמה יצחקי (רש\"י)",
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "step_summary_he": "צער יעקב וחששו מפגם מדת יוסף שהובע ברמז אשת פוטיפר",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "sefaria",
+          "query": "External:רש\"י על בראשית מ״ט:כ״ד",
+          "status": "not_found",
+          "detail": "Not present in local Sefaria SQLite database."
+        }
+      ],
+      "candidate_leads": [],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%A8%D7%A9%22%D7%99+%D7%A9%D7%9D&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%A8%D7%A9%22%D7%99&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%A8%D7%A9%22%D7%99"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%A8%D7%A9%22%D7%99+%D7%A9%D7%9D"
+        }
+      ],
+      "pipeline_origin": "legacy_migration",
+      "audit_id": "aud-cit-cue-vayeshev-5677-03-s01-304",
+      "resolution_status": "open"
+    },
+    {
       "unresolved_id": "unres-35b7813011",
       "citation_id": "cit-vayeshev-5678-01-s04-03",
       "maamar_id": "vayeshev-5678-01",
@@ -43247,7 +43322,7 @@
       "resolution_status": "needs_blind_verification"
     },
     {
-      "unresolved_id": "unres-c1813a6e2d",
+      "unresolved_id": "unres-450788b4c4",
       "citation_id": "cit-cue-vayigash-5674-01-s02-405",
       "maamar_id": "vayigash-5674-01",
       "section_id": "vayigash",
@@ -43263,16 +43338,17 @@
         "exact_text": "כמ\"ש הרמב\"ן"
       },
       "surrounding_context_he": "...הגביע בידו יהי' עבד ואתם עלו לשלום אל אביכם, התעורר להגשה למלחמה ולתפלה ולפיוס, וכבר אמרנו בזה, ונראה עוד לומר דהנה כל אריכת דברים היו שיתפיים יוסף ליקח אותו לעבד תחת בנימין כמ\"ש הרמב\"ן, וא\"כ בפשיטות ניחא דתחילה שסבור שכולם יהי' לו לעבדים הי' די שיפקיע את עצמו ולא שיהי' תחת בנימין, אלא עתה שנתרצה יוסף שכולם יהי' נקיים, שוב מצא מקום לבקש שיקבל אותו תמורת בנימין,...",
-      "display_ref_he": "חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
-      "display_ref_en": "Chiddushei HaRadal on Midrash Rabbah",
+      "display_ref_he": "שמות רבה ל״ב:ג׳:ב׳",
+      "display_ref_en": "Shemot Rabbah",
       "source_key": "חידושי הרד\"ל על שמות רבה ל\"ב:ג':ב'",
       "requested_refs": [
-        "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳"
+        "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
+        "External:שמות רבה ל״ב:ג׳:ב׳"
       ],
-      "work_title_he": "חידושי הרד\"ל על מדרש רבה",
-      "locator_he": "על שמות רבה ל\"ב:ג':ב'",
-      "author_or_tradition_he": "רבי דוד לוריא (הרד\"ל)",
-      "category": "zohar_kabbalah",
+      "work_title_he": "שמות רבה",
+      "locator_he": "ל\"ב:ג':ב'",
+      "author_or_tradition_he": "חז\"ל",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "step_summary_he": "שאלת המפרשים בהגשת יהודה ותמיהת איחור הודאת האחים אחר המאסר",
@@ -43293,25 +43369,25 @@
           "provider": "sefaria_search",
           "label_he": "חפש בספריא ↗",
           "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9F&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+          "url": "https://www.sefaria.org/search?q=%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9F&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
         },
         {
           "provider": "wikisource_he_search",
           "label_he": "חפש בוויקיטקסט ↗",
           "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94&ns0=1"
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94&ns0=1"
         },
         {
           "provider": "jewishbooks_search",
           "label_he": "חפש באוצר הספרים היהודי ↗",
           "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94"
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94"
         },
         {
           "provider": "hebrewbooks_search",
           "label_he": "חפש בהיברובוקס (גוגל) ↗",
           "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9F"
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9F"
         }
       ],
       "pipeline_origin": "legacy_migration",
@@ -43555,7 +43631,7 @@
       "resolution_status": "needs_manual_text"
     },
     {
-      "unresolved_id": "unres-b27df1ed16",
+      "unresolved_id": "unres-155e6b7d13",
       "citation_id": "cit-cue-vayigash-5674-02-s01-420",
       "maamar_id": "vayigash-5674-02",
       "section_id": "vayigash",
@@ -43571,16 +43647,17 @@
         "exact_text": "כמ\"ש הרמב\"ם"
       },
       "surrounding_context_he": "...שיוסף הוא בבחינת הראש שבישראל כבמדרש ויחי שאמר יוסף לשבטים אתם הגוף ואני הראש שנאמר תבואתה לראש יוסף, והוא זכור ושמור שהוא במוח, ויהודה הוא הלב של ישראל שהוא מלך ולבו לב כל העם כמ\"ש הרמב\"ם, ובשבת שזכור ושמור בדבור אחד נאמרו, והוא דוגמת התאחדות יהודה ויוסף שהוא התאחדות כלל ישראל ומרומז על לעתיד כבמדרש, והנה שלש מצות נצטוו ישראל בכניסתן לארץ למנות עליהם מלך ולמחות...",
-      "display_ref_he": "חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
-      "display_ref_en": "Chiddushei HaRadal on Midrash Rabbah",
+      "display_ref_he": "שמות רבה ל״ב:ג׳:ב׳",
+      "display_ref_en": "Shemot Rabbah",
       "source_key": "חידושי הרד\"ל על שמות רבה ל\"ב:ג':ב'",
       "requested_refs": [
-        "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳"
+        "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
+        "External:שמות רבה ל״ב:ג׳:ב׳"
       ],
-      "work_title_he": "חידושי הרד\"ל על מדרש רבה",
-      "locator_he": "על שמות רבה ל\"ב:ג':ב'",
-      "author_or_tradition_he": "רבי דוד לוריא (הרד\"ל)",
-      "category": "zohar_kabbalah",
+      "work_title_he": "שמות רבה",
+      "locator_he": "ל\"ב:ג':ב'",
+      "author_or_tradition_he": "חז\"ל",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "step_summary_he": "זיווג יוסף כראש ויהודה כלב בהשפעת השבת לכלל ישראל",
@@ -43601,25 +43678,25 @@
           "provider": "sefaria_search",
           "label_he": "חפש בספריא ↗",
           "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9D&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+          "url": "https://www.sefaria.org/search?q=%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9D&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
         },
         {
           "provider": "wikisource_he_search",
           "label_he": "חפש בוויקיטקסט ↗",
           "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94&ns0=1"
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94&ns0=1"
         },
         {
           "provider": "jewishbooks_search",
           "label_he": "חפש באוצר הספרים היהודי ↗",
           "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94"
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94"
         },
         {
           "provider": "hebrewbooks_search",
           "label_he": "חפש בהיברובוקס (גוגל) ↗",
           "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99+%D7%94%D7%A8%D7%93%22%D7%9C+%D7%A2%D7%9C+%D7%9E%D7%93%D7%A8%D7%A9+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9D"
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%A9%D7%9E%D7%95%D7%AA+%D7%A8%D7%91%D7%94+%D7%94%D7%A8%D7%9E%D7%91%D7%9D"
         }
       ],
       "pipeline_origin": "legacy_migration",
@@ -46178,6 +46255,78 @@
       "pipeline_origin": "legacy_migration",
       "audit_id": "aud-cit-cue-vayigash-5680-01-s03-534",
       "resolution_status": "needs_manual_text"
+    },
+    {
+      "unresolved_id": "unres-ed33604e66",
+      "citation_id": "cit-cue-vayigash-5680-01-s04-536",
+      "maamar_id": "vayigash-5680-01",
+      "section_id": "vayigash",
+      "section_title_he": "פרשת ויגש",
+      "year_he": "תר\"פ",
+      "maamar_header_he": "עומק הנסיון של האחים והתיקון של תשובה סגי בכיבוד אב",
+      "shard_path": "data/maamarim/vayigash/vayigash-5680-01.json",
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 10:4",
+      "source_anchor": {
+        "char_start": 200,
+        "char_end": 202,
+        "exact_text": "שם"
+      },
+      "surrounding_context_he": "...יוסף הצדיק יסוד עולם, והוא נקרא ראש ישראל כבמדרש ויחי שיוסף בערך השבטים הוא כראש בערך הגוף, והנה הי' נחשב להם כפגם חטא הידוע שהוא בראש, ועוד שנסתעף מזה הא דויפוזו זרועי ידיו כברש\"י שם, וע\"כ הי' נזקקין לתשובה סגי הנוגע בשכל ומוח כנ\"ל, והנה ידוע שמצות כיבוד אב נוגע בחכמה וכיבוד אם בבינה [ובזה פרשתי לי מאמר תקה\"ז בהקדמה תלת עלמין נינהו תרין ירית בכיבוד אב ואם וחד...",
+      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד",
+      "display_ref_en": "Rashi",
+      "source_key": "רש\"י על בראשית מ\"ט:כ\"ד",
+      "requested_refs": [
+        "External:רש\"י על בראשית מ״ט:כ״ד"
+      ],
+      "work_title_he": "רש\"י",
+      "locator_he": "על בראשית מ\"ט:כ\"ד",
+      "author_or_tradition_he": "רבי שלמה יצחקי (רש\"י)",
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "step_summary_he": "השוואת פגם מכירת ראש ישראל לחטא הדורש תשובה שכלית",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "sefaria",
+          "query": "External:רש\"י על בראשית מ״ט:כ״ד",
+          "status": "not_found",
+          "detail": "Not present in local Sefaria SQLite database."
+        }
+      ],
+      "candidate_leads": [],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%A8%D7%A9%22%D7%99+%D7%A9%D7%9D&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%A8%D7%A9%22%D7%99&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%A8%D7%A9%22%D7%99"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%A8%D7%A9%22%D7%99+%D7%A9%D7%9D"
+        }
+      ],
+      "pipeline_origin": "legacy_migration",
+      "audit_id": "aud-cit-cue-vayigash-5680-01-s04-536",
+      "resolution_status": "open"
     },
     {
       "unresolved_id": "unres-cit-cue-vayigash-5680-03-s01-540",

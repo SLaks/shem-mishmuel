@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T01:54:34.402748+00:00",
+  "generated_at": "2027-01-01T04:03:44.079971+00:00",
   "stats": {
     "maamarim_indexed": 384,
     "kushya_clusters": 60,
@@ -9,8 +9,8 @@
     "rare_pair_bridges_count": 50,
     "halacha_bridges_count": 90,
     "beit_abba_echoes_count": 0,
-    "citation_expounder_graph_count": 1193,
-    "longitudinal_chains_count": 184
+    "citation_expounder_graph_count": 1195,
+    "longitudinal_chains_count": 185
   },
   "kushya_matrix": [
     {
@@ -2177,116 +2177,59 @@
       ]
     },
     {
-      "kushya_id": "ksh-shabbat-21b-1-14e61506b6",
-      "label_he": "קושיות ועיונים סביב שבת כ״א ע״ב",
+      "kushya_id": "ksh-shabbat-21b-10-tumah-a8bdb8210f",
+      "label_he": "שבת כ״א ע״ב — טומאה הותרה או דחויה בציבור ופך השמן החתום",
       "anchor_refs": [
         {
-          "sefaria_ref": "Shabbat 21b:1",
+          "sefaria_ref": "Shabbat 21b:10",
           "display_he": "שבת כ״א ע״ב"
         }
       ],
-      "question_summary_he": "כיצד ייתכן שגופים ונפשות שאין להם עלייה בקדושת השבת העצומה זוכים לעלייה בימי החנוכה שהם ימי חול (כפי שנרמז בדין פתילות ושמנים שאין מדליקין בהן בשבת ומדליקין בהן בחנוכה)? | מדוע נשארה מצוות נר חנוכה – שיסודה במנורת המקדש – נוהגת בגבולין אף בזמן הגלות (מה שלא",
+      "question_summary_he": "מהו העומק הרוחני של טומאת 'כל השמנים שבהיכל' על ידי היוונים, ומדוע דווקא פך השמן החתום בחותמו של כהן גדול עמד בפני טומאתם והצמיח את נס ריבוי האור?",
       "occurrences": [
         {
-          "maamar_id": "miketz-5673-06",
-          "title_he": "עליית האנשים המגושמים בנר חנוכה מכוח מסירות הנפש",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ג",
-          "year_num": 5673,
-          "occasion_he": "שנת תרע\"ג. מקץ ושבת חנוכה",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מדוע אנשים מגושמים ביותר שאין להם עלייה בשבת זוכים לעלייה בחנוכה?",
-          "opening_catalyst_ref": "Shabbat 21b:1"
-        },
-        {
-          "maamar_id": "miketz-5674-06",
-          "title_he": "תיקון הנפשות בחנוכה באמצעות מידת העזות דקדושה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ד",
-          "year_num": 5674,
-          "occasion_he": "שנת תרע\"ד. מקץ ושבת חנוכה",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מדוע נפשות שאין להן עלייה ותיקון בשבת מתוקנות ומתעלות בחנוכה?",
-          "opening_catalyst_ref": "Shabbat 21b:1"
-        },
-        {
-          "maamar_id": "miketz-5677-03",
-          "title_he": "פתילות ושמנים הכשרים בחנוכה והבדל נרות המנורה מנרות חנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ז",
-          "year_num": 5677,
-          "occasion_he": "שנת תרע\"ז. מקץ ושבת חנוכה",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מדוע התירו חכמים להדליק בחנוכה בפתילות ושמנים שאין מדליקין בהם בשבת ובמקדש, אף שתקנו את נר חנוכה דומיא דמנורה?",
-          "opening_catalyst_ref": "Shabbat 21b:1"
-        },
-        {
-          "maamar_id": "chanukah-5683-02",
-          "title_he": "אור חנוכה הבוקע חושך עצמיי ומעלה נפשות שאין עולות בשבת",
-          "parsha_id": "chanukah",
-          "year_he": "תרפ\"ג",
-          "year_num": 5683,
-          "occasion_he": "ליל ג' מוצש\"ק",
-          "seg_index": 2,
-          "kushya_excerpt_he": "כיצד ייתכן שגופים ונפשות שאין להם עלייה בקדושת השבת העצומה זוכים לעלייה בימי החנוכה שהם ימי חול (כפי שנרמז בדין פתילות ושמנים שאין מדליקין בהן בשבת ומדליקין בהן בחנוכה)? | מדוע נשארה מצוות נר חנוכה – שיסודה במנורת המקדש – נוהגת בגבולין אף בזמן הגלות (מה שלא מצינו בשאר מצוות המקדש), ומדוע אנו אומרים \"והדליקו נרות",
-          "opening_catalyst_ref": "Shabbat 21b:1"
-        }
-      ]
-    },
-    {
-      "kushya_id": "ksh-shabbat-21b-5-6-af86e60a8b",
-      "label_he": "קושיות ועיונים סביב שבת כ״א ע״ב",
-      "anchor_refs": [
-        {
-          "sefaria_ref": "Shabbat 21b:5-6",
-          "display_he": "שבת כ״א ע״ב"
-        }
-      ],
-      "question_summary_he": "כיצד מדמים בית שמאי את נרות חנוכה לפרי החג ('פוחת והולך כנגד פרי החג'), והרי שבעים פרי החג קרבים עבור שבעים האומות שלא יצדה העולם, ואילו נרות חנוכה אינם מודלקים כלל עבור האומות?",
-      "occurrences": [
-        {
-          "maamar_id": "chanukah-5672-05",
-          "title_he": "מחלוקת בית שמאי ובית הלל בתיקון גסות הרוח היוונית",
+          "maamar_id": "chanukah-5672-02",
+          "title_he": "פך השמן בחותם כהן גדול כנקודת היראה הפנימית שבישראל",
           "parsha_id": "chanukah",
           "year_he": "תרע\"ב",
           "year_num": 5672,
-          "occasion_he": "ליל ו'",
+          "occasion_he": "ליל ג'",
           "seg_index": 2,
-          "kushya_excerpt_he": "כיצד מדמים בית שמאי את נרות חנוכה לפרי החג ('פוחת והולך כנגד פרי החג'), והרי שבעים פרי החג קרבים עבור שבעים האומות שלא יצדה העולם, ואילו נרות חנוכה אינם מודלקים כלל עבור האומות?",
-          "opening_catalyst_ref": "Shabbat 21b:5-6"
+          "kushya_excerpt_he": "מהו העומק הרוחני של טומאת 'כל השמנים שבהיכל' על ידי היוונים, ומדוע דווקא פך השמן החתום בחותמו של כהן גדול עמד בפני טומאתם והצמיח את נס ריבוי האור?",
+          "opening_catalyst_ref": "Shabbat 21b:10"
         },
         {
-          "maamar_id": "chanukah-5674-01",
-          "title_he": "נרות חנוכה ופרי החג ככלים לשמחת הקירוב שאחר הריחוק",
+          "maamar_id": "chanukah-5672-08",
+          "title_he": "תעלומות חכמה בבחינת אין כחותם כהן גדול שלא נטמא",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ב",
+          "year_num": 5672,
+          "occasion_he": "ליל ז'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "לפי ביאור ה'אבני נזר' שאין מגע נכרי פוסל בשמן משום שהשמן עניינו בחשאי ובפנימיות ואילו האומות הן בהתגלות – היאך היה בכוח היוונים לטמא את כל השמנים שבהיכל, ומה ייחד את פך השמן החתום בחותם כהן גדול שבו לא יכלו לשלוט?",
+          "opening_catalyst_ref": "Shabbat 21b:10"
+        },
+        {
+          "maamar_id": "chanukah-5674-08",
+          "title_he": "פך השמן של כהן גדול: בירור נקודת האמת מול הונאת יון",
           "parsha_id": "chanukah",
           "year_he": "תרע\"ד",
           "year_num": 5674,
-          "occasion_he": "שנת תרע\"ד. ליל א'",
+          "occasion_he": "ליל ח'",
           "seg_index": 2,
-          "kushya_excerpt_he": "מה עניין נרות חנוכה לפרי החג בסברת בית שמאי – הלא פרי החג פוחתים והולכים כנגד שבעים האומות הכלות והולכות, ואילו נרות חנוכה הם לאורה ולשמחה לישראל שראוי שתתעלה ותלך? | בעצם מצוות פרי החג בסוכות נראית סתירה: מצד אחד מקריבים אותם לשלוות שבעים האומות (וכלימוד דרך ארץ לכבד אכסנאי), ומצד שני הם פוחתים והולכים לרמז שיכלו",
-          "opening_catalyst_ref": "Shabbat 21b:5-6"
+          "kushya_excerpt_he": "מה משמעות הדבר שטמאו היוונים את כל השמנים שבהיכל ולא נותר אלא פך אחד החתום בחותמו של כהן גדול",
+          "opening_catalyst_ref": "Shabbat 21b:10"
         },
         {
-          "maamar_id": "chanukah-5677-01",
-          "title_he": "נר חנוכה ככלי לאהבה או כהמשכת אור החכמה",
+          "maamar_id": "chanukah-5677-06",
+          "title_he": "דחיית זוהמת יוון מרתיחת התורה של חכמי המשנה",
           "parsha_id": "chanukah",
           "year_he": "תרע\"ז",
           "year_num": 5677,
-          "occasion_he": "שנת תרע\"ז. ליל א'",
+          "occasion_he": "ליל ו'",
           "seg_index": 2,
-          "kushya_excerpt_he": "מהו שורש מחלוקתם של בית שמאי ובית הלל בעצם מהות פעולתה של מצות נר חנוכה שמכוחו נחלקו אם 'פוחת והולך' או 'מוסיף והולך', ומה הקשר הפנימי בין נר חנוכה לבין הקרבת שבעים פרי החג המתמעטים והולכים?",
-          "opening_catalyst_ref": "Shabbat 21b:5-6"
-        },
-        {
-          "maamar_id": "chanukah-5679-03",
-          "title_he": "פוחת או מוסיף והולך: דחיית החושך לעומת תוספת גילוי אלוקי",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ט",
-          "year_num": 5679,
-          "occasion_he": "ליל ג'",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מה עניין השוואת בית שמאי את נרות חנוכה – שהם אורה ושמחה לישראל ('אל ה' ויאר לנו') וראוי שילכו ויאירו יותר – לשבעים פרי החג שכנגד שבעים אומות שמתמעטים לרמז שיהיו כלים והולכים? | מה פירוש דברי הזוהר הקדוש על שבעים פרי החג שבגלל שישראל מקריבים אותם בטוב לב ובחדוות רצון מתהפכת שמחתנו עליהם לגחלים לוהטות ('חדוותא דילן עבדי",
-          "opening_catalyst_ref": "Shabbat 21b:5-6"
+          "kushya_excerpt_he": "כיצד נתבררו ונטהרו ישראל מן הזוהמא הרוחנית שהטילו בהם היוונים בגזירותיהם ובטומאת השמנים, ומהו הקשר הפנימי שבין ימי מפלת יוון בחנוכה לבין מועד לידת 'אותו האיש', מנהג הביטול מתלמוד תורה באותו לילה, ועונשו בצואה רותחת?",
+          "opening_catalyst_ref": "Shabbat 21b:10"
         }
       ]
     },
@@ -3575,6 +3518,52 @@
           "opening_catalyst_ref": "Genesis 45:26"
         }
       ]
+    },
+    {
+      "kushya_id": "ksh-genesis-45-27-183514d636",
+      "label_he": "קושיות ועיונים סביב בראשית מ״ה:כ״ז",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Genesis 45:27",
+          "display_he": "בראשית מ״ה:כ״ז"
+        }
+      ],
+      "question_summary_he": "מדוע ביקש יוסף מן האחים להזכיר ליעקב את פרשת עגלה הערופה רק אם לא יאמין להם ולא מיד בתחילה?",
+      "occurrences": [
+        {
+          "maamar_id": "vayigash-5673-04",
+          "title_he": "סימן עגלה ערופה וכוח השמחה להחלשת תוקף הגלות",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ג",
+          "year_num": 5673,
+          "occasion_he": "שנת תרע\"ג",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מדוע ביקש יוסף מן האחים להזכיר ליעקב את פרשת עגלה הערופה רק אם לא יאמין להם ולא מיד בתחילה?",
+          "opening_catalyst_ref": "Bereshit Rabbah 94:3"
+        },
+        {
+          "maamar_id": "vayigash-5677-03",
+          "title_he": "האמונה במדרגת יוסף חי וסוד העגלות כירידה צורך עלייה",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ז",
+          "year_num": 5677,
+          "occasion_he": "שנת תרע\"ז",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע לא האמין יעקב אבינו לבניו שבישרו לו כי יוסף עודנו חי? | כיצד חיזקו העגלות ששלח יוסף את אמונת יעקב בצדקתו והחיו את רוחו?",
+          "opening_catalyst_ref": "Genesis 45:26"
+        },
+        {
+          "maamar_id": "vayigash-5681-03",
+          "title_he": "התמדת הצדקות בשיא הגדולה ורמז העגלות",
+          "parsha_id": "vayigash",
+          "year_he": "תרפ\"א",
+          "year_num": 5681,
+          "occasion_he": "שנת תרפ\"א",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מדוע לא האמין יעקב בתחילה שיוסף חי בצדקתו בהיותו מושל בכל ארץ מצרים? | מדוע נאמר בעגלות ששלח יוסף לשאת אותו ולא להוריד אותו למצרים?",
+          "opening_catalyst_ref": "Genesis 45:26"
+        }
+      ]
     }
   ],
   "mashal_index": [
@@ -4199,7 +4188,7 @@
         "Shabbat 23b:4",
         "Chidushei Agadot on Shabbat 23b:1",
         "Isaiah 29:13",
-        "Shabbat 21b:10"
+        "Shabbat 21b:10-11"
       ]
     },
     {
@@ -7695,8 +7684,8 @@
       "display_a_he": "בראשית רבה ב׳:ד׳",
       "ref_b": "Shabbat 21b:10",
       "display_b_he": "שבת כ״א ע״ב",
-      "pair_idf_score": 5.683,
-      "parashah_pmi_surprise": 1.629,
+      "pair_idf_score": 5.68,
+      "parashah_pmi_surprise": 1.71,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5674-08",
@@ -7755,12 +7744,12 @@
           "seg_index_b": 4
         },
         {
-          "maamar_id": "chanukah-5681-09",
-          "title_he": "חנוך לנער בהתחדשות מתמדת וגילוי חובת הנפש באור נרות חנוכה",
-          "parsha_id": "chanukah",
-          "year_he": "תרפ\"א",
+          "maamar_id": "miketz-5672-04",
+          "title_he": "קליפת יוון כנגד מידת יעקב ותיקון הפנימיות ברגש הנפש",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ב",
           "seg_index_a": 1,
-          "seg_index_b": 1
+          "seg_index_b": 2
         },
         {
           "maamar_id": "vayeshev-5674-01",
@@ -8438,6 +8427,110 @@
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
           "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה ויומא י״ח ע״א)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-shabbat-21b-10-shabbat-2-c5f5984bfa",
+      "ref_a": "Shabbat 21b:10",
+      "display_a_he": "שבת כ״א ע״ב",
+      "ref_b": "Shabbat 21b:8",
+      "display_b_he": "שבת כ״א ע״ב",
+      "pair_idf_score": 6.335,
+      "parashah_pmi_surprise": 1.883,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "chanukah-5674-02",
+          "title_he": "טומאה דחויה בציבור לעומת בריחת הטומאה מפני אור חנוכה",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ד",
+          "seg_index_a": 2,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "chanukah-5677-07",
+          "title_he": "כבתה אין זקוק לה ומעלת המעשה החיצוני נגד יוון",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 2,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "chanukah-5677-08",
+          "title_he": "ניצחון החשמונאים למעלה מהטבע והתפשטות אור השמיני ברשות הרבים",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "chanukah-5681-01",
+          "title_he": "מזוזה בימין ונר חנוכה בשמאל להכניע יצרי החמור והשור",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"א",
+          "seg_index_a": 4,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "chanukah-5681-05",
+          "title_he": "הארת ימים טובים בחנוכה בלא איסור מלאכה בכוח צלם אלוקים",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"א",
+          "seg_index_a": 4,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "miketz-5677-06",
+          "title_he": "תיקון מידת העוז בקדושה ושמירת נר חנוכה בחול ובשבת",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "miketz-5678-01",
+          "title_he": "אש יעקב ולהבת יוסף בהכנעת הרע ובטעם שתי שנות המאסר",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 8,
+          "seg_index_b": 8
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bava Batra 25b:8",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Isaiah 60:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Niddah 41b",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Pesachim 112a:8",
+          "target_work_he": "תלמוד בבלי",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
+        },
+        {
+          "target_ref": "Pirkei Avot 5:20",
+          "target_work_he": "משנה ותוספתא",
+          "target_stream": "lomdus_halacha",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
         }
       ]
     },
@@ -9210,102 +9303,6 @@
       ]
     },
     {
-      "bridge_id": "rpb-shabbat-21b-10-shabbat-2-c5f5984bfa",
-      "ref_a": "Shabbat 21b:10",
-      "display_a_he": "שבת כ״א ע״ב",
-      "ref_b": "Shabbat 21b:8",
-      "display_b_he": "שבת כ״א ע״ב",
-      "pair_idf_score": 6.316,
-      "parashah_pmi_surprise": 1.83,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "chanukah-5674-02",
-          "title_he": "טומאה דחויה בציבור לעומת בריחת הטומאה מפני אור חנוכה",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ד",
-          "seg_index_a": 2,
-          "seg_index_b": 3
-        },
-        {
-          "maamar_id": "chanukah-5677-07",
-          "title_he": "כבתה אין זקוק לה ומעלת המעשה החיצוני נגד יוון",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 2,
-          "seg_index_b": 3
-        },
-        {
-          "maamar_id": "chanukah-5677-08",
-          "title_he": "ניצחון החשמונאים למעלה מהטבע והתפשטות אור השמיני ברשות הרבים",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "chanukah-5681-01",
-          "title_he": "מזוזה בימין ונר חנוכה בשמאל להכניע יצרי החמור והשור",
-          "parsha_id": "chanukah",
-          "year_he": "תרפ\"א",
-          "seg_index_a": 4,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "chanukah-5681-05",
-          "title_he": "הארת ימים טובים בחנוכה בלא איסור מלאכה בכוח צלם אלוקים",
-          "parsha_id": "chanukah",
-          "year_he": "תרפ\"א",
-          "seg_index_a": 4,
-          "seg_index_b": 6
-        },
-        {
-          "maamar_id": "miketz-5677-06",
-          "title_he": "תיקון מידת העוז בקדושה ושמירת נר חנוכה בחול ובשבת",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Bava Batra 25b:8",
-          "target_work_he": "תלמוד בבלי",
-          "target_stream": "lomdus_halacha",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
-        },
-        {
-          "target_ref": "Isaiah 60:2",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
-        },
-        {
-          "target_ref": "Niddah 41b",
-          "target_work_he": "תלמוד בבלי",
-          "target_stream": "lomdus_halacha",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
-        },
-        {
-          "target_ref": "Pesachim 112a:8",
-          "target_work_he": "תלמוד בבלי",
-          "target_stream": "lomdus_halacha",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
-        },
-        {
-          "target_ref": "Pirkei Avot 5:20",
-          "target_work_he": "משנה ותוספתא",
-          "target_stream": "lomdus_halacha",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב ושבת כ״א ע״ב)."
-        }
-      ]
-    },
-    {
       "bridge_id": "rpb-genesis-37-7-proverbs-10-b6a0528e22",
       "ref_a": "Genesis 37:7",
       "display_a_he": "בראשית ל״ז:ז׳",
@@ -9671,7 +9668,7 @@
       "display_a_he": "בראשית רבה פ״ט:ג׳",
       "ref_b": "Psalms 40:5",
       "display_b_he": "תהלים מ׳:ה׳",
-      "pair_idf_score": 9.179,
+      "pair_idf_score": 9.049,
       "parashah_pmi_surprise": 2.293,
       "maamar_occurrences": [
         {
@@ -10826,6 +10823,94 @@
       ]
     },
     {
+      "bridge_id": "rpb-genesis-37-2-rashi-on-ex-53e55fdead",
+      "ref_a": "Genesis 37:2",
+      "display_a_he": "בראשית ל״ז:ב׳",
+      "ref_b": "Rashi on Exodus 1:5:1",
+      "display_b_he": "רש\"י על שמות א׳:ה׳:א׳",
+      "pair_idf_score": 7.946,
+      "parashah_pmi_surprise": 2.68,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "miketz-5677-01",
+          "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 11,
+          "seg_index_b": 11
+        },
+        {
+          "maamar_id": "vayeshev-5673-03",
+          "title_he": "עמידה וקיום למעשי האדם בכח הנשמה",
+          "parsha_id": "vayeshev",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayeshev-5675-02",
+          "title_he": "טעם הקדמת שבת למילה ותנחומי התינוק בליל שבת",
+          "parsha_id": "vayeshev",
+          "year_he": "תרע\"ה",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayigash-5680-01",
+          "title_he": "עומק הנסיון של האחים והתיקון של תשובה סגי בכיבוד אב",
+          "parsha_id": "vayigash",
+          "year_he": "תר\"פ",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayigash-5681-03",
+          "title_he": "התמדת הצדקות בשיא הגדולה ורמז העגלות",
+          "parsha_id": "vayigash",
+          "year_he": "תרפ\"א",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 34:10",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 48:9",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 84:10",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 98:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
+        }
+      ]
+    },
+    {
       "bridge_id": "rpb-genesis-47-28-job-3-26-f65cbfc0a5",
       "ref_a": "Genesis 47:28",
       "display_a_he": "בראשית מ״ז:כ״ח",
@@ -10998,94 +11083,6 @@
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
           "relationship_note_he": "מציין את שני המקורות יחד (משלי י׳:כ״ה וזוהר הקדוש, בראשית ל״ה:ב׳)."
-        }
-      ]
-    },
-    {
-      "bridge_id": "rpb-genesis-37-2-rashi-on-ex-53e55fdead",
-      "ref_a": "Genesis 37:2",
-      "display_a_he": "בראשית ל״ז:ב׳",
-      "ref_b": "Rashi on Exodus 1:5:1",
-      "display_b_he": "רש\"י על שמות א׳:ה׳:א׳",
-      "pair_idf_score": 7.794,
-      "parashah_pmi_surprise": 2.68,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "miketz-5677-01",
-          "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 11,
-          "seg_index_b": 11
-        },
-        {
-          "maamar_id": "vayeshev-5673-03",
-          "title_he": "עמידה וקיום למעשי האדם בכח הנשמה",
-          "parsha_id": "vayeshev",
-          "year_he": "תרע\"ג",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayeshev-5675-02",
-          "title_he": "טעם הקדמת שבת למילה ותנחומי התינוק בליל שבת",
-          "parsha_id": "vayeshev",
-          "year_he": "תרע\"ה",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayigash-5680-01",
-          "title_he": "עומק הנסיון של האחים והתיקון של תשובה סגי בכיבוד אב",
-          "parsha_id": "vayigash",
-          "year_he": "תר\"פ",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayigash-5681-03",
-          "title_he": "התמדת הצדקות בשיא הגדולה ורמז העגלות",
-          "parsha_id": "vayigash",
-          "year_he": "תרפ\"א",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Bereshit Rabbah 34:10",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 48:9",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 84:10",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 93:8",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 98:2",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
         }
       ]
     },
@@ -11711,8 +11708,8 @@
       "display_a_he": "בראשית רבה ב׳:ד׳",
       "ref_b": "Rashi on Genesis 29:35:1",
       "display_b_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
-      "pair_idf_score": 7.231,
-      "parashah_pmi_surprise": 2.28,
+      "pair_idf_score": 7.192,
+      "parashah_pmi_surprise": 2.259,
       "maamar_occurrences": [
         {
           "maamar_id": "chanukah-5673-04",
@@ -12051,37 +12048,37 @@
       ]
     },
     {
-      "bridge_id": "rpb-shabbat-21b-10-vayikra-r-346bc2ad5e",
+      "bridge_id": "rpb-shabbat-21b-10-siddur-as-a713799b47",
       "ref_a": "Shabbat 21b:10",
       "display_a_he": "שבת כ״א ע״ב",
-      "ref_b": "Vayikra Rabbah 13:5",
-      "display_b_he": "ויקרא רבה י״ג:ה׳",
-      "pair_idf_score": 6.853,
-      "parashah_pmi_surprise": 2.33,
+      "ref_b": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNisim",
+      "display_b_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
+      "pair_idf_score": 6.998,
+      "parashah_pmi_surprise": 2.184,
       "maamar_occurrences": [
-        {
-          "maamar_id": "chanukah-5674-03",
-          "title_he": "הרגיל בנר: קביעות מידת ההתחדשות וסגולת בנים תלמידי חכמים",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ד",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
         {
           "maamar_id": "chanukah-5679-08",
           "title_he": "תיקון המוח והלב בחנוכה: חוקי רצונך ואיסור השימוש לאורה",
           "parsha_id": "chanukah",
           "year_he": "תרע\"ט",
           "seg_index_a": 5,
-          "seg_index_b": 4
+          "seg_index_b": 2
         },
         {
-          "maamar_id": "chanukah-5680-01",
-          "title_he": "חנו כ\"ה: התכללות שמונת הימים בכ\"ה תיבות של קריאת שמע",
+          "maamar_id": "chanukah-5680-02",
+          "title_he": "התרחבות גבול הקדושה אל החיצוניות: והדליקו נרות בחצרות קדשך",
           "parsha_id": "chanukah",
           "year_he": "תר\"פ",
           "seg_index_a": 2,
-          "seg_index_b": 4
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "chanukah-5684-03",
+          "title_he": "בחינת חרב וקשת וקידוש במותר לך מול התפשטות יוון ומעלת יוסף הצדיק",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"ד",
+          "seg_index_a": 5,
+          "seg_index_b": 8
         },
         {
           "maamar_id": "miketz-5672-04",
@@ -12092,49 +12089,49 @@
           "seg_index_b": 1
         },
         {
-          "maamar_id": "vayeshev-5674-01",
-          "title_he": "עצם הקדושה שבקדושה: סוד יסורי יעקב כנגד ארבע המלכיות ובקדושת השבת",
-          "parsha_id": "vayeshev",
-          "year_he": "תרע\"ד",
+          "maamar_id": "miketz-5673-01",
+          "title_he": "קטרוג הערלה בבית שני ופגם המוח בחנוכה",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ג",
           "seg_index_a": 4,
-          "seg_index_b": 5
+          "seg_index_b": 2
         }
       ],
       "external_bridges": [
         {
-          "target_ref": "Akeidat Yitzchak 90:1:5",
+          "target_ref": "Akeidat Yitzchak 13:1:6",
           "target_work_he": "עקידת יצחק",
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וויקרא רבה י״ג:ה׳)."
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
         },
         {
-          "target_ref": "Bava Batra 25b:8",
-          "target_work_he": "תלמוד בבלי",
-          "target_stream": "lomdus_halacha",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וויקרא רבה י״ג:ה׳)."
-        },
-        {
-          "target_ref": "Beitzah 39a:7",
-          "target_work_he": "תלמוד בבלי",
-          "target_stream": "lomdus_halacha",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וויקרא רבה י״ג:ה׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 2:4",
-          "target_work_he": "בראשית רבה",
+          "target_ref": "Genesis 22:17",
+          "target_work_he": "תנ\"ך",
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וויקרא רבה י״ג:ה׳)."
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
         },
         {
-          "target_ref": "Bereshit Rabbah 84:3",
-          "target_work_he": "בראשית רבה",
+          "target_ref": "Genesis 9:22",
+          "target_work_he": "תנ\"ך",
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וויקרא רבה י״ג:ה׳)."
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
+        },
+        {
+          "target_ref": "Genesis 9:23",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
+        },
+        {
+          "target_ref": "I Kings 6:4",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
         }
       ]
     }
@@ -13601,6 +13598,46 @@
       ]
     },
     {
+      "bridge_id": "hlb-mishnah-sanhedrin-6-5-fd3c2b3ced",
+      "halacha_ref": "Mishnah Sanhedrin 6:5",
+      "halacha_display_he": "משנה סנהדרין ו׳:ה׳",
+      "halacha_work_he": "משנה סנהדרין ו׳:ה׳",
+      "halacha_work_family": "talmud_mishnah",
+      "halacha_stream": "lomdus_halacha",
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-04",
+          "title_he": "שייכות חנוכה למדת ההוד בהכרת הנס והצרה למפרע",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ג",
+          "seg_index": 2,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "כשאינו יכול להתפלל, בזה לבד שמיצר שכינה מה אומרת קלני מראשי נחשב נמי שיש לו קצת חלק בהישועה שהרי במה שהי' מיצר הי' סיבה להישועה, אבל כשלא ידע כלל מהצרה א\"כ לא הי' שום סיבה להישועה אלא הקב\"ה לבדו ע\"ז יש להודות להשי\"ת",
+          "citation_id": "cit-chanukah-5673-04-s02-05"
+        },
+        {
+          "maamar_id": "shemos-5673-03",
+          "title_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות הצעקה מעבר לצער הפרטי",
+          "parsha_id": "shemos",
+          "year_he": "תרע\"ג",
+          "seg_index": 1,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "שאמר הרבי מלובלין והמגיד מקאזניץ שבזמן שאדם מצטער שכינה מה אומרת קלני מראשי, ואיש שיש לו צרה רח\"ל ומתפלל להשי\"ת אם איננו משים אל לבו צערו אלא כביכול צער השכינה כל המקטריגים בדילין ממנו, אך זה עצמו שישכח לשעתו את רישו עד",
+          "citation_id": "cit-mem-shemos-5673-03-s01-03"
+        },
+        {
+          "maamar_id": "shemos-5680-01",
+          "title_he": "טעם עיכוב הגאולה ושיתוף כבוד שמים בצערן של ישראל",
+          "parsha_id": "shemos",
+          "year_he": "תר\"פ",
+          "seg_index": 4,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "שייך אלא כשדנין על האדם עצמו, אבל בזמן שאדם מצטער שכינה מה אומרת קלני מראשי כו' ועל צער השכינה אין שייך קטרוג, וע\"כ כשאדם מתפלל אל יתפלל על ישועת עצמו שאז יש כמה מקטריגים אלא יתפלל על צער השכינה בע\"כ יסתום פיהם עכ\"ד.",
+          "citation_id": "cit-shemos-5680-01-05"
+        }
+      ]
+    },
+    {
       "bridge_id": "hlb-mishneh-torah-kings-and--e647925b7a",
       "halacha_ref": "Mishneh Torah, Kings and Wars 12:2",
       "halacha_display_he": "רמב\"ם, הלכות מלכים ומלחמות י״ב:ב׳",
@@ -14137,36 +14174,6 @@
           "source_type": "citation",
           "synthesis_excerpt_he": "ולעשות] אין למעלה הימנה כאמרם ז\"ל ותלמוד תורה כנגד כולם:",
           "citation_id": "cit-qc-vayechi-5675-01-s11-01"
-        }
-      ]
-    },
-    {
-      "bridge_id": "hlb-mishnah-sanhedrin-6-5-fd3c2b3ced",
-      "halacha_ref": "Mishnah Sanhedrin 6:5",
-      "halacha_display_he": "משנה סנהדרין ו׳:ה׳",
-      "halacha_work_he": "משנה סנהדרין ו׳:ה׳",
-      "halacha_work_family": "talmud_mishnah",
-      "halacha_stream": "lomdus_halacha",
-      "occurrences": [
-        {
-          "maamar_id": "chanukah-5673-04",
-          "title_he": "שייכות חנוכה למדת ההוד בהכרת הנס והצרה למפרע",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ג",
-          "seg_index": 2,
-          "source_type": "citation",
-          "synthesis_excerpt_he": "כשאינו יכול להתפלל, בזה לבד שמיצר שכינה מה אומרת קלני מראשי נחשב נמי שיש לו קצת חלק בהישועה שהרי במה שהי' מיצר הי' סיבה להישועה, אבל כשלא ידע כלל מהצרה א\"כ לא הי' שום סיבה להישועה אלא הקב\"ה לבדו ע\"ז יש להודות להשי\"ת",
-          "citation_id": "cit-chanukah-5673-04-s02-05"
-        },
-        {
-          "maamar_id": "vayigash-5673-01",
-          "title_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ג",
-          "seg_index": 7,
-          "source_type": "citation",
-          "synthesis_excerpt_he": "הי' נוגע למעלה ק\"ו מאדם אחר פרטי שבזמן שאדם מצטער שכינה מה אומרת קלני מראשי, ומובן עד היכן הי' מגיע צער של אותו צדיק, וע\"כ באשר לא השכיל יהודה על מסירת הנפש חשבו שאבד מעלת המלוכה, ומעתה יובן דברי המדרש שמא ימחול לי",
-          "citation_id": "cit-mem-vayigash-5673-01-s07-05"
         }
       ]
     },
@@ -16771,14 +16778,6 @@
           "angle_id": "ang-9cd905f1",
           "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו",
           "sm_occurrences": [
-            {
-              "maamar_id": "miketz-5671-04",
-              "seg_index": 1,
-              "citation_id": "cit-mem-miketz-5671-04-s01-03",
-              "title_he": "סיבת טימוי השמנים ביוון ותיקון הטעם והריח בחנוכה",
-              "parsha_id": "miketz",
-              "year_he": "תרע\"א"
-            },
             {
               "maamar_id": "miketz-5677-01",
               "seg_index": 6,
@@ -20386,14 +20385,6 @@
               "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
               "parsha_id": "vayeshev",
               "year_he": "תרע\"ג"
-            },
-            {
-              "maamar_id": "vayeshev-5673-05",
-              "seg_index": 2,
-              "citation_id": "cit-mem-vayeshev-5673-05-s02-01",
-              "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
-              "parsha_id": "vayeshev",
-              "year_he": "תרע\"ג"
             }
           ],
           "external_expounders": []
@@ -20600,6 +20591,21 @@
               "one_line_note_he": "המפרש מיישב את נוסח המדרש ומבאר שאמיתות הביטחון נלמדת מעונש יוסף וממילת רהבים הרומזת למצרים"
             }
           ]
+        },
+        {
+          "angle_id": "ang-f0a05b84",
+          "angle_label_he": "כיוון כללי",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayeshev-5673-05",
+              "seg_index": 2,
+              "citation_id": "cit-mem-vayeshev-5673-05-s02-01",
+              "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
+              "parsha_id": "vayeshev",
+              "year_he": "תרע\"ג"
+            }
+          ],
+          "external_expounders": []
         }
       ]
     },
@@ -25876,7 +25882,7 @@
       "angles": [
         {
           "angle_id": "ang-cbf4ed8e",
-          "angle_label_he": "מירוק שלש המתנות בארבע המלכויות עד לשלמות הגאולה העתידה",
+          "angle_label_he": "כיוון כללי",
           "sm_occurrences": [
             {
               "maamar_id": "shemos-5674-01",
@@ -25916,14 +25922,14 @@
               "display_he": "בראשית רבה ב׳:ד׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "מירוק שלש המתנות בארבע המלכויות עד לשלמות הגאולה העתידה"
+              "one_line_note_he": "כיוון כללי"
             },
             {
               "sefaria_ref": "Bereshit Rabbah 99:2",
               "display_he": "בראשית רבה צ״ט:ב׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_99.2",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "מירוק שלש המתנות בארבע המלכויות עד לשלמות הגאולה העתידה"
+              "one_line_note_he": "כיוון כללי"
             }
           ]
         }
@@ -28797,27 +28803,6 @@
       ]
     },
     {
-      "base_ref": "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
-      "display_he": "חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
-      "angles": [
-        {
-          "angle_id": "ang-8dae11b6",
-          "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
-          "sm_occurrences": [
-            {
-              "maamar_id": "vayigash-5674-01",
-              "seg_index": 2,
-              "citation_id": "cit-cue-vayigash-5674-01-s02-405",
-              "title_he": "מירוק החטא והשלמת התשובה בהתוודעות יוסף ויהודה",
-              "parsha_id": "vayigash",
-              "year_he": "תרע\"ד"
-            }
-          ],
-          "external_expounders": []
-        }
-      ]
-    },
-    {
       "base_ref": "External:מדרש חז\"ל",
       "display_he": "מדרש חז\"ל",
       "angles": [
@@ -29031,6 +29016,48 @@
               "title_he": "תפילת המוח והלב בלחש ובקול ומעלת לשון ואתחנן",
               "parsha_id": "vaeschanan",
               "year_he": "תרע\"ה"
+            }
+          ],
+          "external_expounders": []
+        }
+      ]
+    },
+    {
+      "base_ref": "External:רש\"י על בראשית מ״ט:כ״ד",
+      "display_he": "רש\"י על בראשית מ״ט:כ״ד",
+      "angles": [
+        {
+          "angle_id": "ang-001fae21",
+          "angle_label_he": "תיקון פגם מכירת יוסף על ידי כיבוד אב במעשה ובכלל",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5680-01",
+              "seg_index": 4,
+              "citation_id": "cit-cue-vayigash-5680-01-s04-536",
+              "title_he": "עומק הנסיון של האחים והתיקון של תשובה סגי בכיבוד אב",
+              "parsha_id": "vayigash",
+              "year_he": "תר\"פ"
+            }
+          ],
+          "external_expounders": []
+        }
+      ]
+    },
+    {
+      "base_ref": "External:שמות רבה ל״ב:ג׳:ב׳",
+      "display_he": "שמות רבה ל״ב:ג׳:ב׳",
+      "angles": [
+        {
+          "angle_id": "ang-8dae11b6",
+          "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5674-01",
+              "seg_index": 2,
+              "citation_id": "cit-cue-vayigash-5674-01-s02-405",
+              "title_he": "מירוק החטא והשלמת התשובה בהתוודעות יוסף ויהודה",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ד"
             }
           ],
           "external_expounders": []
@@ -30318,7 +30345,7 @@
       "angles": [
         {
           "angle_id": "ang-ba9f0d23",
-          "angle_label_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות",
+          "angle_label_he": "כיוון כללי",
           "sm_occurrences": [
             {
               "maamar_id": "shemos-5674-01",
@@ -30431,42 +30458,42 @@
               "display_he": "אברבנאל על יחזקאל ד׳:ז׳:א׳",
               "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel_4.7.1",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות"
+              "one_line_note_he": "כיוון כללי"
             },
             {
               "sefaria_ref": "Bereshit Rabbah 100",
               "display_he": "בראשית רבה ק׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות"
+              "one_line_note_he": "כיוון כללי"
             },
             {
               "sefaria_ref": "Bereshit Rabbah 100:8",
               "display_he": "בראשית רבה ק׳:ח׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות"
+              "one_line_note_he": "כיוון כללי"
             },
             {
               "sefaria_ref": "Bereshit Rabbah 40:6",
               "display_he": "בראשית רבה מ׳:ו׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_40.6",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות"
+              "one_line_note_he": "כיוון כללי"
             },
             {
               "sefaria_ref": "Or HaChaim on Genesis 15:13:2",
               "display_he": "אור החיים על בראשית ט״ו:י״ג:ב׳",
               "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_15.13.2",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות"
+              "one_line_note_he": "כיוון כללי"
             },
             {
               "sefaria_ref": "Sefat Emet, Genesis, Vayigash 9:4",
               "display_he": "שפת אמת, בראשית, ויגש תר\"מ",
               "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.4",
               "relationship_tier": "parallel_drasha",
-              "one_line_note_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות"
+              "one_line_note_he": "כיוון כללי"
             }
           ]
         },
@@ -47106,15 +47133,15 @@
       "display_he": "משנה סנהדרין ו׳:ה׳",
       "angles": [
         {
-          "angle_id": "ang-1a9ebc57",
-          "angle_label_he": "כיוון כללי",
+          "angle_id": "ang-ec9957ff",
+          "angle_label_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות התפילה אל צער כביכול",
           "sm_occurrences": [
             {
-              "maamar_id": "vayigash-5673-01",
-              "seg_index": 7,
-              "citation_id": "cit-mem-vayigash-5673-01-s07-05",
-              "title_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל",
-              "parsha_id": "vayigash",
+              "maamar_id": "shemos-5673-03",
+              "seg_index": 1,
+              "citation_id": "cit-mem-shemos-5673-03-s01-03",
+              "title_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות הצעקה מעבר לצער הפרטי",
+              "parsha_id": "shemos",
               "year_he": "תרע\"ג"
             }
           ],
@@ -48791,6 +48818,14 @@
             },
             {
               "maamar_id": "vayechi-5677-01",
+              "seg_index": 4,
+              "citation_id": "cit-cue-vayechi-5677-01-s04-201",
+              "title_he": "כפלי הפרנסה והגאולה והתגלותן דרך יעקב ויוסף והשבת",
+              "parsha_id": "vayechi",
+              "year_he": "תרע\"ז"
+            },
+            {
+              "maamar_id": "vayechi-5677-01",
               "seg_index": 12,
               "citation_id": "cit-vayechi-5677-01-27",
               "title_he": "כפלי הפרנסה והגאולה והתגלותן דרך יעקב ויוסף והשבת",
@@ -49768,6 +49803,13 @@
               "sefaria_ref": "Bereshit Rabbah 89:6",
               "display_he": "בראשית רבה פ״ט:ו׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
+              "relationship_tier": "parallel_drasha",
+              "one_line_note_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה"
+            },
+            {
+              "sefaria_ref": "Shemot Rabbah 30:9",
+              "display_he": "שמות רבה ל׳:ט׳",
+              "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_30.9",
               "relationship_tier": "parallel_drasha",
               "one_line_note_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה"
             }
@@ -51165,6 +51207,13 @@
               "sefaria_ref": "Bereshit Rabbah 89:6",
               "display_he": "בראשית רבה פ״ט:ו׳",
               "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
+              "relationship_tier": "parallel_drasha",
+              "one_line_note_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול"
+            },
+            {
+              "sefaria_ref": "Shemot Rabbah 30:9",
+              "display_he": "שמות רבה ל׳:ט׳",
+              "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_30.9",
               "relationship_tier": "parallel_drasha",
               "one_line_note_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול"
             }
@@ -56986,14 +57035,6 @@
               "year_he": "תרע\"ז"
             },
             {
-              "maamar_id": "shemos-5673-06",
-              "seg_index": 1,
-              "citation_id": "cit-mem-shemos-5673-06-s01-01",
-              "title_he": "מעלת הבכורה שנתגלתה בתשובת היחידים והצורך בצירוף הפיזור",
-              "parsha_id": "shemos",
-              "year_he": "תרע\"ג"
-            },
-            {
               "maamar_id": "vayigash-5681-03",
               "seg_index": 2,
               "citation_id": "cit-mem-vayigash-5681-03-s02-01",
@@ -59713,14 +59754,6 @@
               "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
               "parsha_id": "vayeshev",
               "year_he": "תר\"פ"
-            },
-            {
-              "maamar_id": "vayigash-5680-01",
-              "seg_index": 4,
-              "citation_id": "cit-cue-vayigash-5680-01-s04-536",
-              "title_he": "עומק הנסיון של האחים והתיקון של תשובה סגי בכיבוד אב",
-              "parsha_id": "vayigash",
-              "year_he": "תר\"פ"
             }
           ],
           "external_expounders": [
@@ -61064,12 +61097,20 @@
           "angle_label_he": "כיוון כללי",
           "sm_occurrences": [
             {
-              "maamar_id": "miketz-5678-03",
-              "seg_index": 1,
-              "citation_id": "cit-miketz-5678-03-04",
-              "title_he": "שורש גזירות יון ושלוש מצוות חנוכה כנגדן",
+              "maamar_id": "miketz-5674-03",
+              "seg_index": 2,
+              "citation_id": "cit-mem-miketz-5674-03-s02-02",
+              "title_he": "שלש מצות חנוכה כנגד גוף נפש ושכל וקדושת הנר בגבולים",
               "parsha_id": "miketz",
-              "year_he": "תרע\"ח"
+              "year_he": "תרע\"ד"
+            },
+            {
+              "maamar_id": "miketz-5680-01",
+              "seg_index": 9,
+              "citation_id": "cit-mem-miketz-5680-01-s09-01",
+              "title_he": "סוד הדעת שבשמירת הברית בפתרון חלום פרעה ובנס חנוכה",
+              "parsha_id": "miketz",
+              "year_he": "תר\"פ"
             }
           ],
           "external_expounders": []
@@ -61085,20 +61126,12 @@
           "angle_label_he": "השגת החכמה העליונה בשמן והקבלת חודש מילה ושבת לשלשת חלקי האדם",
           "sm_occurrences": [
             {
-              "maamar_id": "miketz-5674-03",
-              "seg_index": 2,
-              "citation_id": "cit-mem-miketz-5674-03-s02-02",
-              "title_he": "שלש מצות חנוכה כנגד גוף נפש ושכל וקדושת הנר בגבולים",
+              "maamar_id": "miketz-5678-03",
+              "seg_index": 1,
+              "citation_id": "cit-miketz-5678-03-04",
+              "title_he": "שורש גזירות יון ושלוש מצוות חנוכה כנגדן",
               "parsha_id": "miketz",
-              "year_he": "תרע\"ד"
-            },
-            {
-              "maamar_id": "miketz-5680-01",
-              "seg_index": 9,
-              "citation_id": "cit-mem-miketz-5680-01-s09-01",
-              "title_he": "סוד הדעת שבשמירת הברית בפתרון חלום פרעה ובנס חנוכה",
-              "parsha_id": "miketz",
-              "year_he": "תר\"פ"
+              "year_he": "תרע\"ח"
             }
           ],
           "external_expounders": []
@@ -61467,32 +61500,9 @@
       "display_he": "סנהדרין מ״ו ע״א",
       "angles": [
         {
-          "angle_id": "ang-ec9957ff",
-          "angle_label_he": "כיוון כללי",
-          "sm_occurrences": [
-            {
-              "maamar_id": "shemos-5673-03",
-              "seg_index": 1,
-              "citation_id": "cit-mem-shemos-5673-03-s01-03",
-              "title_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות הצעקה מעבר לצער הפרטי",
-              "parsha_id": "shemos",
-              "year_he": "תרע\"ג"
-            }
-          ],
-          "external_expounders": []
-        },
-        {
           "angle_id": "ang-1a9ebc57",
-          "angle_label_he": "שתיקת המקטרגים מכוח צער השכינה לעומת הקטרוג על הים",
+          "angle_label_he": "תפילת הרפואה לצורך גבוה והשכינה",
           "sm_occurrences": [
-            {
-              "maamar_id": "shemos-5680-01",
-              "seg_index": 4,
-              "citation_id": "cit-shemos-5680-01-05",
-              "title_he": "טעם עיכוב הגאולה ושיתוף כבוד שמים בצערן של ישראל",
-              "parsha_id": "shemos",
-              "year_he": "תר\"פ"
-            },
             {
               "maamar_id": "vaeschanan-5676-01",
               "seg_index": 3,
@@ -61500,6 +61510,14 @@
               "title_he": "בניין התפעל בואתחנן ותפילה למעלה מן הטעם בשבת",
               "parsha_id": "vaeschanan",
               "year_he": "תרע\"ו"
+            },
+            {
+              "maamar_id": "vayigash-5673-01",
+              "seg_index": 7,
+              "citation_id": "cit-mem-vayigash-5673-01-s07-05",
+              "title_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ג"
             }
           ],
           "external_expounders": [
@@ -62073,6 +62091,21 @@
               "one_line_note_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון"
             }
           ]
+        },
+        {
+          "angle_id": "ang-ff913088",
+          "angle_label_he": "כיוון כללי",
+          "sm_occurrences": [
+            {
+              "maamar_id": "chanukah-5683-02",
+              "seg_index": 2,
+              "citation_id": "cit-chanukah-5683-02-s02-01",
+              "title_he": "אור חנוכה הבוקע חושך עצמיי ומעלה נפשות שאין עולות בשבת",
+              "parsha_id": "chanukah",
+              "year_he": "תרפ\"ג"
+            }
+          ],
+          "external_expounders": []
         }
       ]
     },
@@ -62091,14 +62124,6 @@
               "title_he": "טומאה דחויה בציבור לעומת בריחת הטומאה מפני אור חנוכה",
               "parsha_id": "chanukah",
               "year_he": "תרע\"ד"
-            },
-            {
-              "maamar_id": "chanukah-5683-02",
-              "seg_index": 2,
-              "citation_id": "cit-chanukah-5683-02-s02-01",
-              "title_he": "אור חנוכה הבוקע חושך עצמיי ומעלה נפשות שאין עולות בשבת",
-              "parsha_id": "chanukah",
-              "year_he": "תרפ\"ג"
             },
             {
               "maamar_id": "vayeshev-5672-01",
@@ -62169,6 +62194,21 @@
       "display_he": "שבת כ״א ע״ב",
       "angles": [
         {
+          "angle_id": "ang-ec58e4cc",
+          "angle_label_he": "כיוון כללי",
+          "sm_occurrences": [
+            {
+              "maamar_id": "chanukah-5672-02",
+              "seg_index": 2,
+              "citation_id": "cit-chanukah-5672-02-s02-01",
+              "title_he": "פך השמן בחותם כהן גדול כנקודת היראה הפנימית שבישראל",
+              "parsha_id": "chanukah",
+              "year_he": "תרע\"ב"
+            }
+          ],
+          "external_expounders": []
+        },
+        {
           "angle_id": "ang-2c929e02",
           "angle_label_he": "כיוון כללי",
           "sm_occurrences": [
@@ -62179,14 +62219,6 @@
               "title_he": "נרות והלל כנגד עין ופה: נטילת מעלת יפת מיוון",
               "parsha_id": "chanukah",
               "year_he": "תרע\"ג"
-            },
-            {
-              "maamar_id": "chanukah-5674-03",
-              "seg_index": 2,
-              "citation_id": "cit-chanukah-5674-03-s02-05",
-              "title_he": "הרגיל בנר: קביעות מידת ההתחדשות וסגולת בנים תלמידי חכמים",
-              "parsha_id": "chanukah",
-              "year_he": "תרע\"ד"
             },
             {
               "maamar_id": "chanukah-5677-07",
@@ -62314,16 +62346,16 @@
       "display_he": "שבת כ״א ע״ב",
       "angles": [
         {
-          "angle_id": "ang-ec58e4cc",
-          "angle_label_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+          "angle_id": "ang-af4c9773",
+          "angle_label_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת הטמטום היוונית",
           "sm_occurrences": [
             {
-              "maamar_id": "chanukah-5672-02",
+              "maamar_id": "chanukah-5674-03",
               "seg_index": 2,
-              "citation_id": "cit-chanukah-5672-02-s02-01",
-              "title_he": "פך השמן בחותם כהן גדול כנקודת היראה הפנימית שבישראל",
+              "citation_id": "cit-chanukah-5674-03-s02-05",
+              "title_he": "הרגיל בנר: קביעות מידת ההתחדשות וסגולת בנים תלמידי חכמים",
               "parsha_id": "chanukah",
-              "year_he": "תרע\"ב"
+              "year_he": "תרע\"ד"
             }
           ],
           "external_expounders": []
@@ -63135,6 +63167,35 @@
       ]
     },
     {
+      "base_ref": "Shemot Rabbah 15:12",
+      "display_he": "שמות רבה ט״ו:י״ב",
+      "angles": [
+        {
+          "angle_id": "ang-d587a98a",
+          "angle_label_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות",
+          "sm_occurrences": [
+            {
+              "maamar_id": "shemos-5671-03",
+              "seg_index": 1,
+              "citation_id": "cit-cue-shemos-5671-03-s01-015",
+              "title_he": "מעלת הבכורה שניתנה לישראל במצרים קודם הערבות",
+              "parsha_id": "shemos",
+              "year_he": "תרע\"א"
+            }
+          ],
+          "external_expounders": [
+            {
+              "sefaria_ref": "Pesikta Rabbati 32:1",
+              "display_he": "פסיקתא רבתי ל״ב:א׳",
+              "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_32.1",
+              "relationship_tier": "parallel_drasha",
+              "one_line_note_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "base_ref": "Shemot Rabbah 15:6",
       "display_he": "שמות רבה ט״ו:ו׳",
       "angles": [
@@ -63241,7 +63302,7 @@
       "angles": [
         {
           "angle_id": "ang-8dddd6dd",
-          "angle_label_he": "ביאור חתימת הבכורה בעקבות תשובת ישראל ביחידות תחת הסתרת פנים",
+          "angle_label_he": "כיוון כללי",
           "sm_occurrences": [
             {
               "maamar_id": "shemos-5673-06",
@@ -64116,75 +64177,12 @@
           "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
           "sm_occurrences": [
             {
-              "maamar_id": "miketz-5672-01",
-              "seg_index": 6,
-              "citation_id": "cit-mem-miketz-5672-01-s06-06",
-              "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
-              "parsha_id": "miketz",
-              "year_he": "תרע\"ב"
-            },
-            {
-              "maamar_id": "miketz-5673-03",
-              "seg_index": 6,
-              "citation_id": "cit-mem-miketz-5673-03-s06-01",
-              "title_he": "בחינת הדעת המיוחדת לישראל בפתרון החלום בשבת ובחנוכה",
-              "parsha_id": "miketz",
-              "year_he": "תרע\"ג"
-            },
-            {
               "maamar_id": "miketz-5677-01",
               "seg_index": 8,
               "citation_id": "cit-mem-miketz-5677-01-s08-04",
               "title_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
               "parsha_id": "miketz",
               "year_he": "תרע\"ז"
-            },
-            {
-              "maamar_id": "shemos-5677-01",
-              "seg_index": 17,
-              "citation_id": "cit-mem-shemos-5677-01-s17-01",
-              "title_he": "מעלת ישראל מצד הכלל ומצד הפרט ושורש גלות מצרים",
-              "parsha_id": "shemos",
-              "year_he": "תרע\"ז"
-            },
-            {
-              "maamar_id": "vayeshev-5674-05",
-              "seg_index": 3,
-              "citation_id": "cit-mem-vayeshev-5674-05-s03-01",
-              "title_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה",
-              "parsha_id": "vayeshev",
-              "year_he": "תרע\"ד"
-            },
-            {
-              "maamar_id": "vayeshev-5676-01",
-              "seg_index": 8,
-              "citation_id": "cit-mem-vayeshev-5676-01-s08-01",
-              "title_he": "אש יעקב ולהבת יוסף בדחיית הטומאה ובקשת השלווה",
-              "parsha_id": "vayeshev",
-              "year_he": "תרע\"ו"
-            },
-            {
-              "maamar_id": "vayeshev-5683-01",
-              "seg_index": 5,
-              "citation_id": "cit-mem-vayeshev-5683-01-s05-02",
-              "title_he": "עבודת הבירור של השבטים מול מדרגת השבת של יוסף",
-              "parsha_id": "vayeshev",
-              "year_he": "תרפ\"ג"
-            }
-          ],
-          "external_expounders": []
-        },
-        {
-          "angle_id": "ang-7f56c3ac",
-          "angle_label_he": "חתימה בשבת בין הכנה בקפיצה ובחינת שמור לדעת שבת",
-          "sm_occurrences": [
-            {
-              "maamar_id": "vayechi-5676-03",
-              "seg_index": 4,
-              "citation_id": "cit-mem-vayechi-5676-02-s12-01",
-              "title_he": "שני דרכי עליית הצדיקים בדילוג ובהדרגה במנשה ואפרים",
-              "parsha_id": "vayechi",
-              "year_he": "תרע\"ו"
             }
           ],
           "external_expounders": []
@@ -64319,53 +64317,9 @@
       "display_he": "ספרא, ברייתא דרבי ישמעאל",
       "angles": [
         {
-          "angle_id": "ang-825ad0f0",
-          "angle_label_he": "סוד היום השמיני כנוצר חסד השומר את החסדים ומגלה זאת חנוכה",
-          "sm_occurrences": [
-            {
-              "maamar_id": "chanukah-5680-10",
-              "seg_index": 5,
-              "citation_id": "cit-chanukah-5680-07-s05-01",
-              "title_he": "יישוב קושיית הבית יוסף בכוח המספר שמונה שלמעלה מן הטבע",
-              "parsha_id": "chanukah",
-              "year_he": "תר\"פ"
-            }
-          ],
-          "external_expounders": []
-        },
-        {
-          "angle_id": "ang-b661a4e4",
+          "angle_id": "ang-6c2e60a2",
           "angle_label_he": "כיוון כללי",
           "sm_occurrences": [
-            {
-              "maamar_id": "vayeshev-5674-05",
-              "seg_index": 2,
-              "citation_id": "cit-vayeshev-5674-01-s17-24",
-              "title_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה",
-              "parsha_id": "vayeshev",
-              "year_he": "תרע\"ד"
-            }
-          ],
-          "external_expounders": []
-        }
-      ]
-    },
-    {
-      "base_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
-      "display_he": "ספרא, ברייתא דרבי ישמעאל א׳:ח׳",
-      "angles": [
-        {
-          "angle_id": "ang-6c2e60a2",
-          "angle_label_he": "יישוב השם זאת חנוכה כהוראה על קדושת שמונת הימים הנצחית",
-          "sm_occurrences": [
-            {
-              "maamar_id": "chanukah-5674-09",
-              "seg_index": 4,
-              "citation_id": "cit-chanukah-5674-08-s06-02",
-              "title_he": "זאת חנוכה ומצות זקנים: נצחיות נרות חנוכה למעלה מכל שינוי",
-              "parsha_id": "chanukah",
-              "year_he": "תרע\"ד"
-            },
             {
               "maamar_id": "chanukah-5683-07",
               "seg_index": 2,
@@ -64373,21 +64327,6 @@
               "title_he": "זאת חנוכה וקדושת הנרות העצמית למעלה מסדר הטבע והנס",
               "parsha_id": "chanukah",
               "year_he": "תרפ\"ג"
-            }
-          ],
-          "external_expounders": []
-        },
-        {
-          "angle_id": "ang-b661a4e4",
-          "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת את החיצונים",
-          "sm_occurrences": [
-            {
-              "maamar_id": "chanukah-5677-08",
-              "seg_index": 2,
-              "citation_id": "cit-chanukah-5677-07-s02-13",
-              "title_he": "ניצחון החשמונאים למעלה מהטבע והתפשטות אור השמיני ברשות הרבים",
-              "parsha_id": "chanukah",
-              "year_he": "תרע\"ז"
             }
           ],
           "external_expounders": []
@@ -64414,6 +64353,65 @@
               "one_line_note_he": "שערי אורה מבאר שהצדיק המטיל שלום בין שני חולקים הוא סוד הכרעת שני כתובים."
             }
           ]
+        }
+      ]
+    },
+    {
+      "base_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
+      "display_he": "ספרא, ברייתא דרבי ישמעאל א׳:ח׳",
+      "angles": [
+        {
+          "angle_id": "ang-6c2e60a2",
+          "angle_label_he": "יישוב השם זאת חנוכה כהוראה על קדושת שמונת הימים הנצחית",
+          "sm_occurrences": [
+            {
+              "maamar_id": "chanukah-5674-09",
+              "seg_index": 4,
+              "citation_id": "cit-chanukah-5674-08-s06-02",
+              "title_he": "זאת חנוכה ומצות זקנים: נצחיות נרות חנוכה למעלה מכל שינוי",
+              "parsha_id": "chanukah",
+              "year_he": "תרע\"ד"
+            }
+          ],
+          "external_expounders": []
+        },
+        {
+          "angle_id": "ang-b661a4e4",
+          "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת את החיצונים",
+          "sm_occurrences": [
+            {
+              "maamar_id": "chanukah-5677-08",
+              "seg_index": 2,
+              "citation_id": "cit-chanukah-5677-07-s02-13",
+              "title_he": "ניצחון החשמונאים למעלה מהטבע והתפשטות אור השמיני ברשות הרבים",
+              "parsha_id": "chanukah",
+              "year_he": "תרע\"ז"
+            },
+            {
+              "maamar_id": "vayeshev-5674-05",
+              "seg_index": 2,
+              "citation_id": "cit-vayeshev-5674-01-s17-24",
+              "title_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה",
+              "parsha_id": "vayeshev",
+              "year_he": "תרע\"ד"
+            }
+          ],
+          "external_expounders": []
+        },
+        {
+          "angle_id": "ang-825ad0f0",
+          "angle_label_he": "כיוון כללי",
+          "sm_occurrences": [
+            {
+              "maamar_id": "chanukah-5680-10",
+              "seg_index": 5,
+              "citation_id": "cit-chanukah-5680-07-s05-01",
+              "title_he": "יישוב קושיית הבית יוסף בכוח המספר שמונה שלמעלה מן הטבע",
+              "parsha_id": "chanukah",
+              "year_he": "תר\"פ"
+            }
+          ],
+          "external_expounders": []
         }
       ]
     },
@@ -68394,6 +68392,39 @@
   ],
   "longitudinal_chains": [
     {
+      "chain_id": "evo-chanukah-5671-01-to-chanukah-5677-01",
+      "from_maamar_id": "chanukah-5671-01",
+      "to_maamar_id": "chanukah-5677-01",
+      "section_id": "chanukah",
+      "from_year_he": "תרע\"א",
+      "to_year_he": "תרע\"ז",
+      "from_year_num": 5671,
+      "to_year_num": 5677,
+      "shared_witnesses": [
+        "External:אבני נזר",
+        "Isaiah 57:15",
+        "Shabbat 21b:5"
+      ],
+      "added_witnesses": [
+        "Bava Batra 25b:8",
+        "Daniel 2:21",
+        "Eikhah Rabbah 1:23",
+        "Exodus 27:20",
+        "External:פירוש רש\"י",
+        "Megillah 3a:13"
+      ],
+      "dropped_witnesses": [
+        "Bereshit Rabbah 1:1",
+        "Ecclesiastes 8:9",
+        "External:ספר המדות לאריסטו",
+        "External:שפת אמת, בראשית, לחנוכה תרל\"ו",
+        "Genesis 27:1",
+        "Jerusalem Talmud Berakhot 1:1:21"
+      ],
+      "added_operators": [],
+      "similarity_score": 0.3
+    },
+    {
       "chain_id": "evo-chanukah-5671-05-to-chanukah-5674-04",
       "from_maamar_id": "chanukah-5671-05",
       "to_maamar_id": "chanukah-5674-04",
@@ -68453,6 +68484,39 @@
       ],
       "added_operators": [],
       "similarity_score": 0.3108
+    },
+    {
+      "chain_id": "evo-chanukah-5672-02-to-chanukah-5673-01",
+      "from_maamar_id": "chanukah-5672-02",
+      "to_maamar_id": "chanukah-5673-01",
+      "section_id": "chanukah",
+      "from_year_he": "תרע\"ב",
+      "to_year_he": "תרע\"ג",
+      "from_year_num": 5672,
+      "to_year_num": 5673,
+      "shared_witnesses": [
+        "Ramban on Leviticus 16:8:1",
+        "Shabbat 21b:10",
+        "Yoma 39a:2"
+      ],
+      "added_witnesses": [
+        "Bereshit Rabbah 1:4",
+        "Menachot 29b:5",
+        "Psalms 27:8",
+        "Psalms 84:3",
+        "Rashi on Song of Songs 3:10:3",
+        "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7"
+      ],
+      "dropped_witnesses": [
+        "Exodus 3:3",
+        "Jeremiah 31:3",
+        "Kli Yakar on Genesis 22:4:1",
+        "Malachi 2:5",
+        "Menachot 85b",
+        "Proverbs 2:6"
+      ],
+      "added_operators": [],
+      "similarity_score": 0.3133
     },
     {
       "chain_id": "evo-chanukah-5672-07-to-chanukah-5681-12",
@@ -68779,36 +68843,32 @@
       "similarity_score": 0.3953
     },
     {
-      "chain_id": "evo-chanukah-5677-01-to-chanukah-5680-01",
+      "chain_id": "evo-chanukah-5677-01-to-chanukah-5685-01",
       "from_maamar_id": "chanukah-5677-01",
-      "to_maamar_id": "chanukah-5680-01",
+      "to_maamar_id": "chanukah-5685-01",
       "section_id": "chanukah",
       "from_year_he": "תרע\"ז",
-      "to_year_he": "תר\"פ",
+      "to_year_he": "תרפ\"ה",
       "from_year_num": 5677,
-      "to_year_num": 5680,
+      "to_year_num": 5685,
       "shared_witnesses": [
-        "Bava Batra 25b:8",
-        "External:אבני נזר"
+        "Shabbat 21b:5"
       ],
       "added_witnesses": [
-        "Berakhot 13b:18",
-        "Bereshit Rabbah 2:4",
-        "Chullin 92b:1",
-        "Deuteronomy 20:3",
-        "Ecclesiastes 2:13",
-        "Genesis 1:2"
+        "External:שער הכוונות, דרושי חנוכה",
+        "Ramban on Exodus 40:2:1",
+        "Shabbat 21b:10"
       ],
       "dropped_witnesses": [
+        "Bava Batra 25b:8",
         "Daniel 2:21",
         "Eikhah Rabbah 1:23",
         "Exodus 27:20",
-        "External:פירוש רש\"י",
-        "Isaiah 57:15",
-        "Megillah 3a:13"
+        "External:אבני נזר",
+        "External:פירוש רש\"י"
       ],
       "added_operators": [],
-      "similarity_score": 0.2933
+      "similarity_score": 0.31
     },
     {
       "chain_id": "evo-chanukah-5677-06-to-chanukah-5679-07",
@@ -68873,34 +68933,40 @@
       "similarity_score": 0.38
     },
     {
-      "chain_id": "evo-chanukah-5677-08-to-chanukah-5683-05",
+      "chain_id": "evo-chanukah-5677-08-to-chanukah-5680-10",
       "from_maamar_id": "chanukah-5677-08",
-      "to_maamar_id": "chanukah-5683-05",
+      "to_maamar_id": "chanukah-5680-10",
       "section_id": "chanukah",
       "from_year_he": "תרע\"ז",
-      "to_year_he": "תרפ\"ג",
+      "to_year_he": "תר\"פ",
       "from_year_num": 5677,
-      "to_year_num": 5683,
+      "to_year_num": 5680,
       "shared_witnesses": [
+        "Rashi on Exodus 34:3:1",
         "Shabbat 21b:8",
+        "Sifra, Baraita DeRabbi Yishmael 1:8",
         "Sotah 47a:6"
       ],
       "added_witnesses": [
-        "Deuteronomy 6:5",
-        "External:מדרש",
-        "Menachot 34a:6",
-        "Shabbat 22a:4"
+        "Beit Yosef, Orach Chayim 670:1:1",
+        "Bereishit Rabbah 2:4",
+        "Bereishit Rabbah 65:1",
+        "External:אבני נזר",
+        "External:ספר יוסיפון",
+        "Job 28:3"
       ],
       "dropped_witnesses": [
         "External:אברבנאל על מלכים א ח׳:י׳:ב׳",
         "External:ספר מצוות גדול (סמ\"ג)",
         "Niddah 41b",
         "Proverbs 1:20",
-        "Rashi on Exodus 34:3:1",
-        "Shabbat 21b:10"
+        "Shabbat 21b:10",
+        "Siddur Ashkenaz, Festivals, Chanukah, Service for Lighting Chanukah Candles, Maoz Tzur"
       ],
-      "added_operators": [],
-      "similarity_score": 0.4333
+      "added_operators": [
+        "bereirah"
+      ],
+      "similarity_score": 0.5236
     },
     {
       "chain_id": "evo-chanukah-5678-01-to-chanukah-5679-01",
@@ -69015,7 +69081,7 @@
         "Micah 7:8",
         "Mishnah Sukkah 3:12",
         "Psalms 139:12",
-        "Shabbat 21b:1"
+        "Shabbat 21a:12"
       ],
       "dropped_witnesses": [
         "Exodus 10:23",
@@ -69057,7 +69123,7 @@
         "Jerusalem Talmud Berakhot 1:1:21"
       ],
       "added_operators": [],
-      "similarity_score": 0.2569
+      "similarity_score": 0.2633
     },
     {
       "chain_id": "evo-chanukah-5679-05-to-chanukah-5680-08",
@@ -69115,8 +69181,8 @@
         "Isaiah 62:10",
         "Pesach Haggadah, Nirtzah, And It Happened at Midnight 3",
         "Rosh Hashanah 15a:5",
-        "Shabbat 21b:10",
-        "Siddur Sefard, Chanukah, Hanerot Halalu 12"
+        "Siddur Sefard, Chanukah, Hanerot Halalu 12",
+        "Siddur Sefard, Musaf for Rosh Chodesh"
       ],
       "dropped_witnesses": [
         "Abarbanel on Joel 1:1:9",
@@ -69127,7 +69193,7 @@
         "Genesis 29:35"
       ],
       "added_operators": [],
-      "similarity_score": 0.28
+      "similarity_score": 0.2911
     },
     {
       "chain_id": "evo-chanukah-5679-07-to-chanukah-5680-08",
@@ -69396,34 +69462,6 @@
       "similarity_score": 0.5133
     },
     {
-      "chain_id": "evo-chanukah-5681-02-to-chanukah-5685-01",
-      "from_maamar_id": "chanukah-5681-02",
-      "to_maamar_id": "chanukah-5685-01",
-      "section_id": "chanukah",
-      "from_year_he": "תרפ\"א",
-      "to_year_he": "תרפ\"ה",
-      "from_year_num": 5681,
-      "to_year_num": 5685,
-      "shared_witnesses": [
-        "Shabbat 21b:10"
-      ],
-      "added_witnesses": [
-        "External:שער הכוונות, דרושי חנוכה",
-        "Ramban on Exodus 40:2:1",
-        "Shabbat 21b:5"
-      ],
-      "dropped_witnesses": [
-        "Beit Yosef, Orach Chayim 670:1:1",
-        "External:ספר יוסיפון",
-        "Isaiah 62:10",
-        "Pesach Haggadah, Nirtzah, And It Happened at Midnight 3",
-        "Rosh Hashanah 15a:5",
-        "Siddur Sefard, Chanukah, Hanerot Halalu 12"
-      ],
-      "added_operators": [],
-      "similarity_score": 0.39
-    },
-    {
       "chain_id": "evo-chanukah-5681-04-to-chanukah-5683-06",
       "from_maamar_id": "chanukah-5681-04",
       "to_maamar_id": "chanukah-5683-06",
@@ -69488,32 +69526,35 @@
       "similarity_score": 0.2633
     },
     {
-      "chain_id": "evo-chanukah-5681-09-to-chanukah-5685-01",
+      "chain_id": "evo-chanukah-5681-09-to-chanukah-5683-02",
       "from_maamar_id": "chanukah-5681-09",
-      "to_maamar_id": "chanukah-5685-01",
+      "to_maamar_id": "chanukah-5683-02",
       "section_id": "chanukah",
       "from_year_he": "תרפ\"א",
-      "to_year_he": "תרפ\"ה",
+      "to_year_he": "תרפ\"ג",
       "from_year_num": 5681,
-      "to_year_num": 5685,
+      "to_year_num": 5683,
       "shared_witnesses": [
-        "Shabbat 21b:10"
+        "Bereshit Rabbah 2:4"
       ],
       "added_witnesses": [
-        "External:שער הכוונות, דרושי חנוכה",
-        "Ramban on Exodus 40:2:1",
-        "Shabbat 21b:5"
+        "Bereshit Rabbah 44:17",
+        "Isaiah 9:1",
+        "Megalleh Amukkot on Torah, Miketz 8",
+        "Micah 7:8",
+        "Mishnah Sukkah 3:12",
+        "Psalms 139:12"
       ],
       "dropped_witnesses": [
-        "Bereshit Rabbah 2:4",
         "Deuteronomy 3:24",
         "External:ב\"ח, אורח חיים תר״ע",
         "External:תלמוד בבלי פסחים",
         "Ezekiel 20:43",
-        "Ibn Ezra on Genesis 1:5"
+        "Ibn Ezra on Genesis 1:5",
+        "Isaiah 29:13"
       ],
       "added_operators": [],
-      "similarity_score": 0.39
+      "similarity_score": 0.2633
     },
     {
       "chain_id": "evo-chanukah-5681-11-to-chanukah-5683-02",
@@ -69560,12 +69601,12 @@
         "Kiddushin 39b:6"
       ],
       "added_witnesses": [
+        "Bereshit Rabbah 2:4",
         "Bereshit Rabbah 79:1",
         "Deuteronomy 32:9",
         "External:פירוש הרמב״ן",
         "Pirkei Avot 5:20",
-        "Psalms 29:11",
-        "Shabbat 21b:10"
+        "Psalms 29:11"
       ],
       "dropped_witnesses": [],
       "added_operators": [
@@ -69609,20 +69650,19 @@
         "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNisim"
       ],
       "added_witnesses": [
+        "Bereshit Rabbah 2:4",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 90:3",
         "Deuteronomy 32:9",
         "External:פירוש הרמב״ן",
-        "Kiddushin 39b:6",
-        "Pirkei Avot 5:20"
+        "Kiddushin 39b:6"
       ],
       "dropped_witnesses": [
-        "Bereishit Rabbah 22:4",
         "Isaiah 29:13",
         "Sotah 49a:9"
       ],
       "added_operators": [],
-      "similarity_score": 0.45
+      "similarity_score": 0.5333
     },
     {
       "chain_id": "evo-miketz-5672-01-to-miketz-5675-01",
@@ -69689,24 +69729,20 @@
       "similarity_score": 0.46
     },
     {
-      "chain_id": "evo-miketz-5672-04-to-miketz-5673-03",
+      "chain_id": "evo-miketz-5672-04-to-miketz-5673-05",
       "from_maamar_id": "miketz-5672-04",
-      "to_maamar_id": "miketz-5673-03",
+      "to_maamar_id": "miketz-5673-05",
       "section_id": "miketz",
       "from_year_he": "תרע\"ב",
       "to_year_he": "תרע\"ג",
       "from_year_num": 5672,
       "to_year_num": 5673,
       "shared_witnesses": [
-        "Shabbat 21b:10"
+        "Bereshit Rabbah 2:4"
       ],
       "added_witnesses": [
-        "Akeidat Yitzchak 55:1:15",
-        "Bamidbar Rabbah 11:6",
-        "Bereshit Rabbah 89:6",
-        "Devarim Rabbah 2:1",
-        "Eichah Rabbah 2:13",
-        "Exodus 31:13"
+        "Psalms 118:21",
+        "Shemot Rabbah 1:36"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 79:1",
@@ -69717,7 +69753,7 @@
         "Pirkei Avot 5:20"
       ],
       "added_operators": [],
-      "similarity_score": 0.3
+      "similarity_score": 0.3133
     },
     {
       "chain_id": "evo-miketz-5672-05-to-miketz-5676-01",
@@ -69854,14 +69890,14 @@
       ],
       "dropped_witnesses": [
         "Devarim Rabbah 2:1",
-        "Eichah Rabbah 2:13",
         "Exodus 31:13",
         "External:פירוש רש״י",
         "External:שמות רבה",
-        "External:תלמוד בבלי, נדה"
+        "External:תלמוד בבלי, נדה",
+        "Genesis 41:1"
       ],
       "added_operators": [],
-      "similarity_score": 0.4874
+      "similarity_score": 0.52
     },
     {
       "chain_id": "evo-miketz-5673-05-to-miketz-5674-05",
@@ -70157,7 +70193,6 @@
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 22:4",
-        "Bereshit Rabbah 85:1-2",
         "External:תוספות על קידושין",
         "Psalms 97:11",
         "Zohar, Kedoshim 8:1"
@@ -70166,40 +70201,7 @@
         "hachanah_drabbah",
         "koach_poel"
       ],
-      "similarity_score": 0.2867
-    },
-    {
-      "chain_id": "evo-miketz-5676-03-to-miketz-5678-01",
-      "from_maamar_id": "miketz-5676-03",
-      "to_maamar_id": "miketz-5678-01",
-      "section_id": "miketz",
-      "from_year_he": "תרע\"ו",
-      "to_year_he": "תרע\"ח",
-      "from_year_num": 5676,
-      "to_year_num": 5678,
-      "shared_witnesses": [
-        "Shabbat 21b:10-11"
-      ],
-      "added_witnesses": [
-        "Bava Batra 25b:8",
-        "Beit HaLevi on Torah, Miketz 1",
-        "Bereshit Rabbah 75:5",
-        "Bereshit Rabbah 88:5",
-        "Bereshit Rabbah 89:2",
-        "Bereshit Rabbah 91:1"
-      ],
-      "dropped_witnesses": [
-        "Bereshit Rabbah 2:4",
-        "Chidushei Agadot on Rosh Hashanah 22b:1",
-        "External:פסיקתא",
-        "Genesis 29:35",
-        "Ner Mitzvah, Volume II 10",
-        "Pirkei DeRabbi Eliezer 44:10"
-      ],
-      "added_operators": [
-        "muktzeh"
-      ],
-      "similarity_score": 0.2911
+      "similarity_score": 0.32
     },
     {
       "chain_id": "evo-miketz-5676-05-to-miketz-5677-02",
@@ -70237,7 +70239,8 @@
         "Esther Rabbah, Proem 7",
         "Genesis 40:23",
         "Genesis 41:1-44:17",
-        "Proverbs 10:25"
+        "Proverbs 10:25",
+        "Shabbat 21b:10"
       ],
       "added_witnesses": [
         "Bava Batra 25b:8",
@@ -70256,7 +70259,41 @@
         "Bereshit Rabbah 89:3"
       ],
       "added_operators": [],
-      "similarity_score": 0.5162
+      "similarity_score": 0.5354
+    },
+    {
+      "chain_id": "evo-miketz-5677-06-to-miketz-5678-01",
+      "from_maamar_id": "miketz-5677-06",
+      "to_maamar_id": "miketz-5678-01",
+      "section_id": "miketz",
+      "from_year_he": "תרע\"ז",
+      "to_year_he": "תרע\"ח",
+      "from_year_num": 5677,
+      "to_year_num": 5678,
+      "shared_witnesses": [
+        "Shabbat 21b:10",
+        "Shabbat 21b:8"
+      ],
+      "added_witnesses": [
+        "Bava Batra 25b:8",
+        "Beit HaLevi on Torah, Miketz 1",
+        "Bereshit Rabbah 75:5",
+        "Bereshit Rabbah 88:5",
+        "Bereshit Rabbah 89:2",
+        "Bereshit Rabbah 91:1"
+      ],
+      "dropped_witnesses": [
+        "External:עבודת ישראל",
+        "Pesachim 112a:8",
+        "Sefer Mitzvot Gadol, Negative Commandments 65:27",
+        "Shabbat 21b:3",
+        "Tosafot on Shabbat 21a:12:1"
+      ],
+      "added_operators": [
+        "koach_poel",
+        "muktzeh"
+      ],
+      "similarity_score": 0.2657
     },
     {
       "chain_id": "evo-miketz-5678-01-to-miketz-5681-01",
@@ -70461,8 +70498,8 @@
         "Rashi on Ecclesiastes 7:7:1"
       ],
       "dropped_witnesses": [
-        "Bamidbar Rabbah 6:2",
         "External:כתבי מהר\"ל",
+        "Shemot Rabbah 15:12",
         "Yoma 86b:7"
       ],
       "added_operators": [
@@ -70613,7 +70650,7 @@
         "Genesis 18:21"
       ],
       "added_operators": [],
-      "similarity_score": 0.4556
+      "similarity_score": 0.4588
     },
     {
       "chain_id": "evo-shemos-5673-01-to-shemos-5677-03",
@@ -70664,8 +70701,8 @@
         "Shemot Rabbah 30:3"
       ],
       "dropped_witnesses": [
-        "Psalms 91:15",
-        "Sanhedrin 46a:15"
+        "Mishnah Sanhedrin 6:5",
+        "Psalms 91:15"
       ],
       "added_operators": [],
       "similarity_score": 0.8467
@@ -70681,8 +70718,7 @@
       "to_year_num": 5677,
       "shared_witnesses": [
         "Shemot Rabbah 1:8",
-        "Shemot Rabbah 1:9",
-        "Siddur Rashi 477:1"
+        "Shemot Rabbah 1:9"
       ],
       "added_witnesses": [
         "Bava Batra 25b:8",
@@ -70696,7 +70732,7 @@
         "Sanhedrin 38a:13"
       ],
       "added_operators": [],
-      "similarity_score": 0.89
+      "similarity_score": 0.8067
     },
     {
       "chain_id": "evo-shemos-5673-06-to-shemos-5675-03",
@@ -70716,7 +70752,7 @@
         "Genesis 15:13",
         "Genesis 47:28",
         "I Chronicles 7:21",
-        "Rashi on Genesis 37:14:1"
+        "Shemot Rabbah 1:8"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 84:19",
@@ -70727,7 +70763,7 @@
         "External:רש״י על דברים"
       ],
       "added_operators": [],
-      "similarity_score": 0.2911
+      "similarity_score": 0.305
     },
     {
       "chain_id": "evo-shemos-5674-01-to-shemos-5678-01",
@@ -70865,7 +70901,7 @@
         "Megillah 14a:17"
       ],
       "added_operators": [],
-      "similarity_score": 0.5014
+      "similarity_score": 0.5133
     },
     {
       "chain_id": "evo-shemos-5675-02-to-shemos-5683-02",
@@ -70885,8 +70921,7 @@
         "Shemot Rabbah 1:5"
       ],
       "added_witnesses": [
-        "External:תלמוד בבלי שבת",
-        "Siddur Rashi 477:1"
+        "External:תלמוד בבלי שבת"
       ],
       "dropped_witnesses": [
         "Exodus 2:24",
@@ -70894,7 +70929,7 @@
         "Shemot Rabbah 30:3"
       ],
       "added_operators": [],
-      "similarity_score": 0.59
+      "similarity_score": 0.6971
     },
     {
       "chain_id": "evo-shemos-5675-03-to-shemos-5676-01",
@@ -70923,12 +70958,12 @@
         "Genesis 15:13",
         "Genesis 47:28",
         "I Chronicles 7:21",
-        "Rashi on Genesis 37:14:1"
+        "Song of Songs 2:10"
       ],
       "added_operators": [
         "koach_poel"
       ],
-      "similarity_score": 0.4222
+      "similarity_score": 0.45
     },
     {
       "chain_id": "evo-shemos-5675-04-to-shemos-5677-03",
@@ -71249,8 +71284,7 @@
         "External:תלמוד בבלי שבת",
         "Hosea 7:1",
         "Isaiah 19:22",
-        "Megillah 13b:13",
-        "Siddur Rashi 477:1"
+        "Megillah 13b:13"
       ],
       "dropped_witnesses": [
         "Pesachim 2a:6",
@@ -71344,10 +71378,10 @@
       "added_witnesses": [
         "Aggadat Bereshit 56:1",
         "Deuteronomy 4:7",
-        "Devarim Rabbah 2:1",
         "Isaiah 40:5",
         "Or HaChaim on Deuteronomy 6:4:1",
-        "Rashi on Genesis 2:5:3"
+        "Rashi on Genesis 2:5:3",
+        "Siddur Sefard, Shabbat Eve Mincha, Amidah 44"
       ],
       "dropped_witnesses": [
         "Numbers 21:7",
@@ -71483,8 +71517,8 @@
         "Berakhot 28b:13",
         "Berakhot 29b:7",
         "Deuteronomy 6:6",
-        "Devarim Rabbah 2:1",
-        "Devarim Rabbah 2:10"
+        "Devarim Rabbah 2:10",
+        "Isaiah 40:5"
       ],
       "dropped_witnesses": [
         "Deuteronomy 3:23",
@@ -71495,7 +71529,7 @@
         "External:סידור האריזל"
       ],
       "added_operators": [],
-      "similarity_score": 0.3538
+      "similarity_score": 0.3667
     },
     {
       "chain_id": "evo-vaeschanan-5677-04-to-vaeschanan-5678-02",
@@ -71581,7 +71615,7 @@
         "Berakhot 29b:7",
         "Deuteronomy 4:7",
         "Deuteronomy 6:6",
-        "Devarim Rabbah 2:1"
+        "External:זוהר הקדוש"
       ],
       "added_operators": [],
       "similarity_score": 0.325
@@ -71957,7 +71991,7 @@
         "Esther 4:2"
       ],
       "added_operators": [],
-      "similarity_score": 0.4267
+      "similarity_score": 0.4457
     },
     {
       "chain_id": "evo-vayechi-5673-02-to-vayechi-5678-01",
@@ -72020,11 +72054,11 @@
         "Bereshit Rabbah 82:11",
         "Bereshit Rabbah 84:15",
         "Bereshit Rabbah 85:1",
-        "Exodus 33:11",
-        "External:זוהר הקדוש"
+        "Bereshit Rabbah 87:6",
+        "Exodus 33:11"
       ],
       "added_operators": [],
-      "similarity_score": 0.4925
+      "similarity_score": 0.4741
     },
     {
       "chain_id": "evo-vayechi-5674-01-to-vayechi-5675-02",
@@ -72159,7 +72193,7 @@
       "added_operators": [
         "koach_poel"
       ],
-      "similarity_score": 0.3446
+      "similarity_score": 0.3767
     },
     {
       "chain_id": "evo-vayechi-5674-08-to-vayechi-5677-02",
@@ -72306,7 +72340,7 @@
       "added_operators": [
         "hachanah_drabbah"
       ],
-      "similarity_score": 0.3818
+      "similarity_score": 0.3905
     },
     {
       "chain_id": "evo-vayechi-5675-04-to-vayechi-5677-01",
@@ -72350,28 +72384,28 @@
       "similarity_score": 0.3831
     },
     {
-      "chain_id": "evo-vayechi-5676-01-to-vayechi-5682-01",
+      "chain_id": "evo-vayechi-5676-01-to-vayechi-5678-01",
       "from_maamar_id": "vayechi-5676-01",
-      "to_maamar_id": "vayechi-5682-01",
+      "to_maamar_id": "vayechi-5678-01",
       "section_id": "vayechi",
       "from_year_he": "תרע\"ו",
-      "to_year_he": "תרפ\"ב",
+      "to_year_he": "תרע\"ח",
       "from_year_num": 5676,
-      "to_year_num": 5682,
+      "to_year_num": 5678,
       "shared_witnesses": [
         "External:אבני נזר (מסורת בית אבא)",
         "Genesis 37:2",
         "Genesis 47:28",
         "Job 3:26",
-        "Siddur Rashi 477:1"
+        "Zohar, Vayechi 16:112"
       ],
       "added_witnesses": [
-        "Genesis 45:27",
-        "Genesis 47:9",
-        "Pesachim 119a:6",
-        "Proverbs 19:21",
-        "Psalms 35:10",
-        "Rashi on Genesis 37:14:1"
+        "Amos 9:6",
+        "Bereshit Rabbah 63:8",
+        "Bereshit Rabbah 6:9",
+        "Bereshit Rabbah 84:11",
+        "Bereshit Rabbah 84:5-6",
+        "Bereshit Rabbah 96:1"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 79:1",
@@ -72381,8 +72415,11 @@
         "Psalms 51:10",
         "Ramban on Genesis 25:34:1"
       ],
-      "added_operators": [],
-      "similarity_score": 0.5545
+      "added_operators": [
+        "hachanah_drabbah",
+        "muktzeh"
+      ],
+      "similarity_score": 0.5371
     },
     {
       "chain_id": "evo-vayechi-5676-02-to-vayechi-5677-01",
@@ -72520,7 +72557,7 @@
         "Deuteronomy 14:1"
       ],
       "added_operators": [],
-      "similarity_score": 0.8042
+      "similarity_score": 0.7994
     },
     {
       "chain_id": "evo-vayechi-5677-02-to-vayechi-5678-01",
@@ -72588,7 +72625,7 @@
         "Bereshit Rabbah 96:1"
       ],
       "added_operators": [],
-      "similarity_score": 0.5036
+      "similarity_score": 0.54
     },
     {
       "chain_id": "evo-vayechi-5678-02-to-vayechi-5679-01",
@@ -72634,8 +72671,7 @@
       "shared_witnesses": [
         "Bereshit Rabbah 97:3",
         "External:אבני נזר (מסורת בית אבא)",
-        "Kiddushin 30b:6",
-        "Midrash Tehillim 80:2"
+        "Kiddushin 30b:6"
       ],
       "added_witnesses": [
         "Avodah Zarah 3b:5",
@@ -72656,7 +72692,7 @@
       "added_operators": [
         "muktzeh"
       ],
-      "similarity_score": 0.3212
+      "similarity_score": 0.2968
     },
     {
       "chain_id": "evo-vayechi-5680-01-to-vayechi-5682-01",
@@ -72668,8 +72704,7 @@
       "from_year_num": 5680,
       "to_year_num": 5682,
       "shared_witnesses": [
-        "External:אבני נזר (מסורת בית אבא)",
-        "Siddur Rashi 477:1"
+        "External:אבני נזר (מסורת בית אבא)"
       ],
       "added_witnesses": [
         "Genesis 37:2",
@@ -72688,7 +72723,7 @@
         "Bereshit Rabbati, Parashat Vayetze 28"
       ],
       "added_operators": [],
-      "similarity_score": 0.3618
+      "similarity_score": 0.28
     },
     {
       "chain_id": "evo-vayechi-5681-03-to-vayechi-5683-01",
@@ -72911,7 +72946,7 @@
         "Berakhot 9b:5"
       ],
       "added_operators": [],
-      "similarity_score": 0.4689
+      "similarity_score": 0.4722
     },
     {
       "chain_id": "evo-vayeshev-5672-04-to-vayeshev-5676-02",
@@ -73102,10 +73137,10 @@
       "dropped_witnesses": [
         "Bereshit Rabbah 88:5",
         "Bereshit Rabbah 89:2",
+        "Bereshit Rabbah 89:3",
         "Ecclesiastes 4:14",
         "Ecclesiastes 8:9",
-        "Genesis 39:1",
-        "Genesis 39:2"
+        "Genesis 39:1"
       ],
       "added_operators": [],
       "similarity_score": 0.3429
@@ -73312,7 +73347,7 @@
       "added_operators": [
         "bereirah"
       ],
-      "similarity_score": 0.2976
+      "similarity_score": 0.305
     },
     {
       "chain_id": "evo-vayeshev-5675-05-to-vayeshev-5678-01",
@@ -73346,44 +73381,43 @@
       "similarity_score": 0.4633
     },
     {
-      "chain_id": "evo-vayeshev-5676-01-to-vayeshev-5683-01",
+      "chain_id": "evo-vayeshev-5676-01-to-vayeshev-5678-01",
       "from_maamar_id": "vayeshev-5676-01",
-      "to_maamar_id": "vayeshev-5683-01",
+      "to_maamar_id": "vayeshev-5678-01",
       "section_id": "vayeshev",
       "from_year_he": "תרע\"ו",
-      "to_year_he": "תרפ\"ג",
+      "to_year_he": "תרע\"ח",
       "from_year_num": 5676,
-      "to_year_num": 5683,
+      "to_year_num": 5678,
       "shared_witnesses": [
-        "Bamidbar Rabbah 10:1",
-        "Berakhot 17a:12",
-        "Bereshit Rabbah 79:5",
         "Bereshit Rabbah 84:3",
         "Bereshit Rabbah 84:5",
-        "Ezekiel 36:20",
         "Genesis 32:29",
-        "Genesis 33:18"
+        "Genesis 33:18",
+        "Horayot 10b:5",
+        "Job 33:30",
+        "Rashi on Genesis 37:2:1"
       ],
       "added_witnesses": [
-        "Bereishit Rabbah 84:3",
-        "Bereshit Rabbah 75:5",
-        "Bereshit Rabbah 97:3",
-        "Mishneh Torah, Repentance 7:7",
-        "Otzaria:חידושי אגדות למהר״ל שבת#142",
-        "Shabbat 74a:4"
+        "Bava Batra 175b:5",
+        "Bava Kamma 30a:18",
+        "Bava Metzia 77b",
+        "Berakhot 17a",
+        "Berakhot 5a:2",
+        "Bereshit Rabbah 68:4"
       ],
       "dropped_witnesses": [
+        "Bamidbar Rabbah 10:1",
+        "Berakhot 17a:12",
         "Berakhot 64a",
         "Bereshit Rabbah 73:7",
-        "Eruvin 22a:5",
-        "Genesis 25:34",
-        "Job 33:30",
-        "Machzor Vitry, Laws of Rosh HaShanah 328:3"
+        "Bereshit Rabbah 79:5",
+        "Eruvin 22a:5"
       ],
       "added_operators": [
         "koach_poel"
       ],
-      "similarity_score": 0.4433
+      "similarity_score": 0.4393
     },
     {
       "chain_id": "evo-vayeshev-5677-01-to-vayeshev-5678-01",
@@ -73452,37 +73486,39 @@
       "similarity_score": 0.2714
     },
     {
-      "chain_id": "evo-vayeshev-5677-03-to-vayeshev-5680-01",
+      "chain_id": "evo-vayeshev-5677-03-to-vayeshev-5681-01",
       "from_maamar_id": "vayeshev-5677-03",
-      "to_maamar_id": "vayeshev-5680-01",
+      "to_maamar_id": "vayeshev-5681-01",
       "section_id": "vayeshev",
       "from_year_he": "תרע\"ז",
-      "to_year_he": "תר\"פ",
+      "to_year_he": "תרפ\"א",
       "from_year_num": 5677,
-      "to_year_num": 5680,
+      "to_year_num": 5681,
       "shared_witnesses": [
         "Genesis 37:2",
-        "Genesis 49:24",
-        "Rashi on Genesis 49:24:1"
+        "Genesis 9:2",
+        "Sefer Yetzirah 1:3"
       ],
       "added_witnesses": [
-        "Abarbanel on Ezekiel 4:7:1",
-        "Avodah Zarah 3a:12",
-        "Beitzah 25b:4",
-        "Bereshit Rabbah 68:13",
+        "Bava Metzia 58b:12",
+        "Be'er Mayim Chaim, Genesis 45:3:1",
+        "Bereshit Rabbah 79:1",
+        "Bereshit Rabbah 84:17",
         "Bereshit Rabbah 84:18",
-        "Bereshit Rabbah 84:7"
+        "Bereshit Rabbah 84:5"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 16:5",
         "Daniel 6:23",
+        "External:רש\"י על בראשית מ״ט:כ״ד",
         "External:תלמוד בבלי, עבודה זרה",
         "Genesis 12:15",
-        "Genesis 2:15",
-        "Genesis 37:24"
+        "Genesis 2:15"
       ],
-      "added_operators": [],
-      "similarity_score": 0.3365
+      "added_operators": [
+        "shlichut"
+      ],
+      "similarity_score": 0.3165
     },
     {
       "chain_id": "evo-vayeshev-5678-01-to-vayeshev-5679-01",
@@ -73660,7 +73696,7 @@
       "added_operators": [
         "shlichut"
       ],
-      "similarity_score": 0.4449
+      "similarity_score": 0.4245
     },
     {
       "chain_id": "evo-vayeshev-5682-01-to-vayeshev-5683-01",

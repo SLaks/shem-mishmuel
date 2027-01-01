@@ -1494,11 +1494,11 @@
         "audit_id": "aud-cit-vaeschanan-5675-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3848,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.4025,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.0,
+            "lexical_fidelity": 0.18,
             "relevance": 0.0,
             "topic_alignment": 0.2856,
             "surrounding_context": 0.9,
@@ -1508,10 +1508,9 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "LEXICAL_COLLAPSE",
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2226,7 +2225,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.9738,
+            "relevance": 0.9739,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -2289,12 +2288,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-01-s07-021",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8369,
+          "composite_score": 0.8368,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7165,
-            "relevance": 0.8858,
+            "relevance": 0.8857,
             "topic_alignment": 0.7989,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2620,12 +2619,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5675-01-s09-024",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8003,
+          "composite_score": 0.8002,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.657,
-            "relevance": 0.8233,
+            "relevance": 0.8228,
             "topic_alignment": 0.7525,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2678,12 +2677,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5675-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8046,
+          "composite_score": 0.8047,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6364,
-            "relevance": 0.8038,
+            "relevance": 0.8042,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

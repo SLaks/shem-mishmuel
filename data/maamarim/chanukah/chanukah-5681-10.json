@@ -753,13 +753,13 @@
         "audit_id": "aud-cit-qc-chanukah-5681-10-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.57,
+          "composite_score": 0.5701,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.6962,
-            "topic_alignment": 0.1926,
+            "topic_alignment": 0.1927,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -847,7 +847,7 @@
         "exact_text": "לעינים כאמרם ז\"ל בדור המבול הם חטאו בגלגל העין וכו' וכאמרם"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "במדבר רבה ט׳:כ״ד",
       "sefaria_ref": "Bamidbar Rabbah 9:24",
@@ -855,32 +855,29 @@
       "canonical_excerpt_he": "...בְּסֵתֶר עֶלְיוֹן שָׂם בָּהּ פָּנִים, שֶׁנֶּאֱמַר (איוב כד, טו): וְעֵין נֹאֵף שָׁמְרָה נֶשֶׁף לֵאמֹר לֹא תְשׁוּרֵנִי עָיִן וְסֵתֶר פָּנִים יָשִׂים. דָּבָר אַחֵר, הִיא עָשְׂתָה בַּסֵּתֶר הַמָּקוֹם פִּרְסְמָהּ בַּגָּלוּי, שֶׁנֶּאֱמַר (משלי כו, כו): תִּכַּסֶּה שִׂנְאָה בְּמַשָּׁאוֹן תִּגָּלֶה רָעָתוֹ בְקָהָל, אַנְשֵׁי דוֹר הַמַּבּוּל לֹא נִתְגָּאוּ לִפְנֵי הַמָּקוֹם אֶלָּא מִתּוֹךְ טוֹבָה שֶׁהִשְׁפִּיעַ לָהֶם, שֶׁנֶּאֱמַר (איוב כא, ט יג): בָּתֵּיהֶם שָׁלוֹם מִפָּחַד וגו' שׁוֹרוֹ עִבַּר וגו' יְשַׁלְּחוּ כַצֹּאן עֲוִילֵיהֶם וגו' יִשְׂאוּ כְּתֹף וְכִנּוֹר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "הזכרת תוכן מאמר חזל בלשון קצרה מהזיכרון עם תיבת וכו"
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5681-09-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4666,
+          "composite_score": 0.5227,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2072,
-            "relevance": 0.3924,
+            "lexical_fidelity": 0.3665,
+            "relevance": 0.6724,
             "topic_alignment": 0.1096,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -889,7 +886,7 @@
       "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_9.24",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_9.24",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "source_text_available": true
     },
     {

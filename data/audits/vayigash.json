@@ -1197,7 +1197,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:2",
-        "candidate_sefaria_ref": "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
+        "candidate_sefaria_ref": "External:שמות רבה ל״ב:ג׳:ב׳",
         "input_payload_sha256": "5c31e414cb52d9c03789fa8458cca6ab78445d96c3ca9ff9e8e14b27c47f2b14"
       },
       "deterministic_checks": {
@@ -1525,7 +1525,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:8-9:1",
-        "candidate_sefaria_ref": "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
+        "candidate_sefaria_ref": "External:שמות רבה ל״ב:ג׳:ב׳",
         "input_payload_sha256": "8021e4fa50ef1f173b753c9b005fd7df63d89b348862c84b860c00eafb10036d"
       },
       "deterministic_checks": {
@@ -3871,7 +3871,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:4",
-        "candidate_sefaria_ref": "Rashi on Genesis 49:24:1",
+        "candidate_sefaria_ref": "External:רש\"י על בראשית מ״ט:כ״ד",
         "input_payload_sha256": "26c434f7f2d1a46432bab9468d42ceb75f629c58b98b4b53abf37269b181d335"
       },
       "deterministic_checks": {
@@ -3879,7 +3879,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5680-01-s04-537",
@@ -6731,7 +6731,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:7",
-        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
+        "candidate_sefaria_ref": "Sanhedrin 46a:15",
         "input_payload_sha256": "a827079fbd8c77d087309cb9acb0315eeca54c335571ec7fdb129b0d4028316d"
       },
       "deterministic_checks": {
@@ -7520,28 +7520,6 @@
         "independent_source_claim_he": "המאמר מביא: ועמך כולם צדיקים",
         "independent_target_claim_he": "המקור (ישעיהו ס׳:כ״א) מאומת",
         "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vayigash-5675-02-s01-05",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayigash-5675-02-s01-05",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:13:1",
-        "candidate_sefaria_ref": "Siddur Rashi 477:1",
-        "input_payload_sha256": "8ddc29dcfa629a5d026f9f339c67dbe455cb35fcba3d9a7972333f33359ce46c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
     },
@@ -12351,7 +12329,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:1-12:8",
-        "candidate_sefaria_ref": "Midrash Aggadah, Exodus 30:3:1",
+        "candidate_sefaria_ref": "Bamidbar Rabbah 14:10",
         "input_payload_sha256": "0ff33edb0f611c862da505adfdee5d881a24c802554de5b2ed8704490a479bda"
       },
       "deterministic_checks": {
@@ -14710,7 +14688,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:11",
-        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
+        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael",
         "input_payload_sha256": "4e240a47354d1d984c1531d5c61968ad4bfc4d84ec7c82fe44752501747f0dd1"
       },
       "deterministic_checks": {
@@ -16161,7 +16139,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:4",
-        "candidate_sefaria_ref": "Bereshit Rabbah 93:8",
+        "candidate_sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
         "input_payload_sha256": "46cd1502391b95d8b518c756b3d8b959653691c96c258989f16115ee20fc68fc"
       },
       "deterministic_checks": {

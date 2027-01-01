@@ -568,8 +568,8 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.9182,
-            "topic_alignment": 0.914,
+            "relevance": 0.9181,
+            "topic_alignment": 0.9137,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -654,7 +654,13 @@
         {
           "char_start": 1465,
           "char_end": 1501,
-          "exact_text": "מדליקין בהן בחנוכה בין בשבת בין בחול"
+          "exact_text": "מדליקין בהן בחנוכה בין בשבת בין בחול",
+          "quote_spans": [
+            [
+              300,
+              318
+            ]
+          ]
         },
         {
           "char_start": 2279,
@@ -1152,7 +1158,9 @@
           "excerpt_he": "שבת (דף כ\"א.) אמר רב הונא פתילות ושמנים שאמרו חכמים אין מדליקין בהן בשבת אין מדליקין בהן בחנוכה בין בשבת בין בחול אמר רבא מאי טעמא דרב הונא קסבר כבתה זקוק",
           "note_he": "באבני נזר נשאלת הקושיא מדוע לחשוד בפשיעה במצווה חביבה, והשם משמואל ממשיך קו זה ומסביר את הגנת השבת."
         }
-      ]
+      ],
+      "sugya_dossier_id": "dos-bd46d54053",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרפ\"ג אות ב׳"
     }
   ]
 }

@@ -660,7 +660,6 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-mem-shemos-5675-06-s04-02",
             "cit-mem-shemos-5675-06-s04-01"
           ],
           "linked_self_ref_ids": [
@@ -1321,12 +1320,12 @@
         "audit_id": "aud-cit-shemos-5675-06-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7703,
+          "composite_score": 0.7704,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6106,
-            "relevance": 0.7614,
+            "relevance": 0.7619,
             "topic_alignment": 0.7163,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1414,63 +1413,6 @@
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8",
       "angle_id": "ang-72a26975",
       "angle_label_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל"
-    },
-    {
-      "citation_id": "cit-mem-shemos-5675-06-s04-02",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 42,
-        "char_end": 66,
-        "exact_text": "מכל השעבודים שבעולם שהי'"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות רבה ב׳:ה׳",
-      "sefaria_ref": "Shemot Rabbah 2:5",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
-      "canonical_excerpt_he": "...בְּשָׁלוֹם, כָּךְ הָיָה שִׁעְבּוּד מִצְרַיִם קָשֶׁה לִפְנֵי הַמָּקוֹם מִכָּל הַשִּׁעְבּוּדִים שֶׁבָּעוֹלָם, שֶׁנֶּאֱמַר (שמות ג, ז): וַיֹּאמֶר ה' רָאֹה רָאִיתִי אֶת עֳנִי עַמִּי, וּמַה תַּלְמוּד לוֹמַר רָאֹה רָאִיתִי שְׁתֵּי פְּעָמִים, אֶלָּא מֵאַחַר שֶׁהָיוּ מַטְבִּיעִין אוֹתָן בַּנָּהָר, הָיוּ חוֹזְרִין וְכוֹבְשִׁין אוֹתָן בַּבִּנְיָן. מָשָׁל לְאֶחָד שֶׁנָּטַל אֶת הַמַּקֵּל וְהִכָּה שְׁנֵי בְּנֵי אָדָם וּשְׁנֵיהֶם קִבְּלוּ אֶת הָרְצוּעָה וְיוֹדְעִים צַעֲרָהּ, כָּךְ הָיָה צַעֲרָן וְשִׁעְבּוּדָן שֶׁל יִשְׂרָאֵל גָּלוּי וְיָדוּעַ לִפְנֵי מִי שֶׁאָמַר...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5675-06-s04-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.884,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.7858,
-            "relevance": 1.0,
-            "topic_alignment": 0.8529,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
-      "quote_spans": [
-        [
-          73,
-          109
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-shemos-5675-06-s04-01",

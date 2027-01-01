@@ -2217,13 +2217,13 @@
         "audit_id": "aud-cit-mem-vayigash-5675-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6972,
+          "composite_score": 0.6971,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
             "relevance": 0.667,
-            "topic_alignment": 0.6334,
+            "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -3094,7 +3094,7 @@
           "dimensions": {
             "lexical_fidelity": 0.46,
             "relevance": 0.7185,
-            "topic_alignment": 0.6127,
+            "topic_alignment": 0.6131,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3207,10 +3207,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש אגדה, שמות ל׳:ג׳:א׳",
-      "sefaria_ref": "Midrash Aggadah, Exodus 30:3:1",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_30.3.1",
-      "canonical_excerpt_he": "ועשית לו זר זהב. זה זר שלישי, שזכה בו דוד ונטלו, שנאמר מי אנכי [וגו'] כי הביאתני עד הלום (ש\"ב ז' י\"ח), לפי שאין ישיבה בעזרה אלא למלכי בית דוד, והשם ברחמיו יזכינו לאותה העת:",
+      "display_ref_he": "במדבר רבה י״ד:י׳",
+      "sefaria_ref": "Bamidbar Rabbah 14:10",
+      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah.14.10",
+      "canonical_excerpt_he": "שְׁלֹשָׁה כְתָרִים הֵם, שֶׁל תּוֹרָה וְשֶׁל כְּהֻנָּה וְשֶׁל מַלְכוּת. כֶּתֶר כְּהֻנָּה זָכָה בוֹ אַהֲרֹן וּנְטָלוֹ, כֶּתֶר מַלְכוּת זָכָה בוֹ דָּוִד וּנְטָלוֹ, כֶּתֶר תּוֹרָה הֲרֵי מֻנָּח לְכָל יִשְׂרָאֵל.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3224,34 +3224,44 @@
         "audit_id": "aud-cit-vayigash-5675-01-29",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7361,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.7329,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5355,
-            "relevance": 0.7896,
-            "topic_alignment": 0.6577,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.8565,
+            "relevance": 0.9032,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_30.3.1",
+      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah.14.10",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_30.3.1",
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah.14.10",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Midrash Aggadah, Exodus 30:3:1",
+          "display_he": "מדרש אגדה, שמות ל׳:ג׳:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          30,
-          47
+          117,
+          159
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-32",
@@ -3415,7 +3425,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.1627,
+            "relevance": 0.1628,
             "topic_alignment": 0.2229,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3548,12 +3558,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-01-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5915,
+          "composite_score": 0.5914,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2597,
+            "relevance": 0.2596,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4081,7 +4091,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.6738,
+            "relevance": 0.6743,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4195,7 +4205,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6817,
-            "relevance": 0.8943,
+            "relevance": 0.8944,
             "topic_alignment": 0.7717,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

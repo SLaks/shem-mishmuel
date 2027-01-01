@@ -1663,7 +1663,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:4",
-        "candidate_sefaria_ref": "External:חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
+        "candidate_sefaria_ref": "External:בראשית רבה ו׳:ט׳:ד׳",
         "input_payload_sha256": "acfbb715a1b7158299d60cd0fe5d43a0322feaad53c23df1f08130a9d1d7ab31"
       },
       "deterministic_checks": {
@@ -3123,28 +3123,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:29:1",
         "candidate_sefaria_ref": "Isaiah 40:1",
         "input_payload_sha256": "81a9b36178c1af4dfdddacbd55fa0502056bbf58b8b25f96be64b2575ab14999"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5678-01-s02-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5678-01-s02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 6:1-9:2",
-        "candidate_sefaria_ref": "Devarim Rabbah 2:1",
-        "input_payload_sha256": "787ec34287cca084ef52b4e33f83424a42841a7315eaf095466ce63ce695d77a"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
