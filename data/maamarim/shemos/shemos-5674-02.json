@@ -294,17 +294,17 @@
       "citation_id": "cit-shemos-5674-02-02",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 569,
+        "char_start": 586,
         "char_end": 622,
-        "exact_text": "להם נגד כח מצרים אשר בשר חמורים בשרם וזה נשאר גם היום"
+        "exact_text": "אשר בשר חמורים בשרם וזה נשאר גם היום"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "אברבנאל על יחזקאל ט״ז:כ״ג:א׳",
-      "sefaria_ref": "Abarbanel on Ezekiel 16:23:1",
-      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel_16.23.1",
-      "canonical_excerpt_he": "...שכניך גדלי בשר רוצה למר מפני שהיו גדולי איברי המשגל וכמו שאמר על מצרים אשר בשר חמורים בשרם (להלן כג, כ), והענין שהיו עובדים אלהי המצריים כמו שעשתה בת פרעה בירושלם, (כז) ומפני זה נטיתי ידי עליך להענישך כראוי ואגרע חוקך רוצה לומר סלת ושמן לחם ודבש ושאר ברכותי שהייתי נותן לך לקחתי אותם ממך, ולא די זה אלא שעדיין אתננה בנפש ורצון שונאותיך בנות פלשתים שהיו שונאות אותך לקדם ועתה רואים נקמה בך שגם הם עם היותך שונאותיך הן נכלמות מדרכיך שהיו דרך זמה, (כח) וג\"כ תזני אל בני אשור רוצה לומר עם בני אשור מבלתי שבעתך רוצה לומר שלא שבעת עם מצרים ועם אלהיהם אבל גם זנית עם אלהי אשור בעובדך אותם.",
+      "display_ref_he": "יחזקאל כ״ג:כ׳",
+      "sefaria_ref": "Ezekiel 23:20",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_23.20",
+      "canonical_excerpt_he": "וַֽתַּעְגְּבָ֔ה עַ֖ל פִּֽלַגְשֵׁיהֶ֑ם אֲשֶׁ֤ר בְּשַׂר־חֲמוֹרִים֙ בְּשָׂרָ֔ם וְזִרְמַ֥ת סוּסִ֖ים זִרְמָתָֽם׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -319,16 +319,16 @@
         "audit_id": "aud-cit-shemos-5674-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6939,
+          "composite_score": 0.7303,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4953,
-            "relevance": 0.5902,
-            "topic_alignment": 0.6263,
+            "lexical_fidelity": 0.565,
+            "relevance": 0.6895,
+            "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -336,17 +336,19 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "quote_spans": [
-        [
-          68,
-          93
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel_16.23.1",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_23.20",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel_16.23.1"
+      "source_version_url": "https://www.sefaria.org/Ezekiel_23.20",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Abarbanel on Ezekiel 16:23:1",
+          "display_he": "אברבנאל על יחזקאל ט״ז:כ״ג:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-shemos-5674-02-s01-01",
@@ -356,13 +358,13 @@
         "char_end": 702,
         "exact_text": "קבלת עול מלכות שמים"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "עקידת יצחק צ׳:א׳:ה׳",
-      "sefaria_ref": "Akeidat Yitzchak 90:1:5",
-      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
-      "canonical_excerpt_he": "...טעם שתהיה פרשת שמע ישראל נקראת פעמים שלש בכל יום ולמה אמר שהיא קבלת עול מלכות שמים יותר מפרשת אנכי יי' אלהיך וטעם ברוך שם כבוד מלכותו לעולם ועד אז\"ל שאמרו יעקב ולא משה ושעל כן נימריה בחשאי (פסחים נ\"ו.). ב אומרו ואהבת את יי' אלהיך בכל לבבך וגו'. שהרי נתבאר בפרק שני מהמאמר הח' מס' המדות שהאהבה השלמה לא תמצא כי אם בשוים או בדומים גה שם נתבאר שקיומה צריך חזרת אהבה בדברים שוים וזולת זה שכל אלו הענינים נסתלקו מהאהבה אשר בינינו למקום גם בפרק ו' ממנו נתבאר שלא תפול אהבה כלל בין העומדים בתכלית המרחק ממעלה או שלטנות:...",
+      "display_ref_he": "ברכות י״ג ע״ב",
+      "sefaria_ref": "Berakhot 13b:18",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_13b.18",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: ״שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹהֵינוּ ה׳ אֶחָד״ זוֹ קְרִיאַת שְׁמַע שֶׁל רַבִּי יְהוּדָה הַנָּשִׂיא. אֲמַר לֵיהּ רַב לְרַבִּי חִיָּיא: לָא חֲזֵינָא לֵיהּ לְרַבִּי דִּמְקַבֵּל עֲלֵיהּ מַלְכוּת שָׁמַיִם. אֲמַר לֵיהּ: בַּר פַּחֲתֵי, בְּשָׁעָה שֶׁמַּעֲבִיר יָדָיו עַל פָּנָיו, מְקַבֵּל עָלָיו עוֹל מַלְכוּת שָׁמַיִם.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -376,13 +378,13 @@
         "audit_id": "aud-cit-mem-shemos-5674-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7383,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.5781,
+            "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -390,20 +392,28 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "source_license_url": "https://www.sefaria.org/Berakhot_13b.18",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "source_version_url": "https://www.sefaria.org/Berakhot_13b.18",
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Akeidat Yitzchak 90:1:5",
+          "display_he": "עקידת יצחק צ׳:א׳:ה׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          66,
-          85
+          301,
+          323
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-cue-shemos-5674-02-s01-090",

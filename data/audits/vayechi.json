@@ -3727,7 +3727,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 7:1-18:4",
-        "candidate_sefaria_ref": "Pesachim 118a:10",
+        "candidate_sefaria_ref": "Bereshit Rabbah 97:3",
         "input_payload_sha256": "488398a13b84372d4ed091134a458a1a3982e1eb7fa22d0c469e07a92d0735b8"
       },
       "deterministic_checks": {
@@ -4751,19 +4751,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 8:17-21:4",
-        "candidate_sefaria_ref": "External:רש\"י שמואל א כח:טו",
+        "candidate_sefaria_ref": "Rashi on I Samuel 28:15:1",
         "input_payload_sha256": "bb31d8d84ac683d9c609dfd92c3dbed229598c0bc44da543ac02be22f6722f87"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5678-02-s05-254",
@@ -7427,7 +7427,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:28:1",
-        "candidate_sefaria_ref": "Rashi on Genesis 47:28:1",
+        "candidate_sefaria_ref": "Bereshit Rabbah 96:1",
         "input_payload_sha256": "f92b42c78e0ac2405857f49297b80084f8ae4311767efd6c90d0a0d82b3ed2c2"
       },
       "deterministic_checks": {
@@ -7647,7 +7647,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 3:14-15:2",
-        "candidate_sefaria_ref": "Bereshit Rabbah 87:6",
+        "candidate_sefaria_ref": "Bereshit Rabbah 97:4",
         "input_payload_sha256": "baf54b6502cd52796df5c6a48531295d67fb1fd8e0538a6c9ddcd7ab39813ff5"
       },
       "deterministic_checks": {
@@ -8265,28 +8265,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:18-20:1",
         "candidate_sefaria_ref": "Exodus 6:6",
         "input_payload_sha256": "cf8e5075e0dbfc71bd2f2860ab648afa2b0d1ba4acd4394900c0e894ea224714"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vayechi-5674-08-s01-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayechi-5674-08-s01-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:18-20:1",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 30:1:1",
-        "input_payload_sha256": "9ac30b8ce2cb34833302ff1b4fcf618273b239520819794e843f8ac1ce81f68d"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -9374,28 +9352,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vayechi-5677-01-s10-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayechi-5677-01-s10-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 7:1-18:10",
-        "candidate_sefaria_ref": "Bereishit Rabbah 22:4",
-        "input_payload_sha256": "070839f890f041b35b7687a75239561194b8e18a193b99baa03de0135952f4ff"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vayechi-5677-01-s10-02",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayechi-5677-01-s10-02",
@@ -10045,7 +10001,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 8:1-16:9",
-        "candidate_sefaria_ref": "Rashi on Genesis 37:2:1",
+        "candidate_sefaria_ref": "Bereshit Rabbah 84:5-6",
         "input_payload_sha256": "b0f5c9a543e398ada8840995256cc461c4e3807e391e2d6824e479c3f85bfa50"
       },
       "deterministic_checks": {
@@ -12823,28 +12779,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vayechi-5672-01-18",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayechi-5672-01-18",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:1-11:9",
-        "candidate_sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
-        "input_payload_sha256": "1b3cfc4ecdf3cafba5174d94238860cffab101adcc1534db520093baa79e023c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.85
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vayechi-5672-01-19",
       "connection_class": "citation",
       "target_object_id": "cit-vayechi-5672-01-19",
@@ -13876,7 +13810,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 3:1-12:9",
-        "candidate_sefaria_ref": "Bartenura on Torah, Genesis 47:28:1",
+        "candidate_sefaria_ref": "Bamidbar Rabbah 15:6",
         "input_payload_sha256": "90be1e8d3297695fd2d6cf49a8caac0938193273263a095d168c3bf89b75cf41"
       },
       "deterministic_checks": {
@@ -18386,7 +18320,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 8:1-16:9",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Genesis 37:7:1",
+        "candidate_sefaria_ref": "Bereshit Rabbah 84:11",
         "input_payload_sha256": "17ec603a4ee590128351e02f4d7d5ddcb7c6e05d2bc7f09c391f7939bdf7a26c"
       },
       "deterministic_checks": {
@@ -19260,7 +19194,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 9:1-14:14",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 13:1:6",
+        "candidate_sefaria_ref": "Bereishit Rabbah 22:4",
         "input_payload_sha256": "11fa7357c22ee2fa5e18b3753ef874dd76a72a0bcc240b0796796f569f1762a2"
       },
       "deterministic_checks": {
@@ -20054,28 +19988,6 @@
         "independent_target_claim_he": "בראשית רבה ממשיל את יעקב לאוהב המלך שהביט במלך והזהיר בניו לשמור כבודו.",
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vayechi-5681-02-10",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayechi-5681-02-10",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 11:6-15:2",
-        "candidate_sefaria_ref": "Paaneach Raza, Vayechi 26",
-        "input_payload_sha256": "f525ecbbec3d32d67705788a2c85560297c50c9400f760f06d2391e3f946af23"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.85
       },
       "verdict": "accepted"
     },
@@ -20983,28 +20895,6 @@
       "verdict": "accepted_with_girsa_note"
     },
     {
-      "audit_id": "aud-cit-vayechi-5684-02-08",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayechi-5684-02-08",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 14:9-12:2",
-        "candidate_sefaria_ref": "Bereshit Rabbah 98:2",
-        "input_payload_sha256": "11c5f1017cc0458985637dd5e5a17f8b966fd518d2fc400e6c707118c967f185"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-vayechi-5684-02-09",
       "connection_class": "citation",
       "target_object_id": "cit-vayechi-5684-02-09",
@@ -21730,108 +21620,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-par-pp-vayechi-5672-01-s11-besht-ur-source-karvah",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayechi-5672-01-s11-besht-ur-source-karvah",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:11",
-        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-        "input_payload_sha256": "30ce52daddf2d5369e0c2559b4bed3d30cc4cc7e1e687b88cca60f1ba33d4275"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם",
-        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayechi-5672-02-s01-besht-ur-source-karvah",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayechi-5672-02-s01-besht-ur-source-karvah",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:12",
-        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-        "input_payload_sha256": "da17f059849232ea976d9ab4ec6a3d8a02b7c89e18d13cda8417cc3dcfdf3b3c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
-        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayechi-5672-02-s01-maor-vashemesh-igulim",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayechi-5672-02-s01-maor-vashemesh-igulim",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:12",
-        "candidate_sefaria_ref": "Maor VaShemesh, Beshalach 3",
-        "input_payload_sha256": "59c4b8485050d2b1a1e688dfdea24481319f2ca79b7fe54706543b59e6ff36a9"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
-        "independent_target_claim_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-par-pp-vayechi-5673-01-s06-avnei-nezer-yd-talmud",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-pp-vayechi-5673-01-s06-avnei-nezer-yd-talmud",
@@ -22535,40 +22323,6 @@
         "verifier_model_tier": "deterministic_curated_witness",
         "independent_source_claim_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת",
         "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayechi-5677-01-s18-besht-ur-source-karvah",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayechi-5677-01-s18-besht-ur-source-karvah",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 7:18",
-        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-        "input_payload_sha256": "c3160f3481f949ca45daf0c76c5604630454531731056912d5c92bda047942ff"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "שבת כנחלת יעקב ויוסף המכילה כפלי גאולה ופרנסה בכל שבוע",
-        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
         "scores": {
           "shared_anchor": 2.0,
           "conceptual_depth": 4.0,

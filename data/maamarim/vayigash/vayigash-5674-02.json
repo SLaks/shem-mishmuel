@@ -471,16 +471,6 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 9,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 40,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 394,
             "replace_len": 1,
             "text": "."
@@ -643,7 +633,7 @@
           "dimensions": {
             "lexical_fidelity": 0.9935,
             "relevance": 1.0,
-            "topic_alignment": 0.9067,
+            "topic_alignment": 0.9066,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -892,8 +882,7 @@
           134
         ]
       ],
-      "angle_id": "ang-2ba9c228",
-      "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
+      "angle_id": "ang-2ba9c228"
     },
     {
       "citation_id": "cit-vayigash-5674-02-08",
@@ -1286,7 +1275,7 @@
       "source_license_url": "https://www.sefaria.org/Ezekiel_37.26",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_37.26",
-      "angle_id": "ang-99c46b60",
+      "angle_id": "ang-8b4ab1e6",
       "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
       "expounding_sources": [
         {
@@ -1320,13 +1309,13 @@
         "char_end": 40,
         "exact_text": "זכור ושמור בדבור אחד נאמרו שהוא"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על התורה, דברים ט״ו:י״ב:א׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_15.12.1",
-      "canonical_excerpt_he": "...מצרים והציל בכורי ישראל. לכן ראוי לך שכל הבכור אשר יולד בבקרך הזכר תקדש. וסמך לכאן שמור את חדש האביב ועשית פסח. לפי שדיבר ביציאת מצרים ובקידוש הבכורות. וזה היה בחדש ניסן שכתב בו החדש הזה לכם ראש חדשים. לכן אמר בכאן שמור את חדש האביב. וזכרהו ושמרהו. כי זכור ושמור בדבור אחד נאמרו. וכן אמר שמור שימתין כשיבא זה החדש. אחר שהוא מלומד בנסים ובו יצאת ממצרים שתעשה בו קרבן הפסח. וזהו וזבחת פסח לה' אלהיך. וצוה שלא יאכל עליו חמץ. ולפי שבמצרים התיר להם לזבוח את הפסח ולאוכלו שם. לפי שלא היה להם מצוה להתעסק בה. אמר בכאן לא תוכל לזבוח את הפסח באחד שעריך כי אם אל המקום...",
+      "display_ref_he": "ראש השנה כ״ז ע״א",
+      "sefaria_ref": "Rosh Hashanah 27a:2",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
+      "canonical_excerpt_he": "וּשְׁתֵּי חֲצוֹצְרוֹת מִן הַצְּדָדִים. וּתְרֵי קָלֵי מִי מִשְׁתַּמְעִי? וְהָתַנְיָא: ״זָכוֹר״ וְ״שָׁמוֹר״, בְּדִיבּוּר אֶחָד נֶאֶמְרוּ, מַה שֶּׁאֵין הַפֶּה יְכוֹלָה לְדַבֵּר וְאֵין הָאוֹזֶן יְכוֹלָה לִשְׁמוֹעַ! לְכָךְ מַאֲרִיךְ בְּשׁוֹפָר.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1341,34 +1330,44 @@
         "audit_id": "aud-cit-vayigash-5674-02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9329,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7099,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.93,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.6817,
+            "relevance": 0.913,
+            "topic_alignment": 0.7717,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_15.12.1",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_15.12.1",
+      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
+          "display_he": "צרור המור על התורה, דברים ט״ו:י״ב:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          255,
-          281
+          85,
+          134
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vc-vayigash-5674-02-s02-01",

@@ -2460,7 +2460,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.8955,
+            "topic_alignment": 0.8956,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2578,8 +2578,8 @@
           189
         ]
       ],
-      "angle_id": "ang-7810fc69",
-      "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "angle_id": "ang-3ca44b19",
+      "angle_label_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף",
       "apparatus_tier": "makor"
     },
     {
@@ -2611,12 +2611,12 @@
         "audit_id": "aud-cit-miketz-5679-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8972,
+          "composite_score": 0.8973,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8687,
-            "relevance": 0.8447,
+            "relevance": 0.8448,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3378,12 +3378,12 @@
         "audit_id": "aud-cit-mem-miketz-5679-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9154,
+          "composite_score": 0.9153,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.906,
-            "relevance": 0.8761,
+            "relevance": 0.876,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4973,7 +4973,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5357,
-            "relevance": 0.7062,
+            "relevance": 0.7061,
             "topic_alignment": 0.7197,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -5060,17 +5060,17 @@
       "citation_id": "cit-cue-miketz-5679-01-s16-245",
       "seg_index": 16,
       "source_anchor": {
-        "char_start": 466,
+        "char_start": 473,
         "char_end": 524,
-        "exact_text": "כבספרי וברכך ה' בכל אשר תעשה יכול ישב בטל ת\"ל בכל אשר תעשה"
+        "exact_text": "וברכך ה' בכל אשר תעשה יכול ישב בטל ת\"ל בכל אשר תעשה"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "ספר העקרים, מאמר ד׳:ו׳:ד׳",
-      "sefaria_ref": "Sefer HaIkkarim, Maamar 4:6:4",
-      "sefaria_url": "https://www.sefaria.org/Sefer_HaIkkarim,_Maamar_4.6.4",
-      "canonical_excerpt_he": "ויתבאר מכל זה שהחריצות טוב בכל דבר, ובעבור זה היה שלמה משבח החריצות ואומר ויד חרוצים תעשיר, ומגנה העצלה להעיר האדם שישתדל להשיג מבוקשו בכל מאמצי כחו, וכן אמרו רבותינו ז״ל למען יברכך ה׳ אלהיך, יכול יושב ובטל, תלמוד לומר בכל מעשה ידך אשר תעשה, הנה בארו שברכת השם יתברך תגיע ותבא עם ההשתדלות, וכן אמר המשורר אם ה׳ לא ישמר עיר שוא שקד שומר, אבל אם ה׳ ישמור עיר יפה שקד שומר, שעם השמירה וההשתדלות האנושי יגיע העזר האלהי ולא בזולתו, ובעבור זה ראוי שישתדל האדם בחזקת היד בכל הדברים שאפשר שיושגו בהשתדלות האדם, אחר שנדע שההשתדלות מועיל בכל דבר ובכל הפעולות על דרך...",
+      "display_ref_he": "דברים ט״ו:י״ח",
+      "sefaria_ref": "Deuteronomy 15:18",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_15.18",
+      "canonical_excerpt_he": "לֹא־יִקְשֶׁ֣ה בְעֵינֶ֗ךָ בְּשַׁלֵּֽחֲךָ֨ אֹת֤וֹ חׇפְשִׁי֙ מֵֽעִמָּ֔ךְ כִּ֗י מִשְׁנֶה֙ שְׂכַ֣ר שָׂכִ֔יר עֲבָֽדְךָ֖ שֵׁ֣שׁ שָׁנִ֑ים וּבֵֽרַכְךָ֙ יְהֹוָ֣ה אֱלֹהֶ֔יךָ בְּכֹ֖ל אֲשֶׁ֥ר תַּעֲשֶֽׂה׃ {פ}",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -5085,36 +5085,44 @@
         "audit_id": "aud-cit-cue-miketz-5679-01-s16-245",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6153,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
+          "composite_score": 0.7288,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7425,
-            "relevance": 0.9,
-            "topic_alignment": 0.8192,
+            "lexical_fidelity": 0.51,
+            "relevance": 0.838,
+            "topic_alignment": 0.6378,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefer_HaIkkarim,_Maamar_4.6.4",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_15.18",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefer_HaIkkarim,_Maamar_4.6.4",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_15.18",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Sefer HaIkkarim, Maamar 4:6:4",
+          "display_he": "ספר העקרים, מאמר ד׳:ו׳:ד׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          192,
-          240
+          130,
+          189
         ]
       ],
-      "apparatus_tier": "makor"
+      "angle_id": "ang-3ca44b19",
+      "angle_label_he": "חתימה בביאור לשון המדרש שהשם משים ועושה את מבטחו של יוסף"
     }
   ],
   "parallels": [

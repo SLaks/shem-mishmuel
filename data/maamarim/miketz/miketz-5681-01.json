@@ -610,8 +610,7 @@
             "checksum_3cons": "למה"
           },
           "linked_citation_ids": [
-            "cit-ob-miketz-5681-01-s06-01",
-            "cit-miketz-5681-01-18"
+            "cit-ob-miketz-5681-01-s06-01"
           ]
         }
       ],
@@ -1952,7 +1951,7 @@
           "dimensions": {
             "lexical_fidelity": 0.7687,
             "relevance": 0.9007,
-            "topic_alignment": 0.8447,
+            "topic_alignment": 0.8448,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2143,7 +2142,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4986,
-            "relevance": 0.7758,
+            "relevance": 0.7759,
             "topic_alignment": 0.6289,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2548,7 +2547,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.854,
+            "relevance": 0.8543,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2624,81 +2623,8 @@
       "source_license_url": "https://www.sefaria.org/Ecclesiastes_4.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_4.14",
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5681-01-18",
-          "sefaria_ref": "External:מדרש חז\"ל",
-          "display_he": "מדרש חז\"ל",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-461e3353b6"
-        }
-      ],
       "apparatus_tier": "makor",
       "source_url": "https://www.sefaria.org/Ecclesiastes_4.14"
-    },
-    {
-      "citation_id": "cit-miketz-5681-01-18",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 466,
-        "char_end": 523,
-        "exact_text": "כי גם במלכותו נולד רש במלכותו של יוסף נולד רשתו של פוטיפר"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש חז\"ל",
-      "sefaria_ref": "External:מדרש חז\"ל",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5681-01-18",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      },
-      "apparatus_tier": "makor",
-      "chain_children": [
-        {
-          "citation_id": "cit-ob-miketz-5681-01-s06-01",
-          "sefaria_ref": "Ecclesiastes 4:14",
-          "display_he": "קהלת ד׳:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Yalkut Shimoni on Nach 971:13",
-          "display_he": "ילקוט שמעוני על נ\"ך תתקע״א:י״ג",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
-          "source_text_available": true
-        }
-      ],
-      "unresolved_source_id": "unres-461e3353b6"
     },
     {
       "citation_id": "cit-mem-miketz-5681-01-s07-01",
@@ -3320,7 +3246,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6967,
+            "relevance": 0.6968,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3685,7 +3611,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4641,
-            "relevance": 0.8061,
+            "relevance": 0.8062,
             "topic_alignment": 0.5593,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3784,7 +3710,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4446,
             "relevance": 0.7037,
-            "topic_alignment": 0.2668,
+            "topic_alignment": 0.2669,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

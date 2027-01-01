@@ -1701,13 +1701,13 @@
         "char_end": 123,
         "exact_text": "היתה בהיכל וידוע בזוה\"ק שג' דרגין הם חצר"
       },
-      "category": "zohar_kabbalah",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
-      "sefaria_ref": "Zohar, Toldot 4:30-9:73",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
-      "canonical_excerpt_he": "...א׳:כ״א) וְאֶת כָּל נֶפֶשׁ הַחַיָּה הָרוֹמֶשֶׂת, אִלֵּין שְׁאָר דַּרְגִּין דְּבֵינַיְיהוּ, וַדַּאי אִתְעֲבִיד יַעֲקֹב חַכִּים לְקֳבְלֵיהּ דְּהַהוּא חִוְיָא אָחֳרָא וְהָכִי אִצְטְרִיךְ. וּבְגִין כָּךְ בְּכָל יַרְחָא וְיַרְחָא חַד שָׂעִיר, בְּגִין לְאַמְשָׁכָא לֵיהּ לְאַתְרֵיהּ וְיִתְפְּרַשׁ מִן סִיהֲרָא.... ... ...שַׁפִּיר קָאָמַר רִבִּי אֶלְעָזָר, וכָךְ הוּא. עוֹד אָמַר רִבִּי יְהוֹשֻׁעַ, הַאי מְהֵימְנוּתָא דְּאָמְרוּ רַבָּנָן לְרוּבָּא דְעַלְמָא, דְּזַמִּינִין אִינוּן בְּהַאי סְעוּדָתָא דְלִויָתָן וְהַהוּא תוֹרָא וּלְמִשְׁתֵּי חַמְרָא טַב דְּאִתְנְטַר...",
+      "display_ref_he": "דבר בעתו א׳:ד׳",
+      "sefaria_ref": "Davar BeItto 1:4",
+      "sefaria_url": "https://www.sefaria.org/Davar_BeItto_1.4",
+      "canonical_excerpt_he": "...בעניני האכילה הוא מזיק לנפש ממש כמו סם המות להגוף. [וכמבואר בזוהר הקדוש פרשה שמיני אלא שבעודו בעולם הזה אינו נראה לעין כל איך שהחטאים*)ידע הקורא שכבר כתבתי כמה פעמים שרק לישראל שהוזהרו ע״ז בתורה מזיק זה. הזיקו לנפשו] וכל שכן לפי מה שידוע שמתערב בעניני אכילתם ג״כ חלב ודם שמפורש בתורה שחייב איש ישראל האוכלו כרת והאוכל כזית אחת מהן מכרית את נפשו מארץ החיים ואיך יפעל בעצמו להמשך אחרי חבריו השוטים ולהפקיר את נפשו לאבדון נצח ח״ו. וראה אחי והתבונן כמה איסורים חמורים רגילים לעבור האנשים שהופקר אצלם לאכול מאכלות אסורות א) איסור נבילה שהוא לאו מפורש בתורה (דברים...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1720,32 +1720,47 @@
         "audit_id": "aud-cit-chanukah-5679-04-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5712,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.3622,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2958,
-            "relevance": 0.4477,
-            "topic_alignment": 0.35,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.4544,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MULTI_CHAPTER_SPAN"
+            "MISSING_RARE_IDF",
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "source_license_url": "https://www.sefaria.org/Davar_BeItto_1.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
-      "apparatus_tier": "remez",
-      "source_text_available": true
+      "source_version_url": "https://www.sefaria.org/Davar_BeItto_1.4",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Zohar, Toldot 4:30-9:73",
+          "display_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "quote_spans": [
+        [
+          63,
+          74
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-04-s05-03",
@@ -1784,7 +1799,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4238,
-            "relevance": 0.9089,
+            "relevance": 0.9091,
             "topic_alignment": 0.7812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2024,7 +2039,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.8359,
+            "relevance": 0.8358,
             "topic_alignment": 0.7292,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,

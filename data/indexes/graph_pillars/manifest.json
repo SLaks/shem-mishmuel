@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T21:53:07.137469+00:00",
+  "generated_at": "2027-01-01T01:54:34.402748+00:00",
   "stats": {
     "maamarim_indexed": 384,
     "kushya_clusters": 60,
     "mashal_clusters": 8,
-    "lineage_triads_count": 74,
+    "lineage_triads_count": 70,
     "rare_pair_bridges_count": 50,
     "halacha_bridges_count": 90,
     "beit_abba_echoes_count": 0,
-    "citation_expounder_graph_count": 1198,
-    "longitudinal_chains_count": 187
+    "citation_expounder_graph_count": 1193,
+    "longitudinal_chains_count": 184
   },
   "pillars": {
     "bridges": {
@@ -23,11 +23,11 @@
     },
     "lineage": {
       "path": "data/indexes/graph_pillars/lineage.json",
-      "count": 74
+      "count": 70
     },
     "expounders": {
       "path": "data/indexes/graph_pillars/expounders.json",
-      "count": 1198
+      "count": 1193
     },
     "echoes": {
       "path": "data/indexes/graph_pillars/echoes.json",

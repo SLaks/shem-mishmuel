@@ -3871,7 +3871,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:4",
-        "candidate_sefaria_ref": "External:רש\"י על בראשית מ״ט:כ״ד",
+        "candidate_sefaria_ref": "Rashi on Genesis 49:24:1",
         "input_payload_sha256": "26c434f7f2d1a46432bab9468d42ceb75f629c58b98b4b53abf37269b181d335"
       },
       "deterministic_checks": {
@@ -3879,7 +3879,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5680-01-s04-537",
@@ -6731,7 +6731,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:7",
-        "candidate_sefaria_ref": "Sanhedrin 46a:15",
+        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
         "input_payload_sha256": "a827079fbd8c77d087309cb9acb0315eeca54c335571ec7fdb129b0d4028316d"
       },
       "deterministic_checks": {
@@ -8646,28 +8646,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vayigash-5678-03-s02-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayigash-5678-03-s02-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:24-26:2",
-        "candidate_sefaria_ref": "Bartenura on Torah, Genesis 48:8:1",
-        "input_payload_sha256": "5a0fe397aae3b8d16d83565244d34ad096fd09e233508d8da6788538c339d756"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vayigash-5678-03-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayigash-5678-03-s03-01",
@@ -8965,7 +8943,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:20:1",
-        "candidate_sefaria_ref": "Hadar Zekenim on Torah, Genesis 43:27:1",
+        "candidate_sefaria_ref": "Genesis 41:1-44:17",
         "input_payload_sha256": "7e4ac5b8a07e514a6ee436a97384d02df6cb2a30d5987b0bf0f195f208ab48a4"
       },
       "deterministic_checks": {
@@ -11376,7 +11354,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:13-16:4",
-        "candidate_sefaria_ref": "Menorat HaMaor, ii; On Prayer, Shabbat Prayers 5",
+        "candidate_sefaria_ref": "Berakhot 57b:10",
         "input_payload_sha256": "812fe5c1dc08ddfaa029649845110ba0fa407324ebff80a5bbfb05e2f132c684"
       },
       "deterministic_checks": {
@@ -11926,7 +11904,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:8-9:2",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
+        "candidate_sefaria_ref": "Rosh Hashanah 27a:2",
         "input_payload_sha256": "fd97b8d225402cfad36407486b3bd0900763597b7bafdc875dfbe47ed3e0a1d5"
       },
       "deterministic_checks": {
@@ -13428,7 +13406,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13-14:2",
-        "candidate_sefaria_ref": "Hadar Zekenim on Torah, Genesis 43:27:1",
+        "candidate_sefaria_ref": "Genesis 41:1-44:17",
         "input_payload_sha256": "26e7fac4eeef21d7f9d9d923bf0b2ccbb62e268bed7d4f4d08120b729407da7c"
       },
       "deterministic_checks": {
@@ -14732,7 +14710,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:11",
-        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael",
+        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
         "input_payload_sha256": "4e240a47354d1d984c1531d5c61968ad4bfc4d84ec7c82fe44752501747f0dd1"
       },
       "deterministic_checks": {
@@ -16183,7 +16161,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:1-4:4",
-        "candidate_sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
+        "candidate_sefaria_ref": "Bereshit Rabbah 93:8",
         "input_payload_sha256": "46cd1502391b95d8b518c756b3d8b959653691c96c258989f16115ee20fc68fc"
       },
       "deterministic_checks": {
@@ -17077,7 +17055,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:16-21:2",
-        "candidate_sefaria_ref": "Abarbanel on Torah, Genesis 45:25:1",
+        "candidate_sefaria_ref": "Genesis 46:4",
         "input_payload_sha256": "1e70d60bf0b65b34d9e7c0f0f742a53678126e0448b3493346db066bcb6796ad"
       },
       "deterministic_checks": {
@@ -17528,40 +17506,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:4",
-        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-        "input_payload_sha256": "07688afeae28c518f6afdc4d3a77765ab0109d2b85b00c3f78cb6e53f6621780"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
-        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-par-pp-vayigash-5672-03-s01-imrei-emet-tzafnat-pan",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-pp-vayigash-5672-03-s01-imrei-emet-tzafnat-pan",
@@ -17658,40 +17602,6 @@
           "conceptual_depth": 3.0,
           "pedagogical_value": 2.0,
           "total": 6.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:2",
-        "candidate_sefaria_ref": "Maor VaShemesh, Beshalach 3",
-        "input_payload_sha256": "ad53649024d439478f5acd500e5d657ca16e471fc4c6a9dbec60585b88ee1ef7"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
-        "independent_target_claim_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
         },
         "notes": "Verified multi-granularity Beit Midrash parallel."
       },
@@ -18106,40 +18016,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-par-pp-vayigash-5678-01-s11-besht-ur-source-karvah",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5678-01-s11-besht-ur-source-karvah",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:11",
-        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-        "input_payload_sha256": "4313a1529aaa9c85bfba34781f914842fa224063460e2d65f22e1a3fddf5b04a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות",
-        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
@@ -18401,40 +18277,6 @@
         "verifier_model_tier": "deterministic_curated_witness",
         "independent_source_claim_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף",
         "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:20",
-        "candidate_sefaria_ref": "Maor VaShemesh, Beshalach 3",
-        "input_payload_sha256": "bebaa3d1737f0103d2f09449fd46dbd938d34a8b840ef5be75274f8540cb9404"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "פירוש הכתוב במאור פני יוסף כשומר הברית הראוי להיות אמצעי",
-        "independent_target_claim_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
         "scores": {
           "shared_anchor": 2.0,
           "conceptual_depth": 4.0,

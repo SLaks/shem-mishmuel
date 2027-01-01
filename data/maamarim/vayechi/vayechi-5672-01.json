@@ -2204,7 +2204,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.601,
-            "relevance": 0.8001,
+            "relevance": 0.8002,
             "topic_alignment": 0.7088,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2261,7 +2261,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6773,
-            "relevance": 0.9579,
+            "relevance": 0.958,
             "topic_alignment": 0.7683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3014,8 +3014,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_31.15.1",
       "apparatus_tier": "makor",
-      "angle_id": "ang-22998e4f",
-      "angle_label_he": "שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה"
+      "angle_id": "ang-22998e4f"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s05-026",
@@ -3104,7 +3103,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8846,
+            "relevance": 0.8847,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3493,68 +3492,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayechi-5672-01-18",
-      "seg_index": 9,
-      "source_anchor": {
-        "char_start": 361,
-        "char_end": 400,
-        "exact_text": "וכל אשר יהי' שמה הרוח ללכת ילך, והוא שם"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "תנא דבי אליהו רבה כ״ו:א׳",
-      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
-      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
-      "canonical_excerpt_he": "...כמשמעו.... ... ...י״ד:כ״ב) ויאמר אברם אל מלך סדום הרימותי ידי אל ה' אל עליון קונה שמים וארץ אם מחוט ועד שרוך נעל ואם אקח מכל אשר לך וגו' בלעדי רק אשר אכלו הנערים וגו'. ד\"א אנכי ה' אלקיך ולא יהיה לך ולא תשא את שם ה' אלקיך לשוא מה ענין זה אצל זה אלא ללמדך שכל הרגיל בשבועות שוא ובשבועות שקר הרי זה כאילו עובד ע\"ז ואינו עושה קורת רוח לפני מי שאמר והיה העולם ואינו מקבל עליו עול מלכות שמים שלימה. וכל מי שאינו רגיל בשבועת שוא ובשבועת שקר הרי זה עושה קורת רוח לפני הקב\"ה ומקבל עליו עול מלכות שמים שלימה.... ......",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5672-01-18",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4705,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.1842,
-            "relevance": 0.1656,
-            "topic_alignment": 0.2953,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
-      "apparatus_tier": "remez",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Abarbanel on Ezekiel, Introduction 23",
-          "display_he": "אברבנאל על יחזקאל, הקדמה כ״ג",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
-      ]
-    },
-    {
       "citation_id": "cit-cue-vayechi-5672-01-s09-032",
       "seg_index": 9,
       "source_anchor": {
@@ -3697,7 +3634,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.3175,
+            "relevance": 0.3176,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4100,7 +4037,7 @@
         }
       ],
       "angle_id": "ang-ce153fc7",
-      "angle_label_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם"
+      "angle_label_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s11-01",
@@ -4202,54 +4139,6 @@
       "blueprint_step_ids": [
         "p2-m1"
       ]
-    },
-    {
-      "parallel_id": "par-pp-vayechi-5672-01-s11-besht-ur-source-karvah",
-      "tier": "iyun",
-      "seg_index": 11,
-      "dibur_hamatchil_he": "עוד יש לומר בפשיטות ועם",
-      "target_work": {
-        "sefer_he": "תולדות יעקב יוסף",
-        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "besht_maggid"
-      },
-      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "oral_ur_source",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayechi-5672-01-s11-besht-ur-source-karvah",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-      },
-      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
-      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "also_in_anthology": [
-        "דגל מחנה אפרים פרשת ויחי",
-        "בעל שם טוב על התורה ויחי"
-      ],
-      "blueprint_step_ids": [
-        "p11-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     }
   ],
   "theme_memberships": [],

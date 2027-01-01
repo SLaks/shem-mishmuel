@@ -3279,7 +3279,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:25-27:1",
-        "candidate_sefaria_ref": "Zohar, Shemot 43:332-46:342",
+        "candidate_sefaria_ref": "Exodus 1:6-8",
         "input_payload_sha256": "6faf63a58af08173f329ab4d95268f196f9e8b660c90c126747da08df5569ca7"
       },
       "deterministic_checks": {
@@ -5633,7 +5633,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:16:1",
-        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
+        "candidate_sefaria_ref": "Sanhedrin 46a:15",
         "input_payload_sha256": "93e78aa50ebf39b5647be8665fd4b812a57450d13a8ed872354b3abdbcc12305"
       },
       "deterministic_checks": {
@@ -5941,7 +5941,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:14:1",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 90:1:5",
+        "candidate_sefaria_ref": "Berakhot 13b:18",
         "input_payload_sha256": "c12293e4f90aa4606949ed200bb304538ee30d3f3d6d2d6117fcb86b5c9455cb"
       },
       "deterministic_checks": {
@@ -6227,7 +6227,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12-13:2",
-        "candidate_sefaria_ref": "Rashi on Megillah 9a:16:1",
+        "candidate_sefaria_ref": "Rashi on Genesis 37:14:1",
         "input_payload_sha256": "a66501de98c9e78f4f6a46ebb5ad4786b9d39b72e77690f8e912a580d727a8dd"
       },
       "deterministic_checks": {
@@ -10400,35 +10400,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-shemos-5674-01-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-shemos-5674-01-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:1-13:11",
-        "candidate_sefaria_ref": "Exodus 5:22",
-        "input_payload_sha256": "b3d7be0d36fa7cf6777f640f7c4478d5c5d7c4d3155e292cdb79d2bf65f09f06"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מצטט את פסוק שאלת משה למה הרעות לעם הזה למה זה שלחתני.",
-        "independent_target_claim_he": "שמות פרק ה פסוק כב מביא תפילת משה למה הרעתה לעם הזה.",
-        "scores": {},
-        "notes": "אומת עיוורת מול לשון ספריא."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-shemos-5674-01-05",
       "connection_class": "citation",
       "target_object_id": "cit-shemos-5674-01-05",
@@ -10718,7 +10689,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:1-13:11",
-        "candidate_sefaria_ref": "Abarbanel on Torah, Exodus 4:27:1",
+        "candidate_sefaria_ref": "Exodus 5:22",
         "input_payload_sha256": "26694f75d020278e43f1d78c1573651af7cede10c601636b134256bb59a253ef"
       },
       "deterministic_checks": {
@@ -10776,7 +10747,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:1-13:12",
-        "candidate_sefaria_ref": "Sforno on Genesis 49:12:1",
+        "candidate_sefaria_ref": "Shabbat 30b:12",
         "input_payload_sha256": "496aa0348face387885c2cf14cbc6e887a749fb04842a06d46a3fe365f28ba36"
       },
       "deterministic_checks": {
@@ -10929,7 +10900,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:14:1",
-        "candidate_sefaria_ref": "Abarbanel on Ezekiel 16:23:1",
+        "candidate_sefaria_ref": "Ezekiel 23:20",
         "input_payload_sha256": "d168c39e47fa33b2a0db57c2e1c7352ecf19159fb85c035fa96f44d5fc63d946"
       },
       "deterministic_checks": {
@@ -11636,7 +11607,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:10-11:2",
-        "candidate_sefaria_ref": "Akeidat Yitzchak, Mavo Shearim 8",
+        "candidate_sefaria_ref": "Pesikta Rabbati 2:1",
         "input_payload_sha256": "e3b21f965ab2d3b679b551827e2520b90c60aa8e168bc1a4fb9a9cf9fa0070f2"
       },
       "deterministic_checks": {
@@ -12088,7 +12059,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:18-21:4",
-        "candidate_sefaria_ref": "Bartenura on Torah, Exodus 1:8:1",
+        "candidate_sefaria_ref": "Bereshit Rabbah 87:6",
         "input_payload_sha256": "9fcb97cbfb284b900669d785af2e720bbb4f8dc294a56fab17f4546c34394e00"
       },
       "deterministic_checks": {
@@ -14167,28 +14138,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-shemos-5677-05-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-shemos-5677-05-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:25-27:1",
-        "candidate_sefaria_ref": "Exodus 2:23",
-        "input_payload_sha256": "8d174c101ffed47c6e3605f216444d5028d80c8690e314976ec36fc9024f63ed"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-shemos-5677-05-04",
       "connection_class": "citation",
       "target_object_id": "cit-shemos-5677-05-04",
@@ -14906,7 +14855,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 11:4",
-        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
+        "candidate_sefaria_ref": "Sanhedrin 46a:15",
         "input_payload_sha256": "1cef44b319666aa62eff8a3122c0ead7f36682520d1d42103f2ce33a491b38cb"
       },
       "deterministic_checks": {

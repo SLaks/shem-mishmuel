@@ -1016,59 +1016,56 @@
         "char_end": 171,
         "exact_text": "עוה\"ב ששבת הוא מעין עוה\"ב והוא בזמה\"ז"
       },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "category": "bavli",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מנורת המאור ה׳",
-      "sefaria_ref": "Menorat HaMaor, ii; On Prayer, Shabbat Prayers 5",
-      "sefaria_url": "https://www.sefaria.org/Menorat_HaMaor,_ii;_On_Prayer,_Shabbat_Prayers_5",
-      "canonical_excerpt_he": "...וחותמין שומר את עמו ישראל לעד. ואומרים ושמרו את בני ישראל את השבת וגו', עד שבת וינפש. ואומרים ישמחו השמים ותגל הארץ וכו', וחותם המלך בכבודו חי וקיים תמיד וכו'. ואמרו בעלי הקבלה למה אומרים ישמחו השמים ותגל הארץ במובאי שבת, לפי שהשבת זכר לשני עולמים, העולם הזה והעולם הבא, והשבת דוגמות שני עולמים אלו, שהשבת עונג קדושה ומנוחה, עונג מעין העולם הזה, מנוחה וקדושה מעין העולם הבא. והעולם הבא נברא בי\"ה, והעולם הזה נברא בוא\"ו ה\"א, נמצא שם שלו יהוה שלם בשני עולמות. ולפיכך אנו אומ' בשבת, שהיא מעין שני עולמים אלו, ישמחו השמים, מעין העולם הבא, שהוא עולם הנשמות הנבראות...",
+      "display_ref_he": "ברכות נ״ז ע״ב",
+      "sefaria_ref": "Berakhot 57b:10",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_57b.10",
+      "canonical_excerpt_he": "שְׁלֹשָׁה נִכְנָסִין לַגּוּף, וְאֵין הַגּוּף נֶהֱנֶה מֵהֶן: גּוּדְגְּדָנִיּוֹת, וְכַפְנִיּוֹת, וּפַגֵּי תְמָרָה. שְׁלֹשָׁה אֵין נִכְנָסִין לַגּוּף, וְהַגּוּף נֶהֱנֶה מֵהֶן, אֵלּוּ הֵן: רְחִיצָה, וְסִיכָה, וְתַשְׁמִישׁ. שְׁלֹשָׁה מֵעֵין הָעוֹלָם הַבָּא, אֵלּוּ הֵן: שַׁבָּת, שֶׁמֶשׁ, וְתַשְׁמִישׁ.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "פרפרזה וסיכום מהזיכרון של לשון המקור על שבת מעין עולם הבא"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5673-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6496,
+          "composite_score": 0.6287,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4643,
-            "relevance": 0.8114,
-            "topic_alignment": 0.3562,
+            "lexical_fidelity": 0.3714,
+            "relevance": 0.735,
+            "topic_alignment": 0.3481,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Menorat_HaMaor,_ii;_On_Prayer,_Shabbat_Prayers_5",
+      "source_license_url": "https://www.sefaria.org/Berakhot_57b.10",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Menorat_HaMaor,_ii;_On_Prayer,_Shabbat_Prayers_5",
+      "source_version_url": "https://www.sefaria.org/Berakhot_57b.10",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          262,
-          279
-        ],
-        [
-          362,
-          376
+          229,
+          251
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [

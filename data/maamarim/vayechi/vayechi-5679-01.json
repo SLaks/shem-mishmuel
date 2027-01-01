@@ -2266,7 +2266,7 @@
           "dimensions": {
             "lexical_fidelity": 0.9874,
             "relevance": 0.9611,
-            "topic_alignment": 0.894,
+            "topic_alignment": 0.8941,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2651,12 +2651,12 @@
         "audit_id": "aud-cit-vayechi-5679-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.603,
+          "composite_score": 0.6029,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.2986,
+            "relevance": 0.2985,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4742,13 +4742,13 @@
         "char_end": 77,
         "exact_text": "חידוש בכל יום תמיד מעשה בראשית"
       },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "עקידת יצחק י״ג:א׳:ו׳",
-      "sefaria_ref": "Akeidat Yitzchak 13:1:6",
-      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
-      "canonical_excerpt_he": "...להחשיך ולהאפיל עצתי זאת אשר יעצתי אני להאריך לרשעים ושלא לשנות בכל יום תמיד מעשה בראשית על כל דבר פשע אשר יפשעו בי כי האומר כן באמת לא בדעת ידבר ולכן אזר נא כגבר חכם בעוז הויכוח אשאלך והודיעני ערך מלאכת העולם אשר דברת עליה ועומק המחשבה והחכמה הנפלאה אשר בהמצאתה. כי אינך מקפיד על קיומו יותר מביטולו בכל עת שיעלה על לבך אמור נא איפה היית ביסדי ארץ כי באמת אז היית רחוק מהמציאות יותר מכל שאר הנמצאים למה שאתה היותר מאוחר אל הטבע. ולזה א\"א לך להשיב אם לא בשתדע בינה ותשכיל דבר מתוך דבר....",
+      "display_ref_he": "בראשית רבה כ״ב:ד׳",
+      "sefaria_ref": "Bereishit Rabbah 22:4",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
+      "canonical_excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ אָמַר בְּנִיסָן נִבְרָא הָעוֹלָם. מַאן דְּאָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם עָשָׂה הֶבֶל קַיָּם מִן הַחַג וְעַד הַחֲנֻכָּה. מַאן דְּאָמַר בְּנִיסָן נִבְרָא הָעוֹלָם עָשָׂה הֶבֶל קַיָּים מִן הַפֶּסַח וְעַד הָעֲצֶרֶת. בֵּין לְדִבְרֵי אֵלּוּ בֵּין לְדִבְרֵי אֵלּוּ הַכֹּל מוֹדִים שֶׁלֹא עָשָׂה הֶבֶל בָּעוֹלָם יוֹתֵר מֵחֲמִשִּׁים יוֹם.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -4756,42 +4756,47 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-vayechi-5679-01-27",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8755,
-          "weakest_dimension": "relevance",
-          "triage_tier": "high",
+          "composite_score": 0.4721,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
-            "relevance": 0.8076,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.2762,
+            "relevance": 0.1748,
+            "topic_alignment": 0.165,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
+      "source_license_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
-      "quote_spans": [
-        [
-          66,
-          90
-        ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-43ab7fd1",
-      "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו"
+      "source_version_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-9cd905f1",
+      "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Akeidat Yitzchak 13:1:6",
+          "display_he": "עקידת יצחק י״ג:א׳:ו׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s14-01",

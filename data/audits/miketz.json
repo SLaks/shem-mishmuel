@@ -3945,7 +3945,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:16",
-        "candidate_sefaria_ref": "Sefer HaIkkarim, Maamar 4:6:4",
+        "candidate_sefaria_ref": "Deuteronomy 15:18",
         "input_payload_sha256": "abb93b3c05d661180fb07cb953b4c04fc131a153a9150d882ecae1a534d5340d"
       },
       "deterministic_checks": {
@@ -5879,7 +5879,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 1:7:1",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 13:1:6",
+        "candidate_sefaria_ref": "Bereishit Rabbah 22:4",
         "input_payload_sha256": "d8eecd76e2b09e25693705c05f7c5bfeba2ed3b1b5711f025f9d330e4f24c5be"
       },
       "deterministic_checks": {
@@ -6825,7 +6825,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:9-16:7",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 55:1:15",
+        "candidate_sefaria_ref": "Eichah Rabbah 2:13",
         "input_payload_sha256": "5c8c8e85bb34c139cc8e7d56ef5ccc4bb82d5b630037de02c9e0a8c1e88f2efb"
       },
       "deterministic_checks": {
@@ -7265,7 +7265,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:13-15:2",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
         "input_payload_sha256": "ffb9df9bf03b19c2163ce89891cd03246595261cb91f6c84d61e13d480a2276b"
       },
       "deterministic_checks": {
@@ -7705,7 +7705,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:12-14:2",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 13:1:6",
+        "candidate_sefaria_ref": "Bereshit Rabbah 85:1-2",
         "input_payload_sha256": "efdf46717108480536a306379b6087a3be458a8617fda6e1bd7ca6cda51ef90d"
       },
       "deterministic_checks": {
@@ -8673,7 +8673,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:1-19:8",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
+        "candidate_sefaria_ref": "Shabbat 21b:10-11",
         "input_payload_sha256": "134be500c06f100ee83a403b093ba776814673927eaf3f12b59b89a6bfe5154b"
       },
       "deterministic_checks": {
@@ -9663,7 +9663,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:9",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
         "input_payload_sha256": "18ab9f3f7ae9e5573c51dd08f3a0fc6ae602ef7736323b4582c3cb23b656450a"
       },
       "deterministic_checks": {
@@ -11202,7 +11202,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:10-11:1",
-        "candidate_sefaria_ref": "Bereshit Rabbah 2:4",
+        "candidate_sefaria_ref": "Vayikra Rabbah 13:5",
         "input_payload_sha256": "c2dd5f18e7e5fd1dfb4a04f7473d01bec53b1c6df02e8610915f7afd0e5136e1"
       },
       "deterministic_checks": {
@@ -11583,7 +11583,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:1-7:6",
-        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael",
+        "candidate_sefaria_ref": "Sifra, Baraita DeRabbi Yishmael 1:8",
         "input_payload_sha256": "13c2e128af4689e919b89d4f883c34d246fbde3f0c37f0cda983bbb66c210bc5"
       },
       "deterministic_checks": {
@@ -14835,7 +14835,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:23-25:1",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a",
         "input_payload_sha256": "c9f7e9280641c4284b1bc21f170736351742c4be845d1b1cb567a6050a9c482d"
       },
       "deterministic_checks": {
@@ -15710,28 +15710,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-miketz-5681-01-18",
-      "connection_class": "citation",
-      "target_object_id": "cit-miketz-5681-01-18",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:1-12:6",
-        "candidate_sefaria_ref": "External:מדרש חז\"ל",
-        "input_payload_sha256": "1f1cf9f3ea96a72bfecae5973e036937036365c1fc0e16d0a99a07ea8920f58e"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
-      },
-      "verdict": "marked_unconfirmed"
-    },
-    {
       "audit_id": "aud-cit-miketz-5681-01-22",
       "connection_class": "citation",
       "target_object_id": "cit-miketz-5681-01-22",
@@ -16256,7 +16234,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 1:6",
-        "candidate_sefaria_ref": "Sforno on Genesis 37:25:1",
+        "candidate_sefaria_ref": "Bereshit Rabbah 93:2",
         "input_payload_sha256": "f887ae480a545452a7674de463c9d4ce7c8e8bbd764636fea453a73c76a2aa25"
       },
       "deterministic_checks": {
@@ -22452,40 +22430,6 @@
         "verifier_model_tier": "deterministic_curated_witness",
         "independent_source_claim_he": "פתיחת הקושיות בעונש השנתיים ומעבר להלכת מזוזה ונר חנוכה",
         "independent_target_claim_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-miketz-5674-01-s10-besht-ur-source-karvah",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-miketz-5674-01-s10-besht-ur-source-karvah",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:10",
-        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-        "input_payload_sha256": "2669a5e19ac43913cf8358002a7f51886d08fc98dc40f93de9d483bdcb44f4b8"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "התגלמות שתי הבחינות ביוסף בעמידה בניסיון ובמילת מצרים",
-        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
         "scores": {
           "shared_anchor": 2.0,
           "conceptual_depth": 4.0,

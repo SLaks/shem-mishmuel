@@ -782,13 +782,13 @@
         "audit_id": "aud-cit-shemos-5680-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.95,
+          "composite_score": 0.9501,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9322,
+            "topic_alignment": 0.9323,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -983,13 +983,13 @@
         "char_end": 163,
         "exact_text": "שאדם מצטער שכינה מה אומרת קלני מראשי"
       },
-      "category": "mishnah_tosefta",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "משנה סנהדרין ו׳:ה׳",
-      "sefaria_ref": "Mishnah Sanhedrin 6:5",
-      "sefaria_url": "https://www.sefaria.org/Mishnah_Sanhedrin_6.5",
-      "canonical_excerpt_he": "אָמַר רַבִּי מֵאִיר, בְּשָׁעָה שֶׁאָדָם מִצְטַעֵר, שְׁכִינָה מַה הַלָּשׁוֹן אוֹמֶרֶת כִּבְיָכוֹל, קַלַּנִי מֵרֹאשִׁי, קַלַּנִי מִזְּרוֹעִי. אִם כֵּן הַמָּקוֹם מִצְטַעֵר עַל דָּמָם שֶׁל רְשָׁעִים שֶׁנִּשְׁפַּךְ, קַל וָחֹמֶר עַל דָּמָם שֶׁל צַדִּיקִים. וְלֹא זוֹ בִלְבַד, אֶלָּא כָּל הַמֵּלִין אֶת מֵתוֹ, עוֹבֵר בְּלֹא תַעֲשֶׂה. הֱלִינוֹ לִכְבוֹדוֹ לְהָבִיא לוֹ אָרוֹן וְתַכְרִיכִים, אֵינוֹ עוֹבֵר עָלָיו. וְלֹא הָיוּ קוֹבְרִין אוֹתוֹ בְּקִבְרוֹת אֲבוֹתָיו, אֶלָּא שְׁתֵּי בָתֵּי קְבָרוֹת הָיוּ מְתֻקָּנִין לְבֵית דִּין, אַחַת לַנֶּהֱרָגִין וְלַנֶּחֱנָקִין...",
+      "display_ref_he": "סנהדרין מ״ו ע״א",
+      "sefaria_ref": "Sanhedrin 46a:15",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_46a.15",
+      "canonical_excerpt_he": "אָמַר רַבִּי מֵאִיר: בְּשָׁעָה שֶׁאָדָם מִצְטַעֵר, שְׁכִינָה מָה לָשׁוֹן אוֹמֶרֶת? ״קַלַּנִי מֵרֹאשִׁי, קַלַּנִי מִזְּרוֹעִי״. אִם כֵּן הַמָּקוֹם מִצְטַעֵר עַל דָּמָן שֶׁל רְשָׁעִים שֶׁנִּשְׁפָּךְ, קַל וְחוֹמֶר עַל דָּמָן שֶׁל צַדִּיקִים.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1003,11 +1003,11 @@
         "audit_id": "aud-cit-shemos-5680-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.919,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9329,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.86,
+            "lexical_fidelity": 0.93,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1021,15 +1021,15 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishnah_Sanhedrin_6.5",
+      "source_license_url": "https://www.sefaria.org/Sanhedrin_46a.15",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishnah_Sanhedrin_6.5",
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_46a.15",
       "ellipsis_tail_he": "קַלַּנִי מִזְּרוֹעִי״. אִם כֵּן הַמָּקוֹם מִצְטַעֵר עַל דָּמָן שֶׁל רְשָׁעִים שֶׁנִּשְׁפָּךְ, קַל וְחוֹמֶר עַל",
       "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
-          "sefaria_ref": "Sanhedrin 46a:15",
-          "display_he": "סנהדרין מ״ו ע״א",
+          "sefaria_ref": "Mishnah Sanhedrin 6:5",
+          "display_he": "משנה סנהדרין ו׳:ה׳",
           "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
           "source_text_available": true
         }
@@ -1037,9 +1037,11 @@
       "quote_spans": [
         [
           31,
-          116
+          102
         ]
-      ]
+      ],
+      "angle_id": "ang-1a9ebc57",
+      "angle_label_he": "שתיקת המקטרגים מכוח צער השכינה לעומת הקטרוג על הים"
     },
     {
       "citation_id": "cit-shemos-5680-01-07",
@@ -1523,7 +1525,9 @@
           "excerpt_he": "...והנה בתפלה על דרך זה נסתם פי המקטריגים, כי אפילו שזה האיש אינו ראוי במעשיו לקבל שפע רחמנות אבל בודאי הקב\"ה ראוי להשפיע למען יתרומם כבודו ולמען תענוגו",
           "note_he": "המגיד מקאזניץ, המובא במישרין במאמר, מבאר שכשמתפללים למען כבוד ה׳ ותענוגו בהשפעה נסתם פי המקטרגים גם אם אין האיש ראוי מצד מעשיו."
         }
-      ]
+      ],
+      "sugya_dossier_id": "dos-f6d8be5063",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ואתחנן תרע\"ו אות ג׳"
     }
   ],
   "self_refs": [

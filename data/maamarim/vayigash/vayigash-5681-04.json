@@ -202,7 +202,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 284,
+            "raw_pos": 292,
             "replace_len": 0,
             "text": "”"
           },
@@ -553,9 +553,6 @@
             "avodah": 0.1623
           },
           "resolves_step_id": "p1-m1",
-          "linked_parallel_ids": [
-            "par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim"
-          ],
           "linked_citation_ids": [
             "cit-vayigash-5681-04-03",
             "cit-cue-vayigash-5681-04-s05-561"
@@ -863,12 +860,12 @@
         "audit_id": "aud-cit-mem-vayigash-5681-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8912,
+          "composite_score": 0.8914,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9166,
-            "relevance": 0.8215,
+            "relevance": 0.8218,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -994,17 +991,17 @@
       "citation_id": "cit-vayigash-5681-04-06",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 284,
+        "char_start": 292,
         "char_end": 326,
-        "exact_text": "לפרש הא דויוסף ישית ידו על עיניך שהוא יהי'"
+        "exact_text": "דויוסף ישית ידו על עיניך שהוא יהי'"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "אברבנאל על התורה, בראשית מ״ה:כ״ה:א׳",
-      "sefaria_ref": "Abarbanel on Torah, Genesis 45:25:1",
-      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis_45.25.1",
-      "canonical_excerpt_he": "...ולא אמר אנכי אורידך מצרימה כמ\"ש ואנכי אעלך גם עלה לפי שהירידה היא מיעקב שבחר בה לא מהאל ית' אבל אמר שירד שם עמו כי תרד ותשפל השגחתו בהיותו במצרים וכאלו אמר אנכי שאמרתי לאביך אל תרד מצרים אנכי ארד עמך שמה. וכנגד היראה הג' מענין קבורתו אמר ואנכי אעלך גם עלה שיעלה אותו משם להיותו נקבר במקום אבותיו המקודשים. וכנגד היראה הד' מחיי יוסף אמר ויוסף ישית ידו על עיניך כלומר הוא יסתום עיניך בשעת המיתה בהפך מה שאמרת כי ארד אל בני אבל שאולה כי לא יהיה כן. ואפשר לפרש ויוסף ישית ידו על עיניך שהוא יכלכלהו ולא יצטרך לזולתו ויהיה זה מלשון כסות עינים וזהו פירוש הפסוקים...",
+      "display_ref_he": "בראשית מ״ו:ד׳",
+      "sefaria_ref": "Genesis 46:4",
+      "sefaria_url": "https://www.sefaria.org/Genesis_46.4",
+      "canonical_excerpt_he": "אָנֹכִ֗י אֵרֵ֤ד עִמְּךָ֙ מִצְרַ֔יְמָה וְאָנֹכִ֖י אַֽעַלְךָ֣ גַם־עָלֹ֑ה וְיוֹסֵ֕ף יָשִׁ֥ית יָד֖וֹ עַל־עֵינֶֽיךָ׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1019,13 +1016,13 @@
         "audit_id": "aud-cit-vayigash-5681-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8356,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6254,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7321,
-            "relevance": 0.8048,
-            "topic_alignment": 0.811,
+            "lexical_fidelity": 0.465,
+            "relevance": 0.6209,
+            "topic_alignment": 0.3486,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1033,20 +1030,28 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis_45.25.1",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis_45.25.1",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.4",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Abarbanel on Torah, Genesis 45:25:1",
+          "display_he": "אברבנאל על התורה, בראשית מ״ה:כ״ה:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          455,
-          488
+          71,
+          110
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s03-02",
@@ -1225,7 +1230,7 @@
           285
         ]
       ],
-      "angle_id": "ang-4f42fcf7",
+      "angle_id": "ang-0b2a569d",
       "angle_label_he": "כוחו של יוסף להתגבר על הטבע מתוך זכות האבות",
       "expounding_sources": [
         {
@@ -1582,50 +1587,6 @@
         "p1-m1"
       ],
       "sugya_dossier_id": "dos-dffff93a33"
-    },
-    {
-      "parallel_id": "par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
-      "tier": "iyun",
-      "seg_index": 5,
-      "dibur_hamatchil_he": "ובזה יש לפרש הכתוב אמותה",
-      "target_work": {
-        "sefer_he": "מאור ושמש",
-        "author_he": "רבי קלונימוס קלמן אפשטיין מקראקא",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "galicia_hungary"
-      },
-      "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
-      "sefaria_ref": "Maor VaShemesh, Beshalach 3",
-      "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
-      "target_excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "yesod_lineage",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "המאור ושמש פורש את היסוד הקבלי של עיגולים ויושר כביאור למאמר חז״ל 'לעשות מחול לצדיקים': בעולם הזה שולטת הדרגתיות של יושר (משפיע ומקבל), ואילו לעתיד מתגלה אור העיגול שבו כל נקודה קרובה למרכז האלוקי בשווה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
-      },
-      "guiding_question_he": "כיצד מבאר המאור ושמש את ההבדל בין הנהגת היושר בעולם הזה להנהגת העיגול במחול לצדיקים?",
-      "one_line_note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
-      "blueprint_step_ids": [
-        "p5-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach"
     }
   ],
   "theme_memberships": [],

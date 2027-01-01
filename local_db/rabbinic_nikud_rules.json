@@ -6094,6 +6094,252 @@
           "וצר"
         ]
       }
+    },
+    {
+      "rule_id": "colloc_chayot_beasts_fauna",
+      "stem": "חיות",
+      "target_pointed": "חַיּוֹת",
+      "allowed_prefixes": [
+        "",
+        "ה",
+        "ו",
+        "וה",
+        "ב",
+        "כ",
+        "ל"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 6,
+        "match_proclitics": true,
+        "stems": [
+          "זאב",
+          "טלה",
+          "אריה",
+          "נמר",
+          "דוב",
+          "מתרפאין",
+          "לטבעם",
+          "טרף"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_sechalim_nivdalim",
+      "stem": "שכלים",
+      "target_pointed": "שְׂכָלִים",
+      "allowed_prefixes": [
+        "",
+        "ה",
+        "ו",
+        "ב",
+        "כ",
+        "ל",
+        "מ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "נבדלים",
+        "הנבדלים",
+        "עליונים"
+      ]
+    },
+    {
+      "rule_id": "colloc_chaggai_hanavi",
+      "stem": "חגי",
+      "target_pointed": "חַגַּי",
+      "allowed_prefixes": [
+        "",
+        "ל",
+        "ב",
+        "ו",
+        "ד",
+        "מ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הנביא"
+      ]
+    },
+    {
+      "rule_id": "colloc_parshat_vaera",
+      "stem": "וארא",
+      "target_pointed": "וָאֵרָא",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "פ'",
+        "פ׳",
+        "פרשת",
+        "בפרשת"
+      ]
+    },
+    {
+      "rule_id": "colloc_yeadar_niphal",
+      "stem": "יעדר",
+      "target_pointed": "יֵעָדֵר",
+      "allowed_prefixes": [
+        "",
+        "ש",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 4,
+        "match_proclitics": true,
+        "stems": [
+          "לבל",
+          "שח\"ו",
+          "ח\"ו",
+          "אחד",
+          "מהם",
+          "מהשבטים"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_einenu_avel",
+      "stem": "אבל",
+      "target_pointed": "אָבֵל",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "איננו",
+        "אינו"
+      ]
+    },
+    {
+      "rule_id": "colloc_uvdai_certainly",
+      "stem": "ובדאי",
+      "target_pointed": "וּבְדַאי",
+      "allow_proclitics": false,
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_hasheir_bashir",
+      "stem": "השיר",
+      "target_pointed": "הַשִּׁיר",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "בעלי",
+        "כלי",
+        "שיר"
+      ]
+    },
+    {
+      "rule_id": "colloc_letibam_teva",
+      "stem": "לטבעם",
+      "target_pointed": "לְטִבְעָם",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_hadvarim_mipiv",
+      "stem": "הדברים",
+      "target_pointed": "הַדְּבָרִים",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "מפיו",
+        "מפי",
+        "האלה",
+        "האלו"
+      ]
+    },
+    {
+      "rule_id": "colloc_hashkafateinu_hadalah",
+      "stem": "הדלה",
+      "target_pointed": "הַדַּלָּה",
+      "allow_proclitics": false,
+      "skip_if_sefaria_overlay": true,
+      "require_prev_stems_proclitic": [
+        "השקפתינו",
+        "השקפתנו",
+        "דעתינו",
+        "דעתנו",
+        "השגתנו",
+        "השגתינו"
+      ]
+    },
+    {
+      "rule_id": "colloc_galuteinu_hamar",
+      "stem": "המר",
+      "target_pointed": "הַמַּר",
+      "allow_proclitics": false,
+      "skip_if_sefaria_overlay": true,
+      "require_prev_stems_proclitic": [
+        "גלותינו",
+        "גלותנו",
+        "בגלותינו",
+        "בגלותנו",
+        "לגלותינו",
+        "לגלותנו"
+      ]
+    },
+    {
+      "rule_id": "colloc_acharei_shelo",
+      "stem": "אחרי",
+      "target_pointed": "אַחֲרֵי",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next_prefixes": [
+        "שלא",
+        "שכבר",
+        "שנת",
+        "אשר",
+        "כן"
+      ]
+    },
+    {
+      "rule_id": "colloc_ve_shem_yaakov_hamoreh",
+      "stem": "המורה",
+      "target_pointed": "הַמּוֹרֶה",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "על"
+      ]
+    },
+    {
+      "rule_id": "colloc_bnei_olam_heichali",
+      "stem": "בני",
+      "target_pointed": "בְּנֵי",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ה",
+        "כ",
+        "ל",
+        "מ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "עולם",
+        "היכלי",
+        "היכלא",
+        "עליה",
+        "מעלה"
+      ]
     }
   ],
   "homograph_traps": [

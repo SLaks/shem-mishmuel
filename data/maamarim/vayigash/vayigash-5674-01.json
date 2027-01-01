@@ -453,8 +453,7 @@
             "par-vayigash-5674-01-04",
             "par-vayigash-5674-01-05",
             "par-vayigash-5674-01-08",
-            "par-pp-vayigash-5674-01-s02-mei-hashiloach-vayigas",
-            "par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim"
+            "par-pp-vayigash-5674-01-s02-mei-hashiloach-vayigas"
           ],
           "linked_citation_ids": [
             "cit-vayigash-5674-01-01",
@@ -2436,7 +2435,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4908,
-            "relevance": 0.8511,
+            "relevance": 0.8512,
             "topic_alignment": 0.6228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2488,7 +2487,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.251,
-            "relevance": 0.4389,
+            "relevance": 0.439,
             "topic_alignment": 0.1503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2541,7 +2540,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4286,
-            "relevance": 0.7978,
+            "relevance": 0.798,
             "topic_alignment": 0.2191,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3064,7 +3063,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8536,
+            "relevance": 0.8534,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3184,7 +3183,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8058,
+            "relevance": 0.8055,
             "topic_alignment": 0.187,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3903,13 +3902,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-01-s06-417",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5698,
+          "composite_score": 0.5699,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4783,
-            "relevance": 0.7465,
-            "topic_alignment": 0.1773,
+            "relevance": 0.7467,
+            "topic_alignment": 0.1774,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4158,7 +4157,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-2650ece2",
+      "angle_id": "ang-e55104e9",
       "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס יהודה"
     },
     {
@@ -4828,51 +4827,6 @@
       "sugya_dossier_id": "dos-6fd0bcb283",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1"
-    },
-    {
-      "parallel_id": "par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "אנחנו גם אשר נמצא הגביע בידו, וכאשר",
-      "target_work": {
-        "sefer_he": "מאור ושמש",
-        "author_he": "רבי קלונימוס קלמן אפשטיין מקראקא",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "galicia_hungary"
-      },
-      "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
-      "sefaria_ref": "Maor VaShemesh, Beshalach 3",
-      "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
-      "target_excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "yesod_lineage",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "המאור ושמש פורש את היסוד הקבלי של עיגולים ויושר כביאור למאמר חז״ל 'לעשות מחול לצדיקים': בעולם הזה שולטת הדרגתיות של יושר (משפיע ומקבל), ואילו לעתיד מתגלה אור העיגול שבו כל נקודה קרובה למרכז האלוקי בשווה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
-      },
-      "guiding_question_he": "כיצד מבאר המאור ושמש את ההבדל בין הנהגת היושר בעולם הזה להנהגת העיגול במחול לצדיקים?",
-      "one_line_note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "sugya_dossier_id": "dos-6fd0bcb283",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach"
     }
   ],
   "theme_memberships": [],

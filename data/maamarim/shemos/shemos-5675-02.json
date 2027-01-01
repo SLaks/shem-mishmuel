@@ -968,13 +968,13 @@
         "char_end": 381,
         "exact_text": "רחוקין ממנו כי הוא הנותן לנו כח לעשות חיל"
       },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "עקידת יצחק ח׳",
-      "sefaria_ref": "Akeidat Yitzchak, Mavo Shearim 8",
-      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak,_Mavo_Shearim_8",
-      "canonical_excerpt_he": "...בכל מעשינו. גם נזכירנו תמיד על דלת שפתינו ובפתח דברינו. כי הוא הנותן לנו כח לעשות חיל כנגד המונעים האלו אשר זכרנום כמו שביררנו ממה שהקדמנוהו. נמשך בזה גם כן למה שיסבול אמרו אדון הנביאים ע\"ה (דברים ל׳:י״א) כי המצוה הזאת אשר אנכי מצוך היום לא נפלאת היא ממך ולא רחוקה היא וכו' לא בשמים היא וכו' עד כי קרוב אליך הדבר מאד וכו' ירצה אל יעצרך מדרגת הפעולות היותר מופלאות ממך. כי לא נפלאת היא ממך ולא היגיע' מהגיע אל התכלית אשר יראה רחוק אליך לפי רוב המעשה כי לא רחוקה היא. ועל רום המעל' אמר לא בשמים וכו'. ועל רוחק השגתה אמר ולא מעבר לים היא....",
+      "display_ref_he": "פסיקתא רבתי ב׳:א׳",
+      "sefaria_ref": "Pesikta Rabbati 2:1",
+      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
+      "canonical_excerpt_he": "...חלון נוטה לרשות הרבים מדליק ובשעת הסכנה מדליק בתוך ביתו [ואסור לעשות לאורו מלאכה ר' אסי אמר] אסור לראות לאורו ולמה מדליק נרות בחנוכה אלא בשעה שנצחו בניו של חשמונאי הכהן הגדול למלכות יון שנאמר ועוררת בניך ציון על בניך יון (זכריה ט' י\"ג) נכנסו לבית המקדש מצאו שם שמונה שפודין של ברזל וקבעו אותם והדליקו בתוכם נרות ולמה קורין את ההלל מפני שכתב אל ה' ויאר לנו (תהלים קי\"ח כ\"ז) ולמה אין קורין בפורים כתב להשמיד להרוג ולאבד [את כל חיל עם ומדינה הצרים אותם וגו'] (אסתר ח' י\"א) ואין... ... ...ליון ועכשיו עבדיו של הקב\"ה אנו הללו עבדי ה' (תהלים קי\"ג א'):...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -982,40 +982,44 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-shemos-5675-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8337,
+          "composite_score": 0.5186,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7069,
-            "relevance": 0.9,
-            "topic_alignment": 0.7914,
+            "lexical_fidelity": 0.2368,
+            "relevance": 0.3553,
+            "topic_alignment": 0.2473,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "quote_spans": [
-        [
-          62,
-          88
-        ]
-      ],
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak,_Mavo_Shearim_8",
+      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak,_Mavo_Shearim_8"
+      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Akeidat Yitzchak, Mavo Shearim 8",
+          "display_he": "עקידת יצחק ח׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ]
     }
   ],
   "parallels": [

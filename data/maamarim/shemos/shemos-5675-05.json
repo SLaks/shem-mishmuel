@@ -915,7 +915,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4221,
-            "relevance": 0.6753,
+            "relevance": 0.6754,
             "topic_alignment": 0.3774,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1236,13 +1236,13 @@
         "char_end": 124,
         "exact_text": "שעשה עצמו כאלו לא ידע את יוסף"
       },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "ברטנורא על התורה, שמות א׳:ח׳:א׳",
-      "sefaria_ref": "Bartenura on Torah, Exodus 1:8:1",
-      "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah,_Exodus_1.8.1",
-      "canonical_excerpt_he": "חדש רב ושמואל חד אמ' חדש ממש וחד אמר שנתחדשו גזרותיו פי' מאן דאמר חדש מדכתי' ויקם ומאן דאמ' שנתחדשו גזרותיו מדלא כתי' וימת וימלוך ומה שאמ' אשר לא ידע את יוסף עשה עצמו כאלו לא ידעו אתיא כמאן דאמר נתחדשו גזרותיו:",
+      "display_ref_he": "בראשית רבה פ״ז:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 87:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_87.6",
+      "canonical_excerpt_he": "...מַטְרוֹנָה שָׁאֲלָה אֶת רַבִּי יוֹסֵי, אָמְרָה לוֹ, אֶפְשָׁר יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה הָיָה עוֹמֵד בְּכָל חֻמְאוֹ וְהָיָה עוֹשֶׂה הַדָּבָר הַזֶּה, הוֹצִיא לְפָנֶיהָ סֵפֶר בְּרֵאשִׁית וְהִתְחִיל קוֹרֵא לְפָנֶיהָ מַעֲשֵׂה רְאוּבֵן וּבִלְהָה, מַעֲשֵׂה יְהוּדָה וְתָמָר, אָמַר לָהּ מָה אִם אֵלּוּ שֶׁהֵם גְּדוֹלִים וּבִרְשׁוּת אֲבִיהֶן לֹא כִּסָּה עֲלֵיהֶם הַכָּתוּב, זֶה שֶׁהוּא קָטָן וּבִרְשׁוּת עַצְמוֹ עַל אַחַת כַּמָּה וְכַמָּה. ... ...שֶׁיִהְיֶה עִמָּהּ בַּגֵּיהִנֹּם לֶעָתִיד לָבוֹא....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1250,41 +1250,44 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-shemos-5675-05-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7321,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.5939,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7667,
-            "relevance": 1.0,
-            "topic_alignment": 0.838,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.4152,
+            "topic_alignment": 0.3623,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bartenura_on_Torah,_Exodus_1.8.1",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_87.6",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bartenura_on_Torah,_Exodus_1.8.1",
-      "quote_spans": [
-        [
-          143,
-          157
-        ]
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.6",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Bartenura on Torah, Exodus 1:8:1",
+          "display_he": "ברטנורא על התורה, שמות א׳:ח׳:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
       ]
     }
   ],
