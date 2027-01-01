@@ -130,9 +130,17 @@ def count_predicative_quote_memory_stems(
         if preloaded_non_cit_stems is None
         else preloaded_non_cit_stems
     )
+    if __package__ in (None, ""):
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
+    raw_non_cit = _lep_cqm("quote_memory_non_citational_stems_he", learning_path=learning_path)
     pred_stems: set[str] = set()
     for _cs, _ce, raw_w, st in _tokenize_with_spans(text, honorific_set=hon):
         if not st or st in non_cit:
+            continue
+        w_norm_cqm = norm_search_text(raw_w)
+        if w_norm_cqm and (w_norm_cqm in raw_non_cit or matches_with_proclitics(w_norm_cqm, raw_non_cit)):
             continue
         core_s = _core_stem_for_tok(raw_w, hon)
         if core_s and core_s in non_cit:

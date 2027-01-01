@@ -5200,6 +5200,89 @@ def enforce_primary_source_honesty(
             if isinstance(cit.get("verification"), dict):
                 cit["verification"]["status"] = "unconfirmed_marked_circle"
             changed = True
+        # Promote same-work digitized Sefaria witness from `quoted_in_witnesses` when primary is an `avail=False` `External:` stub for that exact work
+        sref_qiw_chk = str(cit.get("sefaria_ref") or "").strip()
+        if (
+            sref_qiw_chk.startswith("External:")
+            and cit.get("source_text_available") is False
+            and isinstance(cit.get("quoted_in_witnesses"), list)
+        ):
+            _ext_ent = reg.lookup_external("external", ref_key=sref_qiw_chk)
+            _ext_wid = _ext_ent.work_id if _ext_ent is not None else ""
+            if _ext_wid and _ext_wid not in ("arizal_writings", "midrash_chazal_generic"):
+                for _qw_cand in list(cit.get("quoted_in_witnesses") or ()):
+                    if not isinstance(_qw_cand, Mapping):
+                        continue
+                    _qw_sref = str(_qw_cand.get("sefaria_ref") or "").strip()
+                    if not _qw_sref or reg.is_external_ref(_qw_sref) or reg.is_secondary_anthology_ref(_qw_sref):
+                        continue
+                    _qw_ent = reg.lookup_sefaria(_qw_sref)
+                    if _qw_ent is None or _qw_ent.work_id != _ext_wid:
+                        continue
+                    _qw_row = sqlite_cur.execute(
+                        "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                        "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                        "FROM segments s WHERE s.sefaria_ref=?",
+                        (_qw_sref,),
+                    ).fetchone()
+                    if _qw_row and _qw_row[3]:
+                        from smlib.year_refs import has_hebrew_year as _has_hy, is_year_indexed_ref as _is_yr
+
+                        _keep_disp = str(cit.get("display_ref_he") or "").strip()
+                        _new_disp = (
+                            _keep_disp
+                            if (_is_yr(_qw_sref) and _has_hy(_keep_disp))
+                            else str(_qw_row[4] or _keep_disp or _qw_sref)
+                        )
+                        _apply_sefaria_witness_update(
+                            cit,
+                            new_ref=str(_qw_row[0]),
+                            new_url=str(_qw_row[1] or ""),
+                            new_cat=str(_qw_row[2] or cit.get("category") or ""),
+                            new_text=str(_qw_row[3]),
+                            new_href=_new_disp,
+                            exact_text=str((cit.get("source_anchor") or {}).get("exact_text") or ""),
+                            audits_by_id=audits_by_id,
+                            lic_resolver=lic_resolver,
+                        )
+                        cit["display_ref_he"] = _new_disp
+                        cit["source_provider"] = "sefaria"
+                        cit["source_text_available"] = True
+                        cit.pop("source_url", None)
+                        cit.pop("unresolved_source_id", None)
+                        cit["quoted_in_witnesses"] = [
+                            w
+                            for w in (cit.get("quoted_in_witnesses") or ())
+                            if isinstance(w, Mapping) and str(w.get("sefaria_ref") or "").strip() != _qw_sref
+                        ]
+                        if not cit["quoted_in_witnesses"]:
+                            cit.pop("quoted_in_witnesses", None)
+                        changed = True
+                        break
+        # Re-center truncated Sefaria `canonical_excerpt_he` when full SQLite `he_text` holds the matched anchor clause
+        sref_rec_chk = str(cit.get("sefaria_ref") or "").strip()
+        if (
+            sref_rec_chk
+            and not reg.is_external_ref(sref_rec_chk)
+            and cit.get("source_text_available") is True
+            and cit.get("citation_mode") in ("direct_quote", "composite_quote")
+        ):
+            _cur_ex_rc = str(cit.get("canonical_excerpt_he") or "").strip()
+            _sa_tx_rc = str(sa.get("exact_text") or "").strip()
+            if _cur_ex_rc and _sa_tx_rc and czm.asymmetric_word_overlap(_sa_tx_rc, _cur_ex_rc) < 0.18:
+                _full_r_rc = sqlite_cur.execute(
+                    "SELECT he_text FROM segments WHERE sefaria_ref=?",
+                    (sref_rec_chk,),
+                ).fetchone()
+                _full_tx_rc = str(_full_r_rc[0] or "") if _full_r_rc else ""
+                if (
+                    len(_full_tx_rc) > len(_cur_ex_rc) + 60
+                    and czm.asymmetric_word_overlap(_sa_tx_rc, _full_tx_rc) >= 0.35
+                ):
+                    cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(_full_tx_rc, _sa_tx_rc)
+                    cit.pop("quote_spans", None)
+                    changed = True
+
         # Fix Rambam/Ramban homonym collision & resolve unambiguous External: loci present in local SQLite
         sref_ext_chk = str(cit.get("sefaria_ref") or "").strip()
         if sref_ext_chk.startswith("External:") and seg_raw:
@@ -6983,7 +7066,7 @@ def enforce_primary_source_honesty(
                         )
                         is_primary_upgrade_hit = (
                             (is_unattr_late or is_super_shadow or is_lekach_tov or is_sec_anthology_h)
-                            and ct_num < c_tier_h
+                            and (ct_num <= c_tier_h if is_sec_anthology_h else ct_num < c_tier_h)
                             and ov_shared >= 0.75
                             and ov_h >= max(0.18, old_ov_h - 0.03)
                             and (ov_h >= 0.32 or len(dict.fromkeys(shared_q_toks)) >= 3)
@@ -7050,7 +7133,11 @@ def enforce_primary_source_honesty(
                             if _is_liturgy_ref(_bg_ref) and not has_lit_cue:
                                 continue
                             _bg_tier, _ = classify_witness_chronology(_bg_ref, _bg_cat)
-                            if _bg_tier <= 0 or _bg_tier > max_allowed_tier or _bg_tier >= c_tier_h:
+                            if (
+                                _bg_tier <= 0
+                                or _bg_tier > max_allowed_tier
+                                or (_bg_tier > c_tier_h if is_sec_anthology_h else _bg_tier >= c_tier_h)
+                            ):
                                 continue
                             _bg_w_raw = czm.norm_cons(_bg_txt).split()
                             _bg_w_set = set(_bg_w_raw) | {
@@ -8330,6 +8417,41 @@ def sync_shard_citation_invariants(
         ):
             cit["source_url"] = sef_url
             changed = True
+
+        # 2c. Re-center truncated `canonical_excerpt_he` when full SQLite `he_text` holds the matched anchor clause, or downgrade ~0-overlap `direct_quote` items honestly to `paraphrase`
+        _cur_ex_inv = str(cit.get("canonical_excerpt_he") or "").strip()
+        _sa_tx_inv = str((cit.get("source_anchor") or {}).get("exact_text") or "").strip()
+        if (
+            cit.get("source_text_available") is True
+            and _cur_ex_inv
+            and _sa_tx_inv
+            and cit.get("citation_mode") in ("direct_quote", "composite_quote")
+        ):
+            _ov_inv = max(
+                czm.asymmetric_word_overlap(_sa_tx_inv, _cur_ex_inv),
+                *(
+                    [
+                        czm.asymmetric_word_overlap(str(ea.get("exact_text") or ""), _cur_ex_inv)
+                        for ea in (cit.get("extra_anchors") or ())
+                        if isinstance(ea, Mapping)
+                    ]
+                    or [0.0]
+                ),
+            )
+
+            _has_ea_qs = any(
+                bool(ea.get("quote_spans")) for ea in (cit.get("extra_anchors") or ()) if isinstance(ea, Mapping)
+            )
+            if _ov_inv < 0.18 and not cit.get("quote_spans") and not _has_ea_qs:
+                cit["citation_mode"] = "paraphrase"
+                _ver_m = cit.get("verification")
+                if isinstance(_ver_m, dict) and _ver_m.get("status") in ("verified_quote", "verified_girsa_variant"):
+                    _ver_m["status"] = "verified_paraphrase"
+                if isinstance(cit.get("diyuk_check"), dict):
+                    cit["diyuk_check"].pop("girsa_status", None)
+                    cit["diyuk_check"].pop("girsa_variant_kind", None)
+                    cit["diyuk_check"].pop("girsa_variant_note_he", None)
+                changed = True
 
         # 3. Synchronize audit verdict + local-DB flag with citation availability/verification status
         ver = cit.get("verification")

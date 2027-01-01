@@ -431,9 +431,9 @@ def repair_contextual_morph_nikud_token(
                     f"Construct divine title pointed with chirik -ִי instead of tsere -ֵי before {next_cons}: {raw_tok}",
                 )
 
-    # Law N3c: Construct-plural `בְּנֵי אָדָם` / `יְחִידֵי סְגוּלָּה` mispointed with singular chirik `-ִי`
+    # Law N3c: Construct-plural `בְּנֵי אָדָם` / `יְחִידֵי סְגוּלָּה` / `בְּעוֹזְרֵי נַפְשׁוֹ` mispointed with singular chirik `-ִי`
     if not cur_ended_clause and cur_clean_key.endswith(_CHIRIK_YOD_SUFFIX):
-        hit_cpl = strip_proclitic_prefix(cur_cons, ("בני", "יחידי"), allow_leading_he_drop=False)
+        hit_cpl = strip_proclitic_prefix(cur_cons, ("בני", "יחידי", "עוזרי", "שומרי"), allow_leading_he_drop=False)
         tag_n3c = "colloc_construct_plural_tsere_over_chirik"
         if (
             hit_cpl is not None
@@ -445,6 +445,9 @@ def repair_contextual_morph_nikud_token(
                     and next_cons in ("אדם", "ישראל", "יעקב", "מעלה", "עליה", "עלייה", "מלכים", "נביאים", "תורה")
                 )
                 or (hit_cpl[1] == "יחידי" and next_cons in ("סגולה", "סגלה"))
+                or (
+                    hit_cpl[1] in ("עוזרי", "שומרי") and next_cons in ("נפשו", "נפשם", "תורה", "התורה", "מצוה", "המצוה")
+                )
             )
         ):
             if hit_cpl[1] == "בני":
@@ -535,6 +538,56 @@ def repair_contextual_morph_nikud_token(
                 fixed_ked,
                 "colloc_kedushah_noun_after_prep",
                 f"Abstract noun קְדוּשָּׁה mispointed as adjective קְדוֹשָׁה after {prev_cons}: {raw_tok}",
+            )
+
+    # Law N8b: 1cs singular `חֶפְצִי` ("my desire") mispointed as construct plural `חֶפְצֵי` before 3ms singular predicate `אֵינֶנּוּ`/`אֵינוֹ`/`הוּא`
+    if not cur_ended_clause and cur_clean_key.endswith(_TSERE_YOD_SUFFIX) and next_cons in ("איננו", "אינו", "הוא"):
+        hit_chf = strip_proclitic_prefix(cur_cons, ("חפצי", "רצוני"), allow_leading_he_drop=False)
+        tag_n8b = "colloc_1cs_singular_chirik_before_3ms_copula"
+        if hit_chf is not None and is_valid_proclitic_prefix(hit_chf[0]) and f"{tag_n8b}:{cur_cons}" not in suppressed:
+            fixed_chf = f"{lead}{body[:-2]}ִי{trail}"
+            if strip_diacritics(fixed_chf) == raw_cons_full:
+                return (
+                    fixed_chf,
+                    tag_n8b,
+                    f"1cs possessive noun pointed with construct plural -ֵי instead of -ִי before singular {next_cons}: {raw_tok}",
+                )
+
+    # Law N8c: Singular construct `מִצְוַת` mispointed before fem. pl. participle/nisba/demonstrative (`מִצְוַת הַתְּלוּיוֹת -> מִצְוֹת הַתְּלוּיוֹת`),
+    # while preserving singular construct + plural genitive noun (`מִצְוַת הַנֵּרוֹת`).
+    if (
+        not cur_ended_clause
+        and matches_with_proclitics(cur_cons, ("מצות",))
+        and canonicalize_pointed_hebrew_key("מִצְוַת") in cur_clean_key
+        and (
+            next_cons.endswith("יות")
+            or matches_with_proclitics(
+                next_cons,
+                (
+                    "תלויות",
+                    "נוהגות",
+                    "אמורות",
+                    "כתובות",
+                    "מפורשות",
+                    "קלות",
+                    "חמורות",
+                    "גדולות",
+                    "אלו",
+                    "אלה",
+                    "הללו",
+                    "רבות",
+                    "הרבה",
+                ),
+            )
+        )
+        and f"colloc_mitzvot_plural_before_plural_mod:{cur_cons}" not in suppressed
+    ):
+        fixed_mtz = f"{lead}{re.sub(r'מ[֑-ׇ]*צ[֑-ׇ]*ו[֑-ׇ]*ת$', 'מִצְוֹת', body)}{trail}"
+        if strip_diacritics(fixed_mtz) == raw_cons_full and fixed_mtz != pointed_tok:
+            return (
+                fixed_mtz,
+                "colloc_mitzvot_plural_before_plural_mod",
+                f"Plural מִצְוֹת mispointed as singular construct מִצְוַת before plural modifier {next_cons}: {raw_tok}",
             )
 
     # Law N9: Negative jussive particle `(וְ)אַל` mispointed as directional preposition `(וְ)אֶל` before jussive verb

@@ -201,9 +201,12 @@ _PREV_SHABBAT_RE = re.compile(
     r"בפ['׳]\s+הקודמת|שבת\s+שעברה|בש[\"״]ק(?:\s+העבר)?)(?![א-ת\"״'׳])"
 )
 _PRIOR_MAAMAR_RE = re.compile(
-    r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ)?(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|"
+    r"(?<![א-ת])(?:"
+    r"(?:ו|וכ|וש|וד|ומ)?(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|"
     r"בדיבורים?\s+הקודמים?|בדיבור\s+הקודם|בליל\s+ש[\"״]ק|בליל\s+[א-ח]['׳]|"
-    r"ביום\s+הראשון|ביום\s+א['׳]|אתמול|אמש|במאמר\s+הראשון)(?![א-ת\"״'׳])"
+    r"ביום\s+הראשון|ביום\s+א['׳]|במאמר\s+הראשון)"
+    r"|ו?(?:אתמול|אמש)"
+    r")(?![א-ת\"״'׳])"
 )
 _PREV_YEAR_RE = re.compile(
     r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ|מ|כ)?(?:אשתקד|בשנה\s+שעברה|בשנה\s+העברה|לשנה\s+שעברה|בשנים\s+(?:קדומות|הקודמות|קדמוניות|עברו)|בכל\s+שנה)(?![א-ת\"״'׳])"
@@ -2203,6 +2206,22 @@ def sanitize_shard_self_refs(doc: JsonObject) -> bool:
         if ex_now in ("ביום הראשון", "וביום הראשון"):
             pre_ctx = norm_quotes(raw[max(0, int(anc.get("char_start") or 0) - 24) : int(anc.get("char_start") or 0)])
             if not re.search(r"(?:אמרנו|בארנו|ביארנו|דברנו|דיברנו|הגדנו|פרשנו|פירשנו|כתבנו)\s*$", pre_ctx):
+                changed = True
+                continue
+        from smlib.hebrew_norm import strip_proclitic_prefix as _spp_tsr
+
+        _et_hit = _spp_tsr(ex_now, ("אתמול", "אמש"), allow_leading_he_drop=False)
+        if _et_hit is not None:
+            if _et_hit[0] not in ("", "ו"):
+                changed = True
+                continue
+            around_ctx = norm_quotes(
+                raw[max(0, int(anc.get("char_start") or 0) - 28) : min(len(raw), int(anc.get("char_end") or 0) + 28)]
+            )
+            if not re.search(
+                r'(?:אמרנו|בארנו|ביארנו|דברנו|דיברנו|הגדנו|פרשנו|פירשנו|כתבנו|הזכרנו|נתבאר|מבואר|כמ"ש)',
+                around_ctx,
+            ):
                 changed = True
                 continue
         if re.match(r"^ו?כמ\"ש\s+(?!ב?פ\'|ב?פרשת|לעיל|כבר|במק\"א|במקום)(?!ב[א-ת]{3,})[א-ת]+$", ex_now):

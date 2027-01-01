@@ -2723,7 +2723,7 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, JsonObject]]:
 
         dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
         dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
-        ch.annotate_shard_citations(doc)
+        ch.annotate_shard_citations(doc, learning_path=_effective_learning_path(DATA_DIR))
         compiled_by_sec[sec_id][mid] = doc
 
     # Atomic replacement per migrated section (write new shards first, then remove obsolete pre-split shards)

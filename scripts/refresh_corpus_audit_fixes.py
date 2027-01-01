@@ -240,11 +240,6 @@ def refresh_shard_in_place(
         changed = True
         stats["intra_maamar_unresolved_unified_shards"] += 1
 
-    n_short_done = complete_short_canonical_excerpts(doc, sqlite_cur)
-    if n_short_done:
-        changed = True
-        stats["short_canonical_excerpts_completed"] += n_short_done
-
     if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id, lic_resolver):
         pre_dedup_cits = list(doc.get("citations") or [])
         if ccb.deduplicate_same_segment_citations(doc):
@@ -346,6 +341,11 @@ def refresh_shard_in_place(
         stats["expounders_deduped_shards"] += 1
 
     # Fix 6: strict chronological & non-liturgy cited_via links + collective_witnesses chunk scrub
+    n_short_done = complete_short_canonical_excerpts(doc, sqlite_cur)
+    if n_short_done:
+        changed = True
+        stats["short_canonical_excerpts_completed"] += n_short_done
+
     if ccb.link_citation_chains(doc):
         changed = True
         stats["chains_relinked_shards"] += 1

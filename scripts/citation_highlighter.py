@@ -1073,8 +1073,11 @@ def find_quoted_spans(
     used_ex = [False] * len(ex_toks)
     raw_spans: list[dict[str, Any]] = []
     is_direct = citation_mode in ("direct_quote", "composite_quote")
+    left_edge_particles = _resolve_left_edge_particles(learning_path)
+    polarity_retries = 0
 
-    for round_idx in range(config.max_spans):
+    while len(raw_spans) < config.max_spans and polarity_retries <= 2:
+        round_idx = len(raw_spans)
         hit = _align_once(an_toks, ex_toks, used_an, used_ex, sim_matrix, config)
         if hit is None:
             break
@@ -1113,6 +1116,20 @@ def find_quoted_spans(
 
         if not ok:
             break
+        cand_s, cand_e = _extend_span_for_leading_edge_particle(
+            excerpt,
+            ex_toks[hit["ex_first"]].start,
+            ex_toks[hit["ex_last"]].end,
+            anchor_text,
+            seg_raw=seg_raw,
+            anchor_char_start=anchor_start,
+            left_edge_particles=left_edge_particles,
+        )
+        if cand_s < 0 or cand_e <= cand_s:
+            for k in range(hit["ex_first"], hit["ex_last"] + 1):
+                used_ex[k] = True
+            polarity_retries += 1
+            continue
         raw_spans.append(hit)
         for k in range(hit["an_first"], hit["an_last"] + 1):
             used_an[k] = True
@@ -1151,7 +1168,6 @@ def find_quoted_spans(
     if ratio > eff_max_cov or (unhl < config.min_unhighlighted_words and not relaxed_partial):
         return []
 
-    left_edge_particles = _resolve_left_edge_particles(learning_path)
     right_edge_particles = _resolve_right_edge_particles(learning_path)
     out: list[list[int]] = []
     for idx_m, s in enumerate(merged):

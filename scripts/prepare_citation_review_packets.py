@@ -563,7 +563,13 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             qspans = c.get("quote_spans") or []
             dspan = (c.get("diyuk_check") or {}).get("diyuk_span")
             is_remez_tier = str(c.get("apparatus_tier") or "") == "remez"
-            anc_wc = _non_paren_he_word_count(exact)
+            from smlib.hebrew_norm import expand_piotrkow_contractions, expand_search_abbreviations
+
+            exact_expanded_for_wc = expand_search_abbreviations(expand_piotrkow_contractions(exact))
+            anc_wc = max(_non_paren_he_word_count(exact), _non_paren_he_word_count(exact_expanded_for_wc))
+            has_extra_qspans = any(
+                bool(ea.get("quote_spans")) for ea in (c.get("extra_anchors") or ()) if isinstance(ea, Mapping)
+            )
             is_full_verbatim_quote = cmode in ("direct_quote", "composite_quote") and (
                 wc <= 26 or anc_wc >= int(wc * 0.82)
             )
@@ -575,6 +581,7 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             if (
                 wc >= 18
                 and not qspans
+                and not has_extra_qspans
                 and not is_remez_tier
                 and not is_full_verbatim_quote
                 and not is_conceptual_paraphrase

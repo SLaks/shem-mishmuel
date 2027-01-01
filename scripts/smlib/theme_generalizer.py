@@ -35,7 +35,10 @@ from .hebrew_norm import STOPWORDS_HE, canonical_prefix_free_stem, fold_final_le
 from .hebrew_text import strip_diacritics, strip_edge_punct, trim_word_boundary
 
 AUTO_THEME_SLUG_RE = re.compile(r"^(?:auto-)?theme-(?:top-)?\d+$")
-_SKELETAL_SLUG_TOKEN_RE = re.compile(r"^(?:shsht|ymy|bkplym|chtah|kth|alyba|[bcdfghklmnprstvz]{4,})$")
+_SKELETAL_SLUG_TOKEN_RE = re.compile(r"^(?:[bcdfghjklmnpqrstvwxz]{3,}|shsht|ymy|bkplym|chtah|kth|alyba)$")
+_TRAILING_CITATION_SLUG_SUFFIX_RE = re.compile(
+    r"-(?:tanna-debei|yalkut-shimoni|otzar-midrashim|midrash-aggadah|midrash-sekhel-tov)$"
+)
 _HE_REF_LOCUS_TAIL_RE = re.compile(
     r"\s+[א-ת]{1,3}[׳״\"'](?:[א-ת]{1,2}[׳״\"']?)?(?::[א-ת]{1,3}[׳״\"']?)+(?:\s+ע[״\"'׳][אב])?"
     r"|\s+[א-ת]{1,3}(?:[״\"'][א-ת])?[׳״]?\s+ע[״\"'׳][אב]"
@@ -1374,13 +1377,10 @@ def generalize_and_reslug_themes_corpus(
             or (was_generalized and ex_share >= demote_ex_scope_floor)
         )
 
-        if (
-            AUTO_THEME_SLUG_RE.match(old_tid)
-            or _has_skeletal_translit_token(old_tid)
-            or old_tid.endswith("-tanna-debei")
-        ):
-            if old_tid.endswith("-tanna-debei") and old_tid[: -len("-tanna-debei")] not in used_slugs:
-                new_tid = old_tid[: -len("-tanna-debei")]
+        m_trail_cit = _TRAILING_CITATION_SLUG_SUFFIX_RE.search(old_tid)
+        if AUTO_THEME_SLUG_RE.match(old_tid) or _has_skeletal_translit_token(old_tid) or m_trail_cit is not None:
+            if m_trail_cit is not None and old_tid[: m_trail_cit.start()] not in used_slugs:
+                new_tid = old_tid[: m_trail_cit.start()]
                 used_slugs.add(new_tid)
             else:
                 new_tid = generate_semantic_theme_slug(

@@ -217,6 +217,24 @@ def backfill_hard_negative_canaries(store: AdaptiveLearningStore, *, run_id: str
     return added
 
 
+def entry_effective_rate(pipeline: str, rule_list: str, entry: Mapping[str, Any]) -> float:
+    """Return direction-aware empirical precision rate for an `AdaptiveLearningStore` entry.
+
+    Positive (`RulePolicy.direction == "accept"`) buckets evaluate `accepts / (accepts + rejects)`,
+    while negative/veto (`RulePolicy.direction == "reject"`, including `typo.known_good_words` and
+    `typo.known_good_geresh`) buckets evaluate `rejects / (accepts + rejects)`.
+    """
+    acc = int(entry.get("accepts", 0) or 0)
+    rej = int(entry.get("rejects", 0) or 0)
+    tot = acc + rej
+    if tot <= 0:
+        return 0.0
+    pol = (PIPELINE_POLICIES.get(pipeline) or {}).get(rule_list)
+    if pol is not None and pol.mode == "reject":
+        return rej / tot
+    return acc / tot
+
+
 def check_channel_precision_red_flags(
     store: AdaptiveLearningStore,
     *,
